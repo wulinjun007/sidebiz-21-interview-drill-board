@@ -85,7 +85,7 @@ page.once('dialog', d => d.accept()); await page.click('#clear');
 ok('清空后记录为 0', (await page.evaluate(() => window.__drill.state.log.length)) === 0);
 // 7. 导入：坏文件被拒，好文件恢复
 const badPath = path.join(here, 'out', 'bad.json'); fs.writeFileSync(badPath, JSON.stringify({ app: 'other', v: 1, state: {} }));
-await page.setInputFiles('#im-file', badPath); await page.waitForFunction(() => document.querySelector('#im-msg').textContent.length > 0);
+await page.setInputFiles('#im-file', badPath); await page.waitForFunction(() => document.querySelector('#im-msg').textContent.includes('没有导入'));
 ok('坏备份被拒且提示原因', (await page.locator('#im-msg').textContent()).includes('不是本工具导出的备份文件'));
 ok('坏备份不改动记录', (await page.evaluate(() => window.__drill.state.log.length)) === 0);
 await page.setInputFiles('#im-file', bkPath); await page.waitForFunction(() => document.querySelector('#im-msg').textContent.includes('已导入'));

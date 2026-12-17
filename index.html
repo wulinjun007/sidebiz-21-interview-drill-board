@@ -1,7 +1,924 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>方向 21｜面试刷题板：游戏交互 × HMI 刷题与模拟面试</title><meta name="description" content="游戏交互与 HMI 设计岗的网页刷题和模拟面试工具，含 ①–⑤ 落地方案、20 个仓库核验和测试记录。"><link rel="stylesheet" href="styles.css"></head>
-<body><a class="skip" href="#main">跳到正文</a><div class="frame"><header class="hero"><p class="kicker">副业方向 21 · 网页版刷题 / 测评 / 模拟面试</p><h1>面试刷题板</h1>
-<p class="sub">给游戏交互和 HMI 设计岗用的练习工具：40 道自编题，选择题即时判分，开放题计时作答后按量表自评，错题按天复习。记录只存在你的浏览器里，不联网。</p>
-<ul class="facts"><li><b>40</b> 道自编题，9 道引用公开原文</li><li><b>3</b> 种练习：刷题、模拟面试、错题本</li><li><b>0</b> 个对外请求（t5 实测）</li></ul>
-<p><a class="btn" href="app.html">单独打开刷题板</a> <a class="btn ghost" href="#tool">在本页试用</a></p><figure class="ai"><img data-img="hero" alt="黑板上用粉笔画的秒表、题卡和方向盘" width="720" height="540"><figcaption>封面插图（AI 生成）</figcaption></figure></header><nav aria-label="目录"><ol><li><a href="#tool">05 工具</a></li><li><a href="#brief">01 方案</a></li><li><a href="#salary">02 价值</a></li><li><a href="#github">03 项目</a></li><li><a href="#principles">04 七问</a></li><li><a href="#scale">06 规模</a></li><li><a href="#risks">07 风险</a></li><li><a href="#models">08 模型</a></li><li><a href="#rounds">09 迭代</a></li><li><a href="#verify">10 验证</a></li></ol></nav><main id="main"><section id="tool" class="sec"><p class="no">05</p><h2>工具：在本页试用</h2><p class="lead">下面嵌入的是完整的刷题板（app.html）。题库、核心逻辑和页面都在仓库里，可以整个文件夹下载后离线打开（t6：Chromium 用 file:// 打开，刷题、记录、刷新后保留都正常；其他浏览器没测）。</p><iframe id="tool-frame" src="app.html" title="面试刷题板（嵌入）" loading="lazy"></iframe><p class="small"><a href="app.html">单独打开</a> · <a href="data/bank.json">题库 JSON</a> · <a href="data/bank.schema.json">题库 Schema</a> · <a href="lib/drill-core.js">核心逻辑</a> · <a href="samples/sources.json">引用原文摘录</a></p><h3>练习流程</h3><img class="wide" src="media/flow.svg" alt="流程图：刷题经提交到结果页；模拟面试经准备、作答、量表自评到参考要点；错题本按到期复习；所有记录存本机并可导出" width="980" height="360"><h3>引用了哪些公开资料</h3><div class="tw"><table><thead><tr><th scope="col">来源</th><th scope="col">用在</th><th scope="col">抓取核对</th></tr></thead><tbody><tr><td>Jakob Nielsen, 10 Usability Heuristics for User Interface Design（Nielsen Norman Group，1994，2024-01-30 复核）</td><td>G01、G02、M02</td><td>2026-12-17 10:01</td></tr><tr><td>W3C, WCAG 2.2, 1.4.3 Contrast (Minimum)</td><td>H05、S01</td><td>2026-12-17 10:01</td></tr><tr><td>W3C, WCAG 2.2, 2.5.8 Target Size (Minimum)</td><td>H02</td><td>2026-12-17 10:01</td></tr><tr><td>W3C, WCAG 2.2, 1.4.1 Use of Color</td><td>G10</td><td>2026-12-17 10:01</td></tr><tr><td>NHTSA, Visual-Manual NHTSA Driver Distraction Guidelines for In-Vehicle Electronic Devices（Federal Register，2013-04-26）</td><td>H01、S03</td><td>2026-12-17 10:01</td></tr></tbody></table></div><figure class="ai"><img data-img="mock" alt="黑板上用粉笔画的模拟面试场景：一个人对着空椅子，旁边有计时沙漏和四行评分点" width="720" height="540"><figcaption>模拟面试插图（AI 生成）</figcaption></figure></section><section id="brief" class="sec"><p class="no">01</p><h2>重写需求，再按 ①–⑤ 给方案</h2><p class="lead">结论先行：值得做 7 天验证。首发选「设计 / 交互岗模拟面试」，题目分游戏交互和 HMI 两组，HMI 基础认知作为其中一个分类，作品集自测放到第二期。设计岗模拟面试没有直接的付费样本，所以先用 40 题的可用版本观察咨询，再决定卖题包还是讲解版（推断）。</p><h3>和前几个方向的关系</h3><div class="tw"><table><thead><tr><th scope="col">方向</th><th scope="col">关系</th><th scope="col">本方向怎么用</th></tr></thead><tbody><tr><td>05 汽车 HMI 知识库</td><td>知识来源</td><td>H 类题的知识点（分心指南、对比度、告警分级）和 05 的条目对得上；新题先查 05</td></tr><tr><td>10 游戏 / HMI 设计岗位日更表</td><td>岗位要求的来源</td><td>按 10 里岗位要求出现的技能调整题目分布（推断，尚未统计）</td></tr><tr><td>20 JD 摘录板</td><td>上游工具</td><td>20 摘下来的 JD 技能词，可以作为挑题范围；两者都是本机存储、可导出</td></tr><tr><td>03 作品集叙事审阅</td><td>作品集题的对照</td><td>P 类题（作品集讲述）的要点和 03 的审阅清单一致；作品集自测放二期时复用 03</td></tr><tr><td>18 多模态语音测试用例</td><td>情景题素材</td><td>H03、S04 两道语音确认题来自 18 的测试思路：易混淆指令要确认、可撤销</td></tr><tr><td>16 座舱拆解周报</td><td>题目更新来源</td><td>周报里拆到的新交互可以改写成情景题（推断，需你确认是否复用）</td></tr></tbody></table></div><h3>原需求没提、但要先定的 6 件事</h3><div class="tw"><table><thead><tr><th scope="col">事项</th><th scope="col">决定</th><th scope="col">原因</th></tr></thead><tbody><tr><td>首发选题</td><td>设计 / 交互岗模拟面试（游戏交互 + HMI 两组题）</td><td>你本人正在准备 HMI 面试，能每天自用；开放题 + 量表是这个选题的差异（见 ①）</td></tr><tr><td>题库来源</td><td>全部自编 40 题；9 道题引用 5 个公开来源，原文都抓取核对过</td><td>不碰付费题库和公司真题；摘录见 samples/sources.json，其中 5 条具体数字或条款由 t2 逐条对账</td></tr><tr><td>开放题怎么评</td><td>四项量表自评（结构、具体性、取舍、用户与安全视角），每项 4 档都写了描述</td><td>不接 AI：不需要联网和 API key，没有录音上传；代价是自评可能偏高（推断）</td></tr><tr><td>数据放哪</td><td>浏览器 localStorage；可导出 CSV、Markdown、JSON 备份，可导入</td><td>不需要账号和服务器；t5 统计对外请求为 0</td></tr><tr><td>部署</td><td>GitHub Pages 静态页；也能整个文件夹离线打开（t6 在 Chromium 里测过）</td><td>在线表格需要登录，答题记录会存在表格平台上（推断）；静态页没有这个问题</td></tr><tr><td>卖什么</td><td>工具代码 MIT 开源；卖题包扩展和含讲解版</td><td>公开仓库里的 40 题任何人都能用，单卖工具缺少理由；要不要把题库移出公开仓库，需要你决定</td></tr></tbody></table></div><h3>① 三个选题：练习时刻、痛点、选谁首发</h3><div class="tw"><table><thead><tr><th scope="col">选题</th><th scope="col">什么时候练</th><th scope="col">痛点</th><th scope="col">现成替代</th><th scope="col">付费意愿</th><th scope="col">结论</th></tr></thead><tbody><tr><td>设计 / 交互岗模拟面试</td><td>拿到面试通知后的 1–3 天；面试前一晚</td><td>只看面经不开口；不知道 2 分钟能讲多少；没人陪练</td><td>朋友陪练、面经帖、和 AI 对话</td><td>中（推断）</td><td>首发：你本人是目标用户；开放题计时 + 量表自评是 PDF 做不到的</td></tr><tr><td>HMI 基础认知测评</td><td>考虑转行时；投 HMI 岗之前</td><td>不知道分心指南、告警分级、方控这些知识点自己掌握多少</td><td>行业文章、标准原文</td><td>低到中（推断）</td><td>不单独首发：作为首发里的 HMI 分类（10 题）；涉及标准的题要持续核对</td></tr><tr><td>通用作品集自测</td><td>改作品集时</td><td>不知道作品集哪里弱</td><td>找前辈看、付费审阅（方向 03）</td><td>中（推断）</td><td>二期：和 03 的审阅服务重叠，先不做</td></tr></tbody></table></div><p class="note">已知证据：① 小红书「小隆资料库」北森校招笔试在线刷题，19.99 元，累计已售约 1.1 万；② 「TuTu去哪儿了」故事带音频网页版背词课件，29.9 元，累计已售 2,437；③ 技术 / 游戏行业求职笔记中位 199 元。三条都来自任务书引用的第三方榜单，是累计已售口径，不是月销，也没有核对开店时长和评价；标价 × 已售不能当收入。缺口：设计 / 交互 / HMI 岗的模拟面试没有直接样本，本页不补数字。</p><h3>② MVP：面试刷题板</h3><div class="tw"><table><thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead><tbody><tr><td>题库结构</td><td>40 题，5 个分类（游戏交互 10、HMI 10、设计方法 8、作品集 6、情景 6）；单选 20、多选 7、开放 13；每题有解析，开放题有 2–4 条参考要点和作答时长；JSON 格式，带 Schema</td></tr><tr><td>练习模式</td><td>随机；按分类；限时（每题 60 秒，超时自动提交）；可勾选是否包含开放题</td></tr><tr><td>答题反馈</td><td>提交后标出正确答案和你的选择（文字加符号，不只靠颜色），给解析；引用题显示出处链接；多选部分正确按“选对数 − 选错数”给部分分</td></tr><tr><td>模拟面试</td><td>只出开放题：30 秒准备 → 30–120 秒作答（可暂停）→ 四项量表自评 → 看参考要点；结束给各维度均分和最弱项</td></tr><tr><td>错题记录</td><td>Leitner 5 个盒子，间隔 0 / 1 / 3 / 7 / 14 天（建议值）；开放题自评均分低于 2.5 也进错题本（建议值）</td></tr><tr><td>结果页</td><td>得分率、分类得分、没答对的题；模拟面试另有逐题用时和等级</td></tr><tr><td>部署</td><td>静态网页（GitHub Pages）；离线 zip 也能用；不需要在线表格</td></tr><tr><td>数据</td><td>localStorage；导出 CSV（带 BOM，便于 Excel 识别中文，没有在 Excel 里实测；防公式注入）、Markdown 复盘、JSON 备份；导入前校验格式，坏文件不会覆盖现有记录</td></tr><tr><td>使用说明</td><td>打开 app.html → 刷题或模拟面试 → 错题本按天复习 → 每周导出一次备份</td></tr><tr><td>明确不做</td><td>不接 AI 评分、不录音录像、不联网、不收集答题数据、不出公司真题</td></tr></tbody></table></div><h3>③ 定价阶梯（全部是建议值）与访问、更新、退款边界</h3><div class="tw"><table><thead><tr><th scope="col">档位</th><th scope="col">内容</th><th scope="col">价格（建议值）</th><th scope="col">对照</th></tr></thead><tbody><tr><td>免费版</td><td>公开网页上的 40 题和全部功能</td><td>0</td><td>用来换信任和咨询</td></tr><tr><td>单工具（离线包）</td><td>离线 zip + 使用说明 + 12 个月内的题目更正</td><td>¥9.9（建议值）</td><td>40 题公开可用，只能卖便利；低于 19.99 元样本</td></tr><tr><td>题库扩展包</td><td>每包 30 道新题，例如「座舱语音交互」「游戏系统界面」</td><td>¥19.9 / 包（建议值）</td><td>对照 19.99 元在线刷题样本</td></tr><tr><td>含讲解版</td><td>全部题目各附 300–500 字讲解和回答结构示例 + Anki 牌组（genanki 已验证能生成）</td><td>¥29.9（建议值）</td><td>对照 29.9 元网页课件样本；低于求职笔记中位 199 元</td></tr></tbody></table></div><ul><li>访问期限：离线包下载后长期可用；网页链接版承诺维护 12 个月（建议值）。</li><li>更新：12 个月内题目更正和小改免费；新题包另售。</li><li>退款：内容错误（答案错、链接打不开、文件损坏）修正或退款；不因“面试没过”退款，页面和详情页都写明不承诺面试结果。</li><li>自动发货：发网盘链接或 zip；不需要买家注册，不收集买家信息。静态文件无法防转发，这一点接受（推断）。</li><li>售后范围：7 天内文字答疑；不做一对一陪练（需要联系买家，本次不做）。</li></ul><h3>④ 7 天最小验证</h3><div class="tw"><table><thead><tr><th scope="col">天</th><th scope="col">做什么</th><th scope="col">产出</th></tr></thead><tbody><tr><td>D1</td><td>你用模拟面试跑 2 轮（10 道开放题），标出不顺手的地方和不准的题</td><td>问题清单</td></tr><tr><td>D2</td><td>我按清单改题，补到不超过 50 题；t1、t2 重跑</td><td>新版题库 + 测试记录</td></tr><tr><td>D3</td><td>录 60 秒演示（按下面的分镜；只用字幕，不用真人声音）</td><td>演示视频</td></tr><tr><td>D4</td><td>写上架详情、FAQ、退款说明草稿</td><td>草稿（不发布）</td></tr><tr><td>D5</td><td>你确认后自己上架</td><td>上架链接（你本人操作）</td></tr><tr><td>D6–D7</td><td>观察咨询和下载；你继续每天练 1 轮</td><td>咨询记录、你的练习记录</td></tr></tbody></table></div><div class="tw"><table><thead><tr><th scope="col">线</th><th scope="col">条件（建议值）</th></tr></thead><tbody><tr><td>成功线</td><td>7 天内咨询 ≥10 次，或付费 ≥3 单；并且你自己练满 5 轮，觉得比看 PDF 有用</td></tr><tr><td>继续观察</td><td>咨询 3–9 次、付费 1–2 单：再跑 7 天，只改标题和演示</td></tr><tr><td>止损线</td><td>7 天 0 单且咨询 &lt;3 次：停止售卖，工具留作自用和作品集</td></tr></tbody></table></div><h3>⑤ 上架标题、演示分镜、风险清单</h3><div class="tw"><table><thead><tr><th scope="col">#</th><th scope="col">标题草稿（不发布）</th></tr></thead><tbody><tr><td>1</td><td>游戏交互 / HMI 设计岗模拟面试｜网页计时作答，四项量表自评，错题按天复习</td></tr><tr><td>2</td><td>设计岗面试前一晚练什么｜40 道自编题，选择题判分 + 开放题计时</td></tr><tr><td>3</td><td>转行智能座舱 HMI 自测｜分心指南、告警分级、方控导航，题目注明出处</td></tr></tbody></table></div><div class="tw"><table><thead><tr><th scope="col">镜头</th><th scope="col">画面</th><th scope="col">时长（建议值）</th></tr></thead><tbody><tr><td>1</td><td>黑板风首页，点「刷题」，选 HMI 分类 5 题</td><td>5 秒</td></tr><tr><td>2</td><td>答一道单选，显示正确答案、解析和出处链接</td><td>8 秒</td></tr><tr><td>3</td><td>限时模式倒计时到 0，自动提交</td><td>6 秒</td></tr><tr><td>4</td><td>切到模拟面试：30 秒准备 → 作答倒计时，点暂停</td><td>10 秒</td></tr><tr><td>5</td><td>四项量表打分，出现参考要点</td><td>10 秒</td></tr><tr><td>6</td><td>错题本显示到期题数，开始复习</td><td>8 秒</td></tr><tr><td>7</td><td>导出 CSV 用表格软件打开；字幕：不联网、记录只在你的浏览器里</td><td>8 秒</td></tr></tbody></table></div><div class="tw"><table><thead><tr><th scope="col">风险</th><th scope="col">做法</th></tr></thead><tbody><tr><td>题目抄袭或侵权</td><td>40 题全部自编；t2 扫描题干没有公司名和“真题”字样</td></tr><tr><td>引用不准</td><td>5 个来源（NHTSA、WCAG 2.2 三条、NN/g）抓取原文核对，9 道引用题都显示出处链接</td></tr><tr><td>搬运付费题库或真题</td><td>不做；反例：整理平台测评原题的仓库（03 反例卡）</td></tr><tr><td>承诺面试结果</td><td>页面脚注和小结都写明自评分不代表面试结果；标题不用“必过”“包过”</td></tr><tr><td>收集用户数据</td><td>没有网络代码；t5 对外请求为 0</td></tr><tr><td>平台对虚拟商品的规则</td><td>未知，需要你在闲鱼 / 小红书确认</td></tr><tr><td>标准原文更新</td><td>引用题带抓取日期；每次卖新版本前重跑 t2 并复查原文（建议值：每季度一次）</td></tr></tbody></table></div><h3>需要你本人确认或提供</h3><ul><li>首发选「设计 / 交互岗模拟面试」，HMI 认知作为分类，是否同意。</li><li>40 题公开在 GitHub 上：保留公开（工具当作品集），还是把付费题包放到私有位置。</li><li>H 类题的口径：NHTSA 指南是美国的自愿性指南；如果你目标是国内车企，是否需要补国内标准的题（需要你提供可引用的公开原文）。</li><li>D1 你自己跑 2 轮模拟面试，把不准的题和不顺手的地方发我。</li><li>上架平台、价格、退款说明的最终版本由你确认；本次没有发布任何内容。</li></ul><p>建议下一步：先做 D1，用模拟面试跑 2 轮，把问题清单发我。</p></section><section id="salary" class="sec"><p class="no">02</p><h2>这套能力在 HMI 求职里值多少（四档，推断）</h2><p class="lead">没有可核验的招聘数据，区间是推断，只用来排优先级；以招聘平台的实时岗位为准。</p><div class="tw"><table><thead><tr><th scope="col">档位</th><th scope="col">典型岗位</th><th scope="col">年薪区间（推断）</th><th scope="col">本方向能拿出的证据</th></tr></thead><tbody><tr><td>入门</td><td>UI / 交互设计师（会做小工具）</td><td>12–20 万</td><td>一个能用、带测试的网页工具和 40 道自编题</td></tr><tr><td>中级</td><td>座舱 HMI 交互设计师</td><td>20–35 万</td><td>H 类题覆盖分心指南、告警分级、方控导航，引用都核对过原文</td></tr><tr><td>资深</td><td>资深 HMI / 体验设计师</td><td>35–60 万</td><td>计时、反馈、可访问性的取舍，并能用测试证明</td></tr><tr><td>负责人</td><td>设计负责人 / 设计培训负责人</td><td>60 万以上</td><td>把团队面试或培训做成可复用的题库和量表</td></tr></tbody></table></div><p class="note">计时作答、暂停、超时自动提交，和车机里“任务要在有限的视线时间内完成”是同一类问题。面试时可以拿这个工具讲你怎么处理时间约束（推断）。</p></section><section id="github" class="sec"><p class="no">03</p><h2>GitHub 项目：20 个，逐个核验最新 commit</h2><p class="lead">核验时间 2026-12-17 09:59:17 – 09:59:43（上海时间），通过 GitHub 接口读仓库信息和最新一次提交。评分：适配 40 + 协同 25 + 追踪恢复 25 + 维护许可 10（打分是推断）。</p><img class="wide" src="media/scores.svg" alt="20 个仓库的总分条形图，前三是 ts-fsrs、ajv、genanki" width="980" height="580"><div class="tw"><table><thead><tr><th scope="col">#</th><th scope="col">仓库</th><th scope="col">最新 commit</th><th scope="col">日期</th><th scope="col">★</th><th scope="col">许可</th><th scope="col">分</th><th scope="col">状态</th><th scope="col">核心机制</th></tr></thead><tbody><tr><td>1</td><td>open-spaced-repetition/ts-fsrs</td><td>2877a0d</td><td>2026-12-10</td><td>922</td><td>MIT</td><td>91</td><td>实测通过</td><td>FSRS 间隔重复调度：按评分（Again / Hard / Good / Easy）算下次复习时间</td></tr><tr><td>2</td><td>ajv-validator/ajv</td><td>f177fe3</td><td>2026-04-24</td><td>14902</td><td>MIT</td><td>84</td><td>实测通过</td><td>把 JSON Schema 编译成校验函数，返回出错字段路径</td></tr><tr><td>3</td><td>kerrickstaley/genanki</td><td>73f1deb</td><td>2024-12-31</td><td>2841</td><td>MIT</td><td>82</td><td>实测通过</td><td>用 Python 生成 Anki 牌组文件（.apkg）</td></tr><tr><td>4</td><td>ankitects/anki</td><td>67e50ed</td><td>2026-12-16</td><td>33550</td><td>AGPL-3.0-or-later</td><td>81</td><td>只读核验</td><td>间隔重复桌面应用，牌组格式是 zip 包里的 SQLite</td></tr><tr><td>5</td><td>open-spaced-repetition/fsrs4anki</td><td>ff7c85c</td><td>2026-08-14</td><td>4165</td><td>MIT</td><td>71</td><td>只读核验</td><td>FSRS 在 Anki 里的调度器和参数优化</td></tr><tr><td>6</td><td>st3v3nmw/obsidian-spaced-repetition</td><td>298c19f</td><td>2026-11-16</td><td>2641</td><td>MIT</td><td>71</td><td>只读核验</td><td>在 Obsidian 笔记里写卡片，用 FSRS 或 SM-2 复习</td></tr><tr><td>7</td><td>wingkwong/react-quiz-component</td><td>658ee72</td><td>2026-11-26</td><td>408</td><td>MIT</td><td>69</td><td>只读核验</td><td>JSON 驱动的 React 测验组件：计分、计时、即时反馈</td></tr><tr><td>8</td><td>cognitive-engineering-lab/mdbook-quiz</td><td>25b2de7</td><td>2026-10-25</td><td>156</td><td>Apache-2.0</td><td>69</td><td>只读核验</td><td>mdBook 预处理器，在 Markdown 书里嵌入交互测验</td></tr><tr><td>9</td><td>eudoxia0/hashcards</td><td>987e06b</td><td>2026-12-17</td><td>1200</td><td>Apache-2.0</td><td>68</td><td>只读核验</td><td>纯文本卡片，卡片按内容哈希识别，改了题目进度会重置</td></tr><tr><td>10</td><td>microsoft/playwright</td><td>d4b2d94</td><td>2026-12-17</td><td>102689</td><td>Apache-2.0</td><td>67</td><td>实测通过</td><td>浏览器自动化；page.clock 可以接管页面时间</td></tr><tr><td>11</td><td>surveyjs/survey-library</td><td>4830153</td><td>2026-12-17</td><td>4949</td><td>MIT</td><td>66</td><td>只读核验</td><td>JSON 定义的表单和测验库，支持计分问卷、条件逻辑</td></tr><tr><td>12</td><td>jspsych/jsPsych</td><td>6175625</td><td>2026-12-12</td><td>1252</td><td>MIT</td><td>64</td><td>只读核验</td><td>浏览器行为实验框架，按时间线记录按键和反应时</td></tr><tr><td>13</td><td>dequelabs/axe-core</td><td>2c38c3e</td><td>2026-12-15</td><td>8031</td><td>MPL-2.0</td><td>60</td><td>实测通过</td><td>页面无障碍自动检查</td></tr><tr><td>14</td><td>Matt-Hulme/grill-my-game</td><td>03bf297</td><td>2026-12-16</td><td>7</td><td>MIT</td><td>60</td><td>只读核验</td><td>给 Claude Code / Codex 用的游戏设计追问：一次问一个问题，挑战设计决定</td></tr><tr><td>15</td><td>oppia/oppia</td><td>4aec11a</td><td>2026-12-17</td><td>7052</td><td>Apache-2.0</td><td>58</td><td>只读核验</td><td>互动课程平台，按学生答案分类给不同反馈</td></tr><tr><td>16</td><td>IliaLarchenko/Interviewer</td><td>3ae1921</td><td>2024-08-17</td><td>127</td><td>Apache-2.0</td><td>58</td><td>只读核验</td><td>AI 模拟技术面试：大模型提问、语音转文字、给反馈</td></tr><tr><td>17</td><td>Tameyer41/liftoff</td><td>550e4bf</td><td>2023-06-08</td><td>1535</td><td>MIT</td><td>53</td><td>只读核验</td><td>AI 模拟面试：录视频，转文字后给反馈</td></tr><tr><td>18</td><td>yangshun/tech-interview-handbook</td><td>e1d28e8</td><td>2026-08-07</td><td>144002</td><td>MIT</td><td>51</td><td>只读核验</td><td>工程师面试准备资料，含行为面试题和准备方法</td></tr><tr><td>19</td><td>scottaohara/accessibility_interview_questions</td><td>0dbb86e</td><td>2021-12-22</td><td>401</td><td>MIT</td><td>50</td><td>只读核验</td><td>无障碍面试题：不考背规范，用问题引出解决思路</td></tr><tr><td>20</td><td>Ebazhanov/linkedin-skill-assessments-quizzes</td><td>e7d7e1f</td><td>2026-12-16</td><td>28893</td><td>AGPL-3.0</td><td>26</td><td>反例</td><td>收录平台技能测评题和答案</td></tr></tbody></table></div><h3>Top 3 实测</h3><div class="tw"><table><thead><tr><th scope="col">项目</th><th scope="col">做了什么</th><th scope="col">结果</th><th scope="col">状态</th></tr></thead><tbody><tr><td>open-spaced-repetition/ts-fsrs</td><td>同一串评分（Again、Good×3、Again、Good）分别喂给 FSRS 和本工具的 Leitner</td><td>FSRS 间隔 0h → 0.2h → 24h → 48h → 0.2h → 24h；Leitner 0天 → 1天 → 3天 → 7天 → 0天 → 1天</td><td>实测通过（ts-fsrs 6.0.1）</td></tr><tr><td>ajv-validator/ajv</td><td>用 data/bank.schema.json 校验正式题库，并做 4 个反例</td><td>正式题库通过；字符串答案、缺解析、未知题型被拒；答案下标越界 Schema 查不出，由 drill-core 补查</td><td>实测通过（ajv 8.20.0）</td></tr><tr><td>kerrickstaley/genanki</td><td>把题库导出成 .apkg，再解包读 SQLite</td><td>40 条笔记、40 张卡、标签 game, hmi, method, portfolio, scene；82138 字节</td><td>实测通过；在 Anki 桌面版导入：受限</td></tr></tbody></table></div><p class="small">Anki 桌面版导入受限，可复制命令：<code>cd trials &amp;&amp; .venv/bin/python t3_genanki.py</code>，然后在 Anki 里「文件 → 导入」选 trials/out/drill-board.apkg。</p><h3>首轮失败与修复</h3><div class="tw"><table><thead><tr><th scope="col">测试</th><th scope="col">首轮发现</th><th scope="col">原因</th><th scope="col">处理</th><th scope="col">类型</th></tr></thead><tbody><tr><td>t1 核心单测</td><td>66/66 首轮全部通过</td><td>—</td><td>—</td><td>无</td></tr><tr><td>t2 题库检查</td><td>单选正确答案位置 A/B/C/D = 6/14/0/0，B 占 70%</td><td>写题时习惯把正确项放第二个</td><td>按题序把正确项轮流放到 A–D（5/5/5/5）；页面显示时再按种子打乱选项</td><td>题库质量</td></tr><tr><td>t3 ajv</td><td>答案下标越界（answer = 9）Schema 校验通过</td><td>JSON Schema 不能表达“答案下标 &lt; 选项数”这种跨字段规则</td><td>保留 Schema 做结构检查，跨字段规则由 drill-core.validateBank 补查（t1 反例覆盖）</td><td>工具局限</td></tr><tr><td>t5 页面工具</td><td>测试脚本报错：一个选择器匹配到 2 个元素</td><td>反馈区里有两个 strong（自评均分、参考要点）</td><td>测试改成取第一个</td><td>测试脚本</td></tr><tr><td>t5 页面工具</td><td>作答时长期望 2:00，实际 1:59；用时期望 0:15，实际 0:17</td><td>期望值手算错了：准备阶段快进 31 秒，多出的 1 秒算进了作答（应为 1:59、0:16）；另外剩下的 1 秒差异是真问题，见下一行</td><td>改期望值</td><td>手算错误</td></tr><tr><td>t5 页面工具</td><td>作答 16.4 秒，小结显示用时 0:17</td><td>已用时间和倒计时共用一个向上取整的格式化函数</td><td>新增 fmtElapsed（向下取整），用时和总时长改用它；t1 加 2 项</td><td>真实 bug</td></tr><tr><td>t5 页面工具</td><td>axe 在 5 个状态都报 region（moderate）1 处</td><td>导出时临时插入的下载链接要 1 秒后才移除，留在地标区域外；假时钟下一直不移除</td><td>点击后立即移除链接，只延迟释放 URL（另把读屏播报区移进 main，这一步不是原因）</td><td>可访问性</td></tr></tbody></table></div><h3>最值得移植的一项机制</h3><p class="note">ajv 的 Schema 校验 + drill-core 的跨字段补查：任何题包（包括以后卖的扩展包）加载前先过两道检查，Schema 管结构，代码管“答案下标是否在选项范围内”“引用的来源是否存在”这类跨字段规则。t3 用答案下标越界证明了只靠 Schema 不够。车机的配置包、OTA 下发的界面配置也可以照这个分工做检查。</p><h3>20 张项目卡</h3><div class="cards"><figure class="card"><img src="diagrams/repo-01.svg" alt="open-spaced-repetition/ts-fsrs 项目卡：实测通过，总分 91" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/open-spaced-repetition/ts-fsrs">open-spaced-repetition/ts-fsrs</a> · 证据：t3：连续 Good 间隔 0.2 → 24 → 48 小时；Again 后回到 0.2 小时 · 试跑：<code>cd trials &amp;&amp; npm i ts-fsrs &amp;&amp; node t3_top3.mjs</code></figcaption></figure><figure class="card"><img src="diagrams/repo-02.svg" alt="ajv-validator/ajv 项目卡：实测通过，总分 84" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/ajv-validator/ajv">ajv-validator/ajv</a> · 证据：t3：正式题库通过；答案写成字符串、缺解析、未知题型 3 个反例被拒；答案下标越界查不出 · 试跑：<code>cd trials &amp;&amp; npm i ajv &amp;&amp; node t3_top3.mjs</code></figcaption></figure><figure class="card"><img src="diagrams/repo-03.svg" alt="kerrickstaley/genanki 项目卡：实测通过，总分 82" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/kerrickstaley/genanki">kerrickstaley/genanki</a> · 证据：t3：40 条笔记、40 张卡、5 个分类标签，文件 82,138 字节 · 试跑：<code>cd trials &amp;&amp; python3 -m venv .venv &amp;&amp; .venv/bin/pip install genanki &amp;&amp; .venv/bin/python t3_genanki.py</code></figcaption></figure><figure class="card"><img src="diagrams/repo-04.svg" alt="ankitects/anki 项目卡：只读核验，总分 81" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/ankitects/anki">ankitects/anki</a> · 证据：LICENSE 文件写明 AGPL-3.0-or-later（GitHub 接口显示 NOASSERTION） · 试跑：<code>在 Anki 桌面版：文件 → 导入 → 选 trials/out/drill-board.apkg</code></figcaption></figure><figure class="card"><img src="diagrams/repo-05.svg" alt="open-spaced-repetition/fsrs4anki 项目卡：只读核验，总分 71" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/open-spaced-repetition/fsrs4anki">open-spaced-repetition/fsrs4anki</a> · 证据：README：基于 FSRS 算法的 Anki 调度器 · 试跑：<code>git clone https://github.com/open-spaced-repetition/fsrs4anki</code></figcaption></figure><figure class="card"><img src="diagrams/repo-06.svg" alt="st3v3nmw/obsidian-spaced-repetition 项目卡：只读核验，总分 71" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/st3v3nmw/obsidian-spaced-repetition">st3v3nmw/obsidian-spaced-repetition</a> · 证据：README：支持 FSRS 和 SM-2 两种算法 · 试跑：<code>在 Obsidian 社区插件里搜索 Spaced Repetition</code></figcaption></figure><figure class="card"><img src="diagrams/repo-07.svg" alt="wingkwong/react-quiz-component 项目卡：只读核验，总分 69" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/wingkwong/react-quiz-component">wingkwong/react-quiz-component</a> · 证据：README：JSON-powered React quizzes with scoring, timers, feedback · 试跑：<code>npm i react-quiz-component</code></figcaption></figure><figure class="card"><img src="diagrams/repo-08.svg" alt="cognitive-engineering-lab/mdbook-quiz 项目卡：只读核验，总分 69" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/cognitive-engineering-lab/mdbook-quiz">cognitive-engineering-lab/mdbook-quiz</a> · 证据：README：interactive quizzes for Markdown · 试跑：<code>cargo install mdbook-quiz --locked（需 Rust，未试）</code></figcaption></figure><figure class="card"><img src="diagrams/repo-09.svg" alt="eudoxia0/hashcards 项目卡：只读核验，总分 68" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/eudoxia0/hashcards">eudoxia0/hashcards</a> · 证据：README：Content Addressable，编辑卡片会重置进度 · 试跑：<code>cargo install hashcards（需 Rust，未试）</code></figcaption></figure><figure class="card"><img src="diagrams/repo-10.svg" alt="microsoft/playwright 项目卡：实测通过，总分 67" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/microsoft/playwright">microsoft/playwright</a> · 证据：t5：60 项通过，包括超时自动提交、暂停不走 · 试跑：<code>cd trials &amp;&amp; npm i playwright-core &amp;&amp; node t5_app.mjs</code></figcaption></figure><figure class="card"><img src="diagrams/repo-11.svg" alt="surveyjs/survey-library 项目卡：只读核验，总分 66" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/surveyjs/survey-library">surveyjs/survey-library</a> · 证据：README：quizzes, scored surveys, calculator forms · 试跑：<code>npm i survey-core survey-js-ui</code></figcaption></figure><figure class="card"><img src="diagrams/repo-12.svg" alt="jspsych/jsPsych 项目卡：只读核验，总分 64" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/jspsych/jsPsych">jspsych/jsPsych</a> · 证据：README：creating behavioral experiments that run in a web browser · 试跑：<code>npm i jspsych</code></figcaption></figure><figure class="card"><img src="diagrams/repo-13.svg" alt="dequelabs/axe-core 项目卡：实测通过，总分 60" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/dequelabs/axe-core">dequelabs/axe-core</a> · 证据：t5：设置、作答、自评、错题本、记录 5 个状态 0 违规；反例能被查出 · 试跑：<code>cd trials &amp;&amp; npm i axe-core &amp;&amp; node t5_app.mjs</code></figcaption></figure><figure class="card"><img src="diagrams/repo-14.svg" alt="Matt-Hulme/grill-my-game 项目卡：只读核验，总分 60" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/Matt-Hulme/grill-my-game">Matt-Hulme/grill-my-game</a> · 证据：README：A game design interview for Claude Code and Codex · 试跑：<code>按 README 在 Claude Code 或 Codex 里安装（未试）</code></figcaption></figure><figure class="card"><img src="diagrams/repo-15.svg" alt="oppia/oppia 项目卡：只读核验，总分 58" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/oppia/oppia">oppia/oppia</a> · 证据：仓库描述：A free, online learning platform · 试跑：<code>按 README 本地部署（体量大，未试）</code></figcaption></figure><figure class="card"><img src="diagrams/repo-16.svg" alt="IliaLarchenko/Interviewer 项目卡：只读核验，总分 58" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/IliaLarchenko/Interviewer">IliaLarchenko/Interviewer</a> · 证据：README：Mock tech interview with AI；需要配置模型 API · 试跑：<code>git clone https://github.com/IliaLarchenko/Interviewer（需要 API key，未试）</code></figcaption></figure><figure class="card"><img src="diagrams/repo-17.svg" alt="Tameyer41/liftoff 项目卡：只读核验，总分 53" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/Tameyer41/liftoff">Tameyer41/liftoff</a> · 证据：README：Mock Interview Simulator with AI-Powered Feedback · 试跑：<code>按 README 部署到 Vercel（需要第三方 API，未试）</code></figcaption></figure><figure class="card"><img src="diagrams/repo-18.svg" alt="yangshun/tech-interview-handbook 项目卡：只读核验，总分 51" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/yangshun/tech-interview-handbook">yangshun/tech-interview-handbook</a> · 证据：README：free and curated technical interview preparation materials · 试跑：<code>在 GitHub 上阅读 README</code></figcaption></figure><figure class="card"><img src="diagrams/repo-19.svg" alt="scottaohara/accessibility_interview_questions 项目卡：只读核验，总分 50" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/scottaohara/accessibility_interview_questions">scottaohara/accessibility_interview_questions</a> · 证据：README：stay away from asking people to recite specifications · 试跑：<code>在 GitHub 上阅读 README</code></figcaption></figure><figure class="card"><img src="diagrams/repo-20.svg" alt="Ebazhanov/linkedin-skill-assessments-quizzes 项目卡：反例，总分 26" width="640" height="430" loading="lazy"><figcaption><a href="https://github.com/Ebazhanov/linkedin-skill-assessments-quizzes">Ebazhanov/linkedin-skill-assessments-quizzes</a> · 证据：README：LinkedIn 测评 2023-12 下线，仓库仍保留题目 · 试跑：<code>在 GitHub 上阅读 README</code></figcaption></figure></div><h3>没有纳入的候选</h3><div class="tw"><table><thead><tr><th scope="col">仓库</th><th scope="col">原因</th></tr></thead><tbody><tr><td>bonartm/quizdown-js</td><td>仓库已归档（archived）</td></tr><tr><td>Francis1998/China-game-design-interview</td><td>仓库没有任何提交，无法核验</td></tr><tr><td>charliegerard/mock-interview-questions</td><td>没有许可证，最后提交 2021-06</td></tr><tr><td>Devinterview-io/ux-design-interview-questions</td><td>没有许可证；README 把完整答案导向外部网站</td></tr><tr><td>SafdarJamal/quiz-app</td><td>通用知识问答，和设计岗面试关系弱</td></tr></tbody></table></div></section><section id="principles" class="sec"><p class="no">04</p><h2>第一性原理 7 问</h2><p class="lead">每一问先写结论，再写依据。</p><div class="tw"><table><thead><tr><th scope="col">问题</th><th scope="col">结论</th><th scope="col">依据 / 证据</th></tr></thead><tbody><tr><td>求职者买的是什么？</td><td>面试前开口练过的把握，和一份能复盘的记录</td><td>推断；你本人的练习记录可以验证</td></tr><tr><td>题目从哪来？</td><td>自编；涉及数字和条款的地方引用公开原文</td><td>t2：9 道引用题都有原文摘录；其中 5 条数字或条款和原文逐条对上</td></tr><tr><td>开放题为什么用自评？</td><td>不联网、不花钱；量表每档有描述，自评有参照</td><td>IliaLarchenko/Interviewer、liftoff 都要 API key 和上传音视频（03）</td></tr><tr><td>为什么用 Leitner，不用 FSRS？</td><td>40 题一个人用，盒子规则一句话能讲清</td><td>t3：FSRS 有 1 分钟、10 分钟学习步，题量大时再换</td></tr><tr><td>计时怎么证明可靠？</td><td>计时是纯函数，页面用假时钟测</td><td>t1 计时 7 项；t5 暂停 60 秒不走、超时自动提交</td></tr><tr><td>收费点在哪？</td><td>新题包和讲解，需要懂岗位的人写</td><td>推断；对照 19.99–29.9 元样本</td></tr><tr><td>什么情况下不该做？</td><td>7 天没人咨询，你自己也不练</td><td>止损线见 ④</td></tr></tbody></table></div></section><section id="scale" class="sec"><p class="no">06</p><h2>规模放大 100 倍：不改代码会先坏在哪</h2><p class="lead">设想题库从 40 题变成 4,000 题、用户从你一个人变成几百人，只分析不改代码。</p><div class="tw"><table><thead><tr><th scope="col">环节</th><th scope="col">现在</th><th scope="col">放大 100 倍后</th><th scope="col">先坏的地方</th></tr></thead><tbody><tr><td>题库加载</td><td>一个 bank.js，约 23 KB</td><td>4,000 题约 2.3 MB</td><td>打开页面要整包下载；要按分类拆包、按需加载</td></tr><tr><td>本机存储</td><td>整份记录存在一个 localStorage key 里</td><td>每人上万条记录，开放题笔记每条最多 2,000 字</td><td>浏览器 localStorage 容量通常只有几 MB（推断）；要换 IndexedDB，笔记单独存</td></tr><tr><td>错题列表</td><td>每次整表重绘</td><td>上千道错题</td><td>渲染卡顿；要分页</td></tr><tr><td>复习调度</td><td>Leitner 5 盒</td><td>题多、每人掌握程度差别大</td><td>固定间隔不够用；换 ts-fsrs（t3 已对照）</td></tr><tr><td>题目质量</td><td>你一个人写和改</td><td>多人供稿</td><td>需要题目审核流程；题包加载前过 Schema 和跨字段检查</td></tr><tr><td>售后和转发</td><td>你一个人答疑</td><td>几百个买家</td><td>静态文件挡不住转发；FAQ 和演示要先做好</td></tr></tbody></table></div><p>最先要补的是题库拆包和存储迁移到 IndexedDB。</p></section><section id="risks" class="sec"><p class="no">07</p><h2>20 项风险：方向 21 × HMI 主线</h2><p class="lead">每一项写本方向的做法，以及在 HMI 主线工作里的对应。</p><div class="tw"><table><thead><tr><th scope="col">#</th><th scope="col">风险</th><th scope="col">本方向的做法</th><th scope="col">HMI 对应</th></tr></thead><tbody><tr><td>01</td><td>题目抄袭付费题库或公司真题</td><td>40 题自编；t2 扫描公司名和“真题”字样</td><td>车企内部评审题同样不能外传</td></tr><tr><td>02</td><td>引用的标准数字写错</td><td>5 个来源抓取原文；t2 对账 5 条数字或条款</td><td>HMI 评审引用法规时要附原文</td></tr><tr><td>03</td><td>标准更新后题目过时</td><td>引用题带抓取日期；每次发版重跑 t2</td><td>法规版本管理</td></tr><tr><td>04</td><td>承诺面试结果</td><td>脚注和小结写明不代表面试结果</td><td>产品宣传不夸大能力</td></tr><tr><td>05</td><td>自评偏高</td><td>量表每档有描述；小结给最弱项；建议前后轮对比</td><td>可用性测试里自我报告的偏差</td></tr><tr><td>06</td><td>单选答案位置有规律</td><td>t2 首轮查出 B 占 14/20；已重排并在显示时打乱</td><td>界面测试要防止“记位置”</td></tr><tr><td>07</td><td>多选判分不公平</td><td>部分分 = (选对 − 选错) / 正确项数；t1 4 个反例</td><td>评分规则要能讲清</td></tr><tr><td>08</td><td>计时不准或暂停失效</td><td>计时纯函数；t5 假时钟测暂停和超时</td><td>车机计时类功能同样要可测</td></tr><tr><td>09</td><td>超时没有提示</td><td>剩 15 秒和时间到用读屏播报；数字变色同时有文字</td><td>告警不能只靠颜色</td></tr><tr><td>10</td><td>数据丢失</td><td>导出 JSON 备份；导入前校验，坏文件不覆盖（t5）</td><td>OTA 前的数据备份</td></tr><tr><td>11</td><td>CSV 公式注入</td><td>= + - @ 开头加单引号（t1、t5）</td><td>导出给他人的文件都要防</td></tr><tr><td>12</td><td>XSS：题目或笔记里带 HTML</td><td>所有文本转义后再插入页面</td><td>车机网页容器同样要防注入</td></tr><tr><td>13</td><td>收集用户数据</td><td>没有网络代码；t5 对外请求为 0</td><td>隐私承诺要能被测试</td></tr><tr><td>14</td><td>可访问性不足</td><td>axe 5 个状态 0 违规；按钮高度 ≥44px；键盘可切换标签</td><td>座舱触控目标尺寸</td></tr><tr><td>15</td><td>手机上排版错乱</td><td>390px 宽无横向滚动（t5）</td><td>不同尺寸屏幕适配</td></tr><tr><td>16</td><td>静态文件被转发</td><td>接受；收费点放在更新和讲解</td><td>数字内容的授权边界</td></tr><tr><td>17</td><td>平台对虚拟商品的审核</td><td>未知，需要你确认</td><td>上架规则要提前查</td></tr><tr><td>18</td><td>挤占求职时间</td><td>这个工具你自己每天用来练习；止损线写死</td><td>副业不能影响主线</td></tr><tr><td>19</td><td>数据口径误读</td><td>小红书数据写明第三方榜单累计口径</td><td>调研数据要标来源</td></tr><tr><td>20</td><td>推断写成事实</td><td>价格标建议值，判断标推断；5 轮迭代专门查</td><td>评审材料区分事实和推断</td></tr></tbody></table></div></section><section id="models" class="sec"><p class="no">08</p><h2>20 个思维模型核对</h2><p class="lead">逐项对照网站内容；另补 6 个。</p><div class="tw"><table><thead><tr><th scope="col">#</th><th scope="col">模型</th><th scope="col">在方向 21 的落点</th><th scope="col">在哪里看</th></tr></thead><tbody><tr><td>01</td><td>第一性原理</td><td>拆成：出题 → 作答 → 反馈 → 记录 → 复习</td><td>04 七问</td></tr><tr><td>02</td><td>最小可行</td><td>40 题、4 个标签页、无框架</td><td>② MVP</td></tr><tr><td>03</td><td>负样本先行</td><td>t1 有 24 个反例，t3 ajv 3 个反例</td><td>10 验证</td></tr><tr><td>04</td><td>奥卡姆剃刀</td><td>Leitner 代替 FSRS，量表代替 AI 评分</td><td>04 七问</td></tr><tr><td>05</td><td>机会成本</td><td>首发选你自己要用的模拟面试</td><td>① 表</td></tr><tr><td>06</td><td>竞品基线</td><td>先承认 AI 模拟面试项目已存在</td><td>03 项目卡</td></tr><tr><td>07</td><td>差异化</td><td>游戏交互 + HMI 题目，开放题计时加量表</td><td>② MVP</td></tr><tr><td>08</td><td>锚定效应</td><td>价格对照 19.99 与 29.9 元样本</td><td>③ 定价</td></tr><tr><td>09</td><td>止损线</td><td>7 天 0 单且咨询 &lt;3 次就停</td><td>④</td></tr><tr><td>10</td><td>可证伪</td><td>成功线和止损线都是可数的</td><td>④</td></tr><tr><td>11</td><td>防御性设计</td><td>转义、公式注入防护、导入校验</td><td>t1 / t5</td></tr><tr><td>12</td><td>单一事实来源</td><td>题库一份 JSON，页面、测试、Anki 导出共用</td><td>03 genanki 卡片</td></tr><tr><td>13</td><td>吃自己的狗粮</td><td>你本人用它准备 HMI 面试</td><td>④ D1</td></tr><tr><td>14</td><td>帕累托</td><td>先做单选、多选、开放三种题型</td><td>② 题库结构</td></tr><tr><td>15</td><td>二阶效应</td><td>接 AI 评分更省事，但要联网和上传回答</td><td>① 6 件事</td></tr><tr><td>16</td><td>逆向思维</td><td>先列不做的事</td><td>② 明确不做</td></tr><tr><td>17</td><td>可逆决策</td><td>上架受限，等你决定；题库可改</td><td>⑤</td></tr><tr><td>18</td><td>证据分级</td><td>已知证据 / 推断分开写</td><td>全文</td></tr><tr><td>19</td><td>规模化思维</td><td>100 倍时先坏题库加载和存储</td><td>06</td></tr><tr><td>20</td><td>刻意练习</td><td>计时、即时反馈、错题间隔复习</td><td>05 工具</td></tr></tbody></table></div><h3>补充模型</h3><ul><li><b>锚点量表</b>：每一档写清楚长什么样，自评才有参照；这也是设计评审常用的方法</li><li><b>可测的承诺</b>：“不联网”写成测试项：对外请求数为 0</li><li><b>首轮失败记录</b>：保留第一次失败的原因（答案位置偏 B、用时向上取整），比只给通过结果可信</li><li><b>引用对账</b>：题目里的数字和抓取原文逐条比对，写进测试</li><li><b>假时钟</b>：计时功能不用真的等，用 page.clock 快进</li><li><b>工具即作品集</b>：这个工具展示了出题、计时、反馈和可访问性的设计能力</li></ul><figure class="ai"><img data-img="boxes" alt="黑板上用粉笔画的五个盒子和箭头，表示间隔复习" width="720" height="540"><figcaption>错题盒子插图（AI 生成）</figcaption></figure></section><section id="rounds" class="sec"><p class="no">09</p><h2>去 AI 味：5 轮迭代记录</h2><p class="lead">每轮写发现、改动和检查结果。原始记录见 iterations/ROUND_LOG.md。</p><ol class="rounds"><li><b>R1 · 套话和口头禅</b><p>发现：套话词扫描命中 [&#x27;不靠&#x27;]（补充模型「假时钟」一句写了「不靠等待来测」）；「就是」出现 2 次，都是口头填充；「直接」出现 2 次，都在「没有直接样本」里，表示证据类型，保留。</p><p>改动：「不靠等待来测」改成「不用真的等」；两处「就是」改成「是目标用户」「你自己每天用来练习」。</p><p>检查：套话词命中 []；「就是」0 次</p></li><li><b>R2 · 事实对账</b><p>发现：首屏写「9 道引用公开原文」，04 七问却写「t2：5 道引用题」，① 的 6 件事和风险表写「5 条事实引用」。对照 bank.json：引用题 9 道、来源 5 个；t2 逐条对账的是其中 5 条数字或条款（2 秒 / 12 秒、4.5:1、24×24、1.4.1、User control and freedom）。把来源数、引用题数、对账条数混成了一个数。</p><p>改动：4 处改成「9 道题引用 5 个来源，其中 5 条数字或条款由 t2 对账」的说法。</p><p>检查：「5 道引用题」0 处（改前 1）；「9 道」4 处</p></li><li><b>R3 · 说的和画的对不上</b><p>发现：截图核对：① 题干继承了 h2 的粉笔下划线，题干折成两行时，下划线画在第一行中间，看起来像划重点（02、10 号截图）；② 没有错题时，「错题本」标签上仍显示一个「0」徽标：代码设了 hidden，但 .badge 的 display:inline-block 把 hidden 覆盖了（10、12 号截图）。</p><p>改动：题干去掉下划线；样式表加 [hidden]{display:none!important}。</p><p>检查：重新截图：题干无下划线；无错题时徽标不显示（t5 徽标测试仍为 5）</p></li><li><b>R4 · 说大话检查</b><p>发现：「离线打开 / 离线 zip 也能用」写了 3 处，但没有任何测试用 file:// 打开过；「Excel 可打开」1 处，本机没有 Excel，只验证了 CSV 带 BOM。</p><p>改动：新写 t6_offline.mjs 用 file:// 打开刷题板（结果 t6: 5/5），离线说法后面注明「t6 在 Chromium 里测过」；Excel 改成「带 BOM，便于 Excel 识别中文，没有在 Excel 里实测」，刷题板按钮去掉「Excel 可打开」。</p><p>检查：t6: 5/5；「Excel 可打开」0 处</p></li><li><b>R5 · 按求职者的眼光做一道多选</b><p>发现：在刷题板里做一道多选，只选 1 个正确项：反馈只写「部分正确，得分 0.33」或「0.5」，所有正确项都标「✓ 正确答案」，看不出哪个是自己选的、哪个漏了，也不知道分数怎么来的（02 号截图：选了 A，A、B 都只标「正确答案」）。</p><p>改动：多选反馈改成「部分正确，得分 0.5（选对 1 项，漏选 1 项，错选 0 项）」这种写法；正确项分别标「你选了」「你漏选了」；t5 加 2 项检查。</p><p>检查：t5: 67/67 通过</p></li></ol></section><section id="verify" class="sec"><p class="no">10</p><h2>验证</h2><p class="lead">所有结果都来自本目录 trials/ 下的脚本，可以重跑。</p><img class="wide" src="media/tests.svg" alt="测试结果条形图" width="980" height="340"><div class="tw"><table><thead><tr><th scope="col">检查</th><th scope="col">结果</th><th scope="col">原始记录</th></tr></thead><tbody><tr><td>t1 核心逻辑（Node）</td><td>67/67，其中反例 24 个</td><td>trials/t1_result.json</td></tr><tr><td>t2 题库检查 + 引用对账</td><td>27/27</td><td>trials/t2_result.json</td></tr><tr><td>t3 ajv + ts-fsrs</td><td>7/7</td><td>trials/t3_result.json</td></tr><tr><td>t3 genanki 导出</td><td>40 条笔记 / 40 张卡</td><td>trials/t3_genanki_result.json</td></tr><tr><td>t5 页面工具（本地 Chromium）</td><td>67/67；axe 5 个状态和首页 0 违规</td><td>trials/t5_result.json</td></tr><tr><td>t5 页面工具（线上 GitHub Pages）</td><td>67/67</td><td>trials/t5_live_result.json</td></tr><tr><td>shot21 截图 + 文案检查</td><td>14/14</td><td>trials/shot21_result.json</td></tr><tr><td>shot21（线上）</td><td>14/14</td><td>trials/shot21_live_result.json</td></tr><tr><td>t6 离线打开（file://）</td><td>5/5</td><td>trials/t6_result.json</td></tr><tr><td>测试浏览器</td><td>(X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Sa</td><td>trials/t5_result.json</td></tr><tr><td>Anki 桌面版导入 .apkg</td><td>受限，等你验证</td><td>—</td></tr><tr><td>闲鱼 / 小红书上架</td><td>受限，等你决定</td><td>—</td></tr></tbody></table></div></section></main>
-<footer class="foot"><p>题库自编；示例数据由测试脚本生成。价格是建议值，判断标推断。时间均为上海时间（UTC+8）。插图为 AI 生成。代码 MIT 许可。</p><p><a href="https://github.com/wulinjun007/sidebiz-21-interview-drill-board">GitHub 仓库</a> · <a href="report.md">完整报告 report.md</a></p></footer></div>
-<script src="assets/img-data.js"></script><script>document.querySelectorAll("img[data-img]").forEach(function(i){var s=(window.IMG||{})[i.getAttribute("data-img")];if(s)i.src=s;});</script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面试刷题板｜游戏交互 × HMI 模拟面试练习</title>
+<meta name="description" content="给游戏交互与 HMI 设计岗的网页练习工具：40 道自编题，选择题即时判分，开放题计时作答并按四项量表自评，错题按天复习；附 20 个 GitHub 项目核验、50 个设计仓库与全球规范坐标。">
+<meta name="theme-color" content="#060607">
+<meta property="og:title" content="面试刷题板｜把面试，练成肌肉记忆">
+<meta property="og:description" content="40 道自编题，3 种练习方式，记录只存本机。游戏交互 × HMI 设计岗的网页练习工具。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wulinjun007.github.io/sidebiz-21-interview-drill-board/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 6.8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.6L12 12.7 3.5 8.1 12 3.5Z"/><path d="m3.5 12 8.5 4.6 8.5-4.6M3.5 15.9l8.5 4.6 8.5-4.6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8L12 3.6Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5S14.4 18.1 12 20.5C9.6 18.1 8.5 15.3 8.5 12S9.6 5.9 12 3.5Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.4c0 4.2-2.7 7.4-7 9.1-4.3-1.7-7-4.9-7-9.1V6l7-2.5Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 8.5-3.5 3.5 3.5 3.5M15.5 8.5l3.5 3.5-3.5 3.5M13.5 6l-3 12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.8v12.4l10-6.2-10-6.2Z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5M19 4.5V8h-3.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.5c2.7-.7 5.2-.3 7.5 1.2 2.3-1.5 4.8-1.9 7.5-1.2v12c-2.7-.7-5.2-.3-7.5 1.2-2.3-1.5-4.8-1.9-7.5-1.2v-12Z"/><path d="M12 6.7v12"/></symbol>
+</svg>
+<header class="nav" id="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="面试刷题板 首页"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8.5" fill="#c9f65a"/><path d="M9 10.2h13M9 16h8.5M9 21.8h13" stroke="#0b0d07" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="22.8" cy="16" r="2.1" fill="#0b0d07"/></svg><span class="brand-name">面试刷题板</span><span class="brand-code">DRILL / 21</span></a>
+    <nav class="nav-links" aria-label="页面目录"><a href="#tool">试用</a><a href="#modes">练习</a><a href="#bank">题库</a><a href="#brief">方案</a><a href="#github">项目</a><a href="#design">设计参照</a><a href="#proof">证据</a></nav>
+    <div class="nav-actions">
+      <a class="nav-cta" href="app.html">开始刷题 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">菜单</button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="移动端目录" hidden><a href="#tool">试用<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="#modes">练习<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="#bank">题库<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="#brief">方案<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="#github">项目<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="#design">设计参照<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="#proof">证据<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a></nav>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-ambient" aria-hidden="true"></div>
+  <div class="hero-ambient b" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="dot"></span>方向 21 · 游戏交互 × HMI</p>
+        <h1 class="reveal" style="--d:60ms">把面试，<br><span class="accent">练成肌肉记忆。</span></h1>
+        <p class="hero-sub reveal" style="--d:120ms">给游戏交互与 HMI 设计岗的网页练习工具。40 道自编题，选择题即时判分，开放题计时作答、按四项量表自评，错题按 0 / 1 / 3 / 7 / 14 天复习。</p>
+        <div class="hero-cta reveal" style="--d:170ms">
+          <a class="btn btn-primary" href="app.html">打开刷题板 <svg class="ic " aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          <a class="btn btn-ghost" href="#tool"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-play"></use></svg> 在本页试用</a>
+        </div>
+        <p class="hero-note reveal" style="--d:210ms"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-lock"></use></svg> 记录只存这台设备的浏览器 · 不联网 · 不收集答题数据</p>
+      </div>
+      <div class="hero-stage reveal" style="--d:220ms">
+  <div class="stage-wrap" id="hero-tilt">
+    <div class="deck-back deck-back-2" aria-hidden="true"></div>
+    <div class="deck-back deck-back-1" aria-hidden="true"></div>
+    <div class="slide-card" id="hero-slide" role="img" aria-label="模拟面试界面示意：H06 开放题，剩余 0:47；四项自评分别是结构 3 分、具体性 2 分、取舍 3 分、用户与安全视角 3 分。">
+      <div class="slide-top" aria-hidden="true">
+        <span class="live-pill"><i></i>MOCK INTERVIEW · HMI</span>
+        <span class="slide-step">03 / 05</span>
+      </div>
+      <div class="slide-main" aria-hidden="true">
+        <div>
+          <p class="slide-meta">开放题 · H06 · 建议作答 90 秒</p>
+          <p class="slide-q">行驶中视频功能被禁用。用户点了视频按钮，应该看到什么？</p>
+        </div>
+        <div class="ring"><div class="ring-inner"><b>0:47</b><span>剩余</span></div></div>
+      </div>
+      <div class="rubric-mini" aria-hidden="true">
+        <div class="rubric-row"><span>结构</span><div class="segs"><i class="seg on" style="--i:0"></i><i class="seg on" style="--i:1"></i><i class="seg on" style="--i:2"></i><i class="seg" style="--i:3"></i></div><b>3/4</b></div>
+        <div class="rubric-row"><span>具体性</span><div class="segs"><i class="seg on" style="--i:0"></i><i class="seg on" style="--i:1"></i><i class="seg" style="--i:2"></i><i class="seg" style="--i:3"></i></div><b>2/4</b></div>
+        <div class="rubric-row"><span>取舍</span><div class="segs"><i class="seg on" style="--i:0"></i><i class="seg on" style="--i:1"></i><i class="seg on" style="--i:2"></i><i class="seg" style="--i:3"></i></div><b>3/4</b></div>
+        <div class="rubric-row"><span>用户与安全</span><div class="segs"><i class="seg on" style="--i:0"></i><i class="seg on" style="--i:1"></i><i class="seg on" style="--i:2"></i><i class="seg" style="--i:3"></i></div><b>3/4</b></div>
+      </div>
+      <div class="slide-foot" aria-hidden="true">
+        <span class="score-pill"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg> 自评 2.75 / 4 · 好</span>
+        <span>参考要点已展开 4 条</span>
+      </div>
+    </div>
+    <div class="float-card float-a" aria-hidden="true">
+      <div class="fc-top"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-target"></use></svg> 即时判分</div>
+      <strong>多选 · 部分正确 0.5</strong>
+      <small>选对 1 项 · 漏选 1 项 · 错选 0 项</small>
+    </div>
+    <div class="float-card float-b" aria-hidden="true">
+      <div class="fc-top"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-layers"></use></svg> 错题本 · LEITNER</div>
+      <strong>明天到期 5 题</strong>
+      <div class="fc-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</div>
+    </div>
+    <div class="hero-stats reveal" style="--d:280ms" aria-label="关键数据">
+      <div><strong data-count="40">40</strong><span>道自编题，5 个分类</span></div>
+      <div><strong data-count="9">9</strong><span>道引用 5 个公开来源</span></div>
+      <div><strong data-count="3">3</strong><span>种练习：刷题、模拟面试、错题本</span></div>
+      <div><strong data-count="0">0</strong><span>个对外请求（t5 实测）</span></div>
+    </div>
+  </div>
+</section>
+<section class="section dark" id="tool">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="section-kicker"><span>01</span>立即体验</p>
+      <h2>不用下载。<br><span class="muted">这一页就是刷题板。</span></h2>
+      <p class="lead">下面嵌入的是完整应用（app.html）。题库、核心逻辑和页面都在仓库里，整个文件夹下载后也能离线打开：t6 在 Chromium 用 file:// 实测，刷题、记录、刷新后保留都正常；其他浏览器没测。</p>
+    </header>
+    <div class="device reveal">
+      <div class="device-bar">
+        <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="device-url">app.html <span>· 本机运行 · 无账号</span></div>
+        <div class="device-flags"><span class="pill-ok">0 网络请求</span><span class="pill">localStorage</span></div>
+      </div>
+      <iframe id="tool-frame" src="app.html" title="面试刷题板（嵌入）" loading="lazy"></iframe>
+    </div>
+    <div class="tool-foot reveal">
+      <p>想单独打开？<a href="app.html">新标签进入刷题板 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+      <ul class="file-links" aria-label="题库和逻辑文件">
+        <li><a href="data/bank.json">题库 JSON</a></li>
+        <li><a href="data/bank.schema.json">题库 Schema</a></li>
+        <li><a href="lib/drill-core.js">核心逻辑</a></li>
+        <li><a href="samples/sources.json">引用原文摘录</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="section light" id="modes">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="section-kicker"><span>02</span>三种练习</p>
+      <h2>刷题、开口、复习。<br><span class="muted">一套节奏。</span></h2>
+      <p class="lead">选择题练判断，开放题练表达，错题本管住记忆。每个环节都有明确的反馈和下一步；不需要注册，也没有需要联网的评分服务。</p>
+    </header>
+    <div class="mode-tabs reveal" role="tablist" aria-label="练习模式">
+      <button type="button" role="tab" id="mode-tab-drill" aria-controls="mode-panel-drill" aria-selected="true">刷题 <span>20 单选 · 7 多选</span></button>
+      <button type="button" role="tab" id="mode-tab-mock" aria-controls="mode-panel-mock" aria-selected="false" tabindex="-1">模拟面试 <span>13 道开放题</span></button>
+      <button type="button" role="tab" id="mode-tab-review" aria-controls="mode-panel-review" aria-selected="false" tabindex="-1">错题本 <span>Leitner 5 盒</span></button>
+    </div>
+    <div class="mode-stage reveal">
+      <div role="tabpanel" id="mode-panel-drill" aria-labelledby="mode-tab-drill" class="mode-panel">
+  <div class="mode-visual"><div class="ui-card">
+  <div class="ui-meta"><span>刷题 · 游戏交互 · 单选</span><b>01 / 05</b></div>
+  <p class="ui-stem">动作游戏里，按下攻击键后角色要先播 200ms 起手动作。测试时玩家说“不跟手”。不改起手时长，最先试哪一项？</p>
+  <div class="opt right"><b>A</b><span>按下的瞬间给出音效和手柄震动等即时反馈</span><span class="mark">✓ 正确答案</span></div><div class="opt"><b>B</b><span>把起手动画换成更华丽的特效</span></div><div class="opt"><b>C</b><span>在设置里加“攻击灵敏度”滑杆</span></div><div class="opt"><b>D</b><span>在教程里解释起手时间</span></div>
+  <div class="ui-fb"><strong><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg> 回答正确</strong>玩家要的是“我的输入被收到了”的确认。按下即反馈让系统状态可见，起手时长可以继续作为玩法设计保留。</div>
+</div></div>
+  <div class="mode-copy">
+    <p class="eyebrow">即时判分</p>
+    <h3>选完就知道：对在哪，错在哪。</h3>
+    <ul class="check-list">
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg>随机 / 按分类 / 限时 60 秒；超时自动提交</li>
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg>多选按“选对 − 选错”给部分分，标出你选了、漏选了、错选了哪些项</li>
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg>引用题附出处链接；选项按种子乱序，避免靠位置记忆</li>
+    </ul>
+  </div>
+</div>
+      <div role="tabpanel" id="mode-panel-mock" aria-labelledby="mode-tab-mock" class="mode-panel" hidden>
+  <div class="mode-visual"><div class="ui-card mock-ui">
+  <div class="ui-meta"><span>模拟面试 · HMI · 开放题</span><b>02 / 05</b></div>
+  <div class="mock-timer">
+    <div><b>01:17</b><span>作答剩余 · 本题 90 秒</span></div>
+    <div class="wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
+  </div>
+  <div class="steps">
+    <div class="step done"><b>01</b>准备 30 秒</div>
+    <div class="step now"><b>02</b>计时作答</div>
+    <div class="step"><b>03</b>四项自评</div>
+    <div class="step"><b>04</b>参考要点</div>
+  </div>
+  <div class="ui-fb"><strong><svg class="ic ic-sm" aria-hidden="true"><use href="#i-clock"></use></svg> 可暂停 · 不计入用时</strong>准备结束自动进入作答；答完按结构、具体性、取舍、用户与安全视角四档自评，小结指出最弱项。</div>
+</div></div>
+  <div class="mode-copy">
+    <p class="eyebrow">开口练</p>
+    <h3>30 秒准备，把答案讲给计时器听。</h3>
+    <ul class="check-list">
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg>只出开放题：30 秒准备 → 30–120 秒作答，可暂停</li>
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg>答完对照四项量表自评，每项 4 档都有文字锚点</li>
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg>再看参考要点；整轮结束给各维度均分、最弱项和逐题用时</li>
+    </ul>
+  </div>
+</div>
+      <div role="tabpanel" id="mode-panel-review" aria-labelledby="mode-tab-review" class="mode-panel" hidden>
+  <div class="mode-visual"><div class="ui-card review-ui">
+  <div class="ui-meta"><span>错题本 · LEITNER 5 盒</span><b>5 题到期</b></div>
+  <div class="box-row">
+    <div class="box now"><span>BOX 1</span><b>5</b><small>0 天</small></div>
+    <div class="box"><span>BOX 2</span><b>4</b><small>1 天</small></div>
+    <div class="box"><span>BOX 3</span><b>2</b><small>3 天</small></div>
+    <div class="box"><span>BOX 4</span><b>1</b><small>7 天</small></div>
+    <div class="box"><span>BOX 5</span><b>0</b><small>14 天</small></div>
+  </div>
+  <div class="review-note"><b>今天复习 5 题。</b>答对升一盒，答错回第 1 盒；开放题自评均分低于 2.5 也进错题本（建议值）。升到第 5 盒算掌握。</div>
+</div></div>
+  <div class="mode-copy">
+    <p class="eyebrow">间隔复习</p>
+    <h3>错过的题，按天回来找你。</h3>
+    <ul class="check-list">
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg>Leitner 5 个盒子，间隔 0 / 1 / 3 / 7 / 14 天（建议值）</li>
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg>答对升一盒，答错回第 1 盒；到期题数显示在标签上</li>
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"></use></svg>到期题可以单独开始一轮复习，不用重新设置范围</li>
+    </ul>
+  </div>
+</div>
+    </div>
+    <div class="flow reveal">
+      <div class="flow-item"><span class="f-no">STEP 01</span><h4>选范围</h4><p>随机、按分类或限时；决定要不要包含开放题。</p></div>
+      <div class="flow-item"><span class="f-no">STEP 02</span><h4>作答或开口</h4><p>选择题点选；开放题先写要点，再出声讲一遍。</p></div>
+      <div class="flow-item"><span class="f-no">STEP 03</span><h4>看反馈</h4><p>对错、部分分、解析与出处；开放题对照参考要点。</p></div>
+      <div class="flow-item"><span class="f-no">STEP 04</span><h4>到期复习</h4><p>错题进入 5 盒，按 0 / 1 / 3 / 7 / 14 天回来。</p></div>
+    </div>
+  </div>
+</section>
+<section class="section dark" id="bank">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="section-kicker"><span>03</span>题库图谱</p>
+      <h2>40 道题，<br><span class="muted">一眼看清结构。</span></h2>
+      <p class="lead">5 个分类，3 种题型，每格代表 1 道题。40 道全部自编；9 道引用 5 个公开来源，其中 5 条具体数字或条款由 t2 逐条对账。</p>
+    </header>
+    <div class="bank-grid">
+      <div class="bank-map card reveal">
+        <div class="card-head"><h3>题目分布</h3><span class="tag">每格 = 1 题</span></div>
+        <div class="bank-row"><div class="b-name">游戏交互<small>GAME · 10 题</small></div><div class="dots" aria-hidden="true"><span class="qdot single" title="G01 · 单选"></span><span class="qdot single" title="G02 · 单选"></span><span class="qdot multi" title="G03 · 多选"></span><span class="qdot single" title="G04 · 单选"></span><span class="qdot open" title="G05 · 开放"></span><span class="qdot single" title="G06 · 单选"></span><span class="qdot multi" title="G07 · 多选"></span><span class="qdot single" title="G08 · 单选"></span><span class="qdot open" title="G09 · 开放"></span><span class="qdot single" title="G10 · 单选"></span></div><div class="b-count">10</div></div><div class="bank-row"><div class="b-name">HMI / 智能座舱<small>HMI · 10 题</small></div><div class="dots" aria-hidden="true"><span class="qdot single" title="H01 · 单选"></span><span class="qdot single" title="H02 · 单选"></span><span class="qdot multi" title="H03 · 多选"></span><span class="qdot single" title="H04 · 单选"></span><span class="qdot single" title="H05 · 单选"></span><span class="qdot open" title="H06 · 开放"></span><span class="qdot single" title="H07 · 单选"></span><span class="qdot multi" title="H08 · 多选"></span><span class="qdot open" title="H09 · 开放"></span><span class="qdot single" title="H10 · 单选"></span></div><div class="b-count">10</div></div><div class="bank-row"><div class="b-name">设计方法与协作<small>METHOD · 8 题</small></div><div class="dots" aria-hidden="true"><span class="qdot single" title="M01 · 单选"></span><span class="qdot single" title="M02 · 单选"></span><span class="qdot multi" title="M03 · 多选"></span><span class="qdot single" title="M04 · 单选"></span><span class="qdot open" title="M05 · 开放"></span><span class="qdot single" title="M06 · 单选"></span><span class="qdot single" title="M07 · 单选"></span><span class="qdot multi" title="M08 · 多选"></span></div><div class="b-count">08</div></div><div class="bank-row"><div class="b-name">作品集讲述<small>PORTFOLIO · 6 题</small></div><div class="dots" aria-hidden="true"><span class="qdot open" title="P01 · 开放"></span><span class="qdot open" title="P02 · 开放"></span><span class="qdot open" title="P03 · 开放"></span><span class="qdot open" title="P04 · 开放"></span><span class="qdot single" title="P05 · 单选"></span><span class="qdot single" title="P06 · 单选"></span></div><div class="b-count">06</div></div><div class="bank-row"><div class="b-name">情景题<small>SCENE · 6 题</small></div><div class="dots" aria-hidden="true"><span class="qdot open" title="S01 · 开放"></span><span class="qdot open" title="S02 · 开放"></span><span class="qdot open" title="S03 · 开放"></span><span class="qdot single" title="S04 · 单选"></span><span class="qdot multi" title="S05 · 多选"></span><span class="qdot open" title="S06 · 开放"></span></div><div class="b-count">06</div></div>
+        <div class="legend" aria-label="题型图例">
+          <span><i class="lg single"></i>单选 20</span>
+          <span><i class="lg multi"></i>多选 7</span>
+          <span><i class="lg open"></i>开放题 13</span>
+        </div>
+        <div class="bank-check" aria-label="题库校验摘要">
+          <div><span>t2 题库检查</span><b>27/27 通过</b></div>
+          <div><span>单选答案分布</span><b>A / B / C / D = 5 / 5 / 5 / 5</b></div>
+          <div><span>结构校验</span><b>Schema + 跨字段补查</b></div>
+        </div>
+      </div>
+      <div class="bank-side">
+        <div class="bank-stats card reveal" style="--d:100ms">
+          <div class="donut-wrap" role="img" aria-label="题型配比：单选 20 道，多选 7 道，开放题 13 道">
+            <div class="donut"></div>
+            <div class="donut-center"><div><b>40</b><span>QUESTIONS</span></div></div>
+          </div>
+          <div class="cat-bars" aria-label="分类题量">
+            <div class="cat-bar"><span>游戏交互</span><i style="--w:100%;--c:var(--lime)"></i><b>10</b></div><div class="cat-bar"><span>HMI / 智能座舱</span><i style="--w:100%;--c:var(--sky)"></i><b>10</b></div><div class="cat-bar"><span>设计方法与协作</span><i style="--w:80%;--c:#f4f4f0"></i><b>8</b></div><div class="cat-bar"><span>作品集讲述</span><i style="--w:60%;--c:var(--coral)"></i><b>6</b></div><div class="cat-bar"><span>情景题</span><i style="--w:60%;--c:#8f93a0"></i><b>6</b></div>
+          </div>
+        </div>
+        <div class="source-card card reveal" style="--d:160ms">
+          <div class="card-head"><h3>5 个公开来源 · 9 道引用题</h3><span class="tag">2026-12-17 抓取</span></div>
+          <a class="source-item" href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener noreferrer"><span class="s-title">NN/g 十条可用性启发式<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span><span class="s-date">2026-12-17</span><span class="s-ids">用于 G01、G02、M02</span></a><a class="source-item" href="https://www.w3.org/TR/WCAG22/#contrast-minimum" target="_blank" rel="noopener noreferrer"><span class="s-title">WCAG 2.2 · 1.4.3 对比度<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span><span class="s-date">2026-12-17</span><span class="s-ids">用于 H05、S01</span></a><a class="source-item" href="https://www.w3.org/TR/WCAG22/#target-size-minimum" target="_blank" rel="noopener noreferrer"><span class="s-title">WCAG 2.2 · 2.5.8 目标尺寸<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span><span class="s-date">2026-12-17</span><span class="s-ids">用于 H02</span></a><a class="source-item" href="https://www.w3.org/TR/WCAG22/#use-of-color" target="_blank" rel="noopener noreferrer"><span class="s-title">WCAG 2.2 · 1.4.1 不只用颜色<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span><span class="s-date">2026-12-17</span><span class="s-ids">用于 G10</span></a><a class="source-item" href="https://www.federalregister.gov/documents/2013/04/26/2013-09883/visual-manual-nhtsa-driver-distraction-guidelines-for-in-vehicle-electronic-devices" target="_blank" rel="noopener noreferrer"><span class="s-title">NHTSA 2013 视觉-手动分心指南<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span><span class="s-date">2026-12-17</span><span class="s-ids">用于 H01、S03</span></a>
+        </div>
+      </div>
+    </div>
+    <details class="deep reveal">
+      <summary>展开：引用口径与 5 条对账内容</summary>
+      <div class="details-body">
+        <p>9 道引用题分布在 G01、G02、G10、H01、H02、H05、M02、S01、S03，来源共 5 个。t2 对账的是其中 5 条具体数字或条款：NHTSA 的 2 秒 / 12 秒、WCAG 1.4.3 的 4.5:1、WCAG 2.5.8 的 24×24、WCAG 1.4.1 的“不只用颜色”、Nielsen 的 User control and freedom。原文摘录在 <code>samples/sources.json</code>。</p>
+        <p>题库为作者自编，没有使用付费题库或公司真题；引用公开资料的地方在题目解析里附出处链接。涉及标准的内容会随标准更新复核，不把一份 2013 年的美国自愿性指南当成所有市场的法规。</p>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="section light" id="brief">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="section-kicker"><span>04</span>方案与价值</p>
+      <h2>先验证 7 天，<br><span class="muted">再决定要不要卖。</span></h2>
+      <p class="lead">首发选「设计 / 交互岗模拟面试」，HMI 基础认知作为其中一个分类，作品集自测放二期。下面的判断分成三类：可核对的事实、跑过的测试、标了「推断」或「建议值」的假设。</p>
+    </header>
+    <div class="decision-grid"><article class="decision card reveal" style="--d:0ms"><div class="d-top"><span class="d-no">DECISION 01</span><span class="tag">选题</span></div><h3>首发选题</h3><p class="dec">设计 / 交互岗模拟面试（游戏交互 + HMI 两组题）</p><p class="why">你本人正在准备 HMI 面试，能每天自用；开放题 + 量表是这个选题的差异（见 ①）。</p></article><article class="decision card reveal" style="--d:50ms"><div class="d-top"><span class="d-no">DECISION 02</span><span class="tag">内容</span></div><h3>题库来源</h3><p class="dec">全部自编 40 题；9 道引用 5 个公开来源，原文都抓取核对过</p><p class="why">不碰付费题库和公司真题；摘录见 samples/sources.json，其中 5 条数字或条款由 t2 对账。</p></article><article class="decision card reveal" style="--d:100ms"><div class="d-top"><span class="d-no">DECISION 03</span><span class="tag">评分</span></div><h3>开放题怎么评</h3><p class="dec">四项量表自评（结构、具体性、取舍、用户与安全视角），每项 4 档都有描述</p><p class="why">不接 AI：不需要联网和 API key，没有录音上传；代价是自评可能偏高（推断）。</p></article><article class="decision card reveal" style="--d:150ms"><div class="d-top"><span class="d-no">DECISION 04</span><span class="tag">数据</span></div><h3>数据放哪</h3><p class="dec">浏览器 localStorage；可导出 CSV、Markdown、JSON 备份，可导入</p><p class="why">不需要账号和服务器；t5 统计对外请求为 0。</p></article><article class="decision card reveal" style="--d:200ms"><div class="d-top"><span class="d-no">DECISION 05</span><span class="tag">部署</span></div><h3>部署</h3><p class="dec">GitHub Pages 静态页；整个文件夹也能离线打开（t6 在 Chromium 测过）</p><p class="why">在线表格需要登录，答题记录会存在表格平台上（推断）；静态页没有这个问题。</p></article><article class="decision card reveal" style="--d:250ms"><div class="d-top"><span class="d-no">DECISION 06</span><span class="tag">商业</span></div><h3>卖什么</h3><p class="dec">工具代码 MIT 开源；卖题包扩展和含讲解版</p><p class="why">公开仓库里的 40 题任何人都能用，单卖工具缺少理由；是否把题库移出公开仓库需要你决定。</p></article></div>
+    <div class="plan-grid">
+      <div class="timeline card reveal">
+        <div class="card-head"><h3>7 天最小验证</h3><span class="tag">D1 → D7 · 产出驱动</span></div>
+        <div class="timeline-list"><div class="tl-row today"><span class="tl-day">D1</span><p class="tl-act">你用模拟面试跑 2 轮（10 道开放题），标出不顺手的地方和不准的题</p><span class="tl-out">问题清单</span></div><div class="tl-row"><span class="tl-day">D2</span><p class="tl-act">按清单改题，补到不超过 50 题；t1、t2 重跑</p><span class="tl-out">新版题库 + 测试记录</span></div><div class="tl-row"><span class="tl-day">D3</span><p class="tl-act">录 60 秒演示（按 ⑤ 的分镜；只用字幕，不用真人声音）</p><span class="tl-out">演示视频</span></div><div class="tl-row"><span class="tl-day">D4</span><p class="tl-act">写上架详情、FAQ、退款说明草稿</p><span class="tl-out">草稿（不发布）</span></div><div class="tl-row"><span class="tl-day">D5</span><p class="tl-act">你确认后自己上架</p><span class="tl-out">上架链接（你本人操作）</span></div><div class="tl-row"><span class="tl-day">D6–7</span><p class="tl-act">观察咨询和下载；你继续每天练 1 轮</p><span class="tl-out">咨询记录 + 练习记录</span></div></div>
+      </div>
+      <div class="thresholds reveal" style="--d:100ms">
+        <div class="threshold ok"><span class="th-label">成功线</span><strong>7 天内咨询 ≥10 次，或付费 ≥3 单</strong><p>并且你自己练满 5 轮，觉得比看 PDF 有用（建议值）。</p></div><div class="threshold watch"><span class="th-label">继续观察</span><strong>咨询 3–9 次，付费 1–2 单</strong><p>再跑 7 天，只改标题和演示（建议值）。</p></div><div class="threshold stop"><span class="th-label">止损线</span><strong>7 天 0 单，且咨询 <3 次</strong><p>停止售卖，工具留作自用和作品集（建议值）。</p></div>
+      </div>
+    </div>
+    <div class="value-grid" id="salary">
+      <div class="salary card reveal">
+        <div class="card-head"><h3>这套能力在 HMI 求职里值多少</h3><span class="tag warn">四档均为推断</span></div>
+        <div class="salary-list"><div class="salary-row"><div class="sl-name">入门<small>UI / 交互设计师（会做小工具）</small></div><div class="sl-track"><i class="sl-fill" style="--w:28%"></i></div><b class="sl-val">12–20 万</b></div><div class="salary-row"><div class="sl-name">中级<small>座舱 HMI 交互设计师</small></div><div class="sl-track"><i class="sl-fill" style="--w:50%"></i></div><b class="sl-val">20–35 万</b></div><div class="salary-row"><div class="sl-name">资深<small>资深 HMI / 体验设计师</small></div><div class="sl-track"><i class="sl-fill" style="--w:78%"></i></div><b class="sl-val">35–60 万</b></div><div class="salary-row"><div class="sl-name">负责人<small>设计负责人 / 设计培训负责人</small></div><div class="sl-track"><i class="sl-fill" style="--w:96%"></i></div><b class="sl-val">60 万以上</b></div></div>
+        <p class="fine">没有可核验的招聘数据，区间是推断，只用来排优先级；以招聘平台的实时岗位为准。计时作答、暂停、超时自动提交，和车机里“任务要在有限的视线时间内完成”是同一类问题（推断）。</p>
+      </div>
+      <div class="pricing card reveal" style="--d:100ms">
+        <div class="card-head"><h3>定价阶梯</h3><span class="tag warn">全部为建议值 · 尚未发布</span></div>
+        <div class="pricing-grid"><div class="price-tier free"><span class="pt-name">免费版</span><b class="pt-price">¥0</b><span class="pt-desc">公开网页上的 40 题和全部功能，用来换信任和咨询。</span></div><div class="price-tier"><span class="pt-name">离线包</span><b class="pt-price">¥9.9</b><span class="pt-desc">离线 zip + 使用说明 + 12 个月内的题目更正。建议值。</span></div><div class="price-tier"><span class="pt-name">题库扩展包</span><b class="pt-price">¥19.9 / 30 题</b><span class="pt-desc">每包 30 道新题，例如「座舱语音交互」「游戏系统界面」。建议值。</span></div><div class="price-tier"><span class="pt-name">含讲解版</span><b class="pt-price">¥29.9</b><span class="pt-desc">每题 300–500 字讲解和回答结构示例 + Anki 牌组。建议值。</span></div></div>
+        <p class="fine">当前没有发布任何付费内容；标价 × 已售不能当收入。静态文件挡不住转发，收费点放在新题包与讲解。</p>
+      </div>
+    </div>
+    <details class="deep reveal">
+      <summary>展开：与前几个方向的关系 · 三个选题对比 · 已知证据口径</summary>
+      <div class="details-body"><div class="tw"><table><thead><tr><th scope="col">方向</th><th scope="col">关系</th><th scope="col">本方向怎么用</th></tr></thead><tbody><tr><td>05 汽车 HMI 知识库</td><td>知识来源</td><td>H 类题的知识点（分心指南、对比度、告警分级）和 05 的条目对得上；新题先查 05</td></tr><tr><td>10 游戏 / HMI 设计岗位日更表</td><td>岗位要求的来源</td><td>按 10 里岗位要求出现的技能调整题目分布（推断，尚未统计）</td></tr><tr><td>20 JD 摘录板</td><td>上游工具</td><td>20 摘下来的 JD 技能词，可以作为挑题范围；两者都是本机存储、可导出</td></tr><tr><td>03 作品集叙事审阅</td><td>作品集题的对照</td><td>P 类题（作品集讲述）的要点和 03 的审阅清单一致；作品集自测放二期时复用 03</td></tr><tr><td>18 多模态语音测试用例</td><td>情景题素材</td><td>H03、S04 两道语音确认题来自 18 的测试思路：易混淆指令要确认、可撤销</td></tr><tr><td>16 座舱拆解周报</td><td>题目更新来源</td><td>周报里拆到的新交互可以改写成情景题（推断，需你确认是否复用）</td></tr></tbody></table></div><div class="tw"><table><thead><tr><th scope="col">选题</th><th scope="col">什么时候练</th><th scope="col">痛点</th><th scope="col">现成替代</th><th scope="col">付费意愿</th><th scope="col">结论</th></tr></thead><tbody><tr><td>设计 / 交互岗模拟面试</td><td>拿到面试通知后的 1–3 天；面试前一晚</td><td>只看面经不开口；不知道 2 分钟能讲多少；没人陪练</td><td>朋友陪练、面经帖、和 AI 对话</td><td>中（推断）</td><td>首发：你本人是目标用户；开放题计时 + 量表自评是 PDF 做不到的</td></tr><tr><td>HMI 基础认知测评</td><td>考虑转行时；投 HMI 岗之前</td><td>不知道分心指南、告警分级、方控这些知识点自己掌握多少</td><td>行业文章、标准原文</td><td>低到中（推断）</td><td>不单独首发：作为首发里的 HMI 分类（10 题）；涉及标准的题要持续核对</td></tr><tr><td>通用作品集自测</td><td>改作品集时</td><td>不知道作品集哪里弱</td><td>找前辈看、付费审阅（方向 03）</td><td>中（推断）</td><td>二期：和 03 的审阅服务重叠，先不做</td></tr></tbody></table></div><p class="note-box">已知证据：① 小红书「小隆资料库」北森校招笔试在线刷题，19.99 元，累计已售约 1.1 万；② 「TuTu去哪儿了」故事带音频网页版背词课件，29.9 元，累计已售 2,437；③ 技术 / 游戏行业求职笔记中位 199 元。三条都来自任务书引用的第三方榜单，是累计已售口径，不是月销，也没有核对开店时长和评价；标价 × 已售不能当收入。缺口：设计 / 交互 / HMI 岗的模拟面试没有直接样本，本页不补数字。</p><p class="note-box">已知证据：① 小红书「小隆资料库」北森校招笔试在线刷题，19.99 元，累计已售约 1.1 万；② 「TuTu去哪儿了」故事带音频网页版背词课件，29.9 元，累计已售 2,437；③ 技术 / 游戏行业求职笔记中位 199 元。三条都来自任务书引用的第三方榜单，是累计已售口径，不是月销，也没有核对开店时长和评价；标价 × 已售不能当收入。缺口：设计 / 交互 / HMI 岗的模拟面试没有直接样本，本页不补数字。</p></div>
+    </details>
+    <details class="deep reveal">
+      <summary>展开：MVP 边界 · 访问 / 更新 / 退款 · 演示分镜 · 需要你确认的事</summary>
+      <div class="details-body"><div class="tw"><table><thead><tr><th scope="col">项目</th><th scope="col">内容</th></tr></thead><tbody><tr><td>题库结构</td><td>40 题，5 个分类（游戏交互 10、HMI 10、设计方法 8、作品集 6、情景 6）；单选 20、多选 7、开放 13；每题有解析，开放题有 2–4 条参考要点和作答时长；JSON 格式，带 Schema</td></tr><tr><td>练习模式</td><td>随机；按分类；限时（每题 60 秒，超时自动提交）；可勾选是否包含开放题</td></tr><tr><td>答题反馈</td><td>提交后标出正确答案和你的选择（文字加符号，不只靠颜色），给解析；引用题显示出处链接；多选部分正确按“选对数 − 选错数”给部分分</td></tr><tr><td>模拟面试</td><td>只出开放题：30 秒准备 → 30–120 秒作答（可暂停）→ 四项量表自评 → 看参考要点；结束给各维度均分和最弱项</td></tr><tr><td>错题记录</td><td>Leitner 5 个盒子，间隔 0 / 1 / 3 / 7 / 14 天（建议值）；开放题自评均分低于 2.5 也进错题本（建议值）</td></tr><tr><td>结果页</td><td>得分率、分类得分、没答对的题；模拟面试另有逐题用时和等级</td></tr><tr><td>部署</td><td>静态网页（GitHub Pages）；离线 zip 也能用；不需要在线表格</td></tr><tr><td>数据</td><td>localStorage；导出 CSV（带 BOM，便于 Excel 识别中文，没有在 Excel 里实测；防公式注入）、Markdown 复盘、JSON 备份；导入前校验格式，坏文件不会覆盖现有记录</td></tr><tr><td>使用说明</td><td>打开 app.html → 刷题或模拟面试 → 错题本按天复习 → 每周导出一次备份</td></tr><tr><td>明确不做</td><td>不接 AI 评分、不录音录像、不联网、不收集答题数据、不出公司真题</td></tr></tbody></table></div><div class="tw"><table><thead><tr><th scope="col">档位</th><th scope="col">内容</th><th scope="col">价格（建议值）</th><th scope="col">对照</th></tr></thead><tbody><tr><td>免费版</td><td>公开网页上的 40 题和全部功能</td><td>0</td><td>用来换信任和咨询</td></tr><tr><td>单工具（离线包）</td><td>离线 zip + 使用说明 + 12 个月内的题目更正</td><td>¥9.9（建议值）</td><td>40 题公开可用，只能卖便利；低于 19.99 元样本</td></tr><tr><td>题库扩展包</td><td>每包 30 道新题，例如「座舱语音交互」「游戏系统界面」</td><td>¥19.9 / 包（建议值）</td><td>对照 19.99 元在线刷题样本</td></tr><tr><td>含讲解版</td><td>全部题目各附 300–500 字讲解和回答结构示例 + Anki 牌组（genanki 已验证能生成）</td><td>¥29.9（建议值）</td><td>对照 29.9 元网页课件样本；低于求职笔记中位 199 元</td></tr></tbody></table></div><ul><li>访问期限：离线包下载后长期可用；网页链接版承诺维护 12 个月（建议值）。</li><li>更新：12 个月内题目更正和小改免费；新题包另售。</li><li>退款：内容错误（答案错、链接打不开、文件损坏）修正或退款；不因“面试没过”退款，页面和详情页都写明不承诺面试结果。</li><li>自动发货：发网盘链接或 zip；不需要买家注册，不收集买家信息。静态文件无法防转发，这一点接受（推断）。</li><li>售后范围：7 天内文字答疑；不做一对一陪练（需要联系买家，本次不做）。</li></ul><div class="tw"><table><thead><tr><th scope="col">#</th><th scope="col">标题草稿（不发布）</th></tr></thead><tbody><tr><td>1</td><td>游戏交互 / HMI 设计岗模拟面试｜网页计时作答，四项量表自评，错题按天复习</td></tr><tr><td>2</td><td>设计岗面试前一晚练什么｜40 道自编题，选择题判分 + 开放题计时</td></tr><tr><td>3</td><td>转行智能座舱 HMI 自测｜分心指南、告警分级、方控导航，题目注明出处</td></tr></tbody></table></div><div class="tw"><table><thead><tr><th scope="col">镜头</th><th scope="col">画面</th><th scope="col">时长（建议值）</th></tr></thead><tbody><tr><td>1</td><td>黑板风首页，点「刷题」，选 HMI 分类 5 题</td><td>5 秒</td></tr><tr><td>2</td><td>答一道单选，显示正确答案、解析和出处链接</td><td>8 秒</td></tr><tr><td>3</td><td>限时模式倒计时到 0，自动提交</td><td>6 秒</td></tr><tr><td>4</td><td>切到模拟面试：30 秒准备 → 作答倒计时，点暂停</td><td>10 秒</td></tr><tr><td>5</td><td>四项量表打分，出现参考要点</td><td>10 秒</td></tr><tr><td>6</td><td>错题本显示到期题数，开始复习</td><td>8 秒</td></tr><tr><td>7</td><td>导出 CSV 用表格软件打开；字幕：不联网、记录只在你的浏览器里</td><td>8 秒</td></tr></tbody></table></div><div class="tw"><table><thead><tr><th scope="col">风险</th><th scope="col">做法</th></tr></thead><tbody><tr><td>题目抄袭或侵权</td><td>40 题全部自编；t2 扫描题干没有公司名和“真题”字样</td></tr><tr><td>引用不准</td><td>5 个来源（NHTSA、WCAG 2.2 三条、NN/g）抓取原文核对，9 道引用题都显示出处链接</td></tr><tr><td>搬运付费题库或真题</td><td>不做；反例：整理平台测评原题的仓库（03 反例卡）</td></tr><tr><td>承诺面试结果</td><td>页面脚注和小结都写明自评分不代表面试结果；标题不用“必过”“包过”</td></tr><tr><td>收集用户数据</td><td>没有网络代码；t5 对外请求为 0</td></tr><tr><td>平台对虚拟商品的规则</td><td>未知，需要你在闲鱼 / 小红书确认</td></tr><tr><td>标准原文更新</td><td>引用题带抓取日期；每次卖新版本前重跑 t2 并复查原文（建议值：每季度一次）</td></tr></tbody></table></div><ul><li>首发选「设计 / 交互岗模拟面试」，HMI 认知作为分类，是否同意。</li><li>40 题公开在 GitHub 上：保留公开（工具当作品集），还是把付费题包放到私有位置。</li><li>H 类题的口径：NHTSA 指南是美国的自愿性指南；如果你目标是国内车企，是否需要补国内标准的题（需要你提供可引用的公开原文）。</li><li>D1 你自己跑 2 轮模拟面试，把不准的题和不顺手的地方发我。</li><li>上架平台、价格、退款说明的最终版本由你确认；本次没有发布任何内容。</li></ul><p>建议下一步：先做 D1，用模拟面试跑 2 轮，把问题清单发我。</p><p>建议下一步：先做 D1，用模拟面试跑 2 轮，把问题清单发我。</p></div>
+    </details>
+  </div>
+</section>
+<section class="section dark" id="github">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="section-kicker"><span>05</span>GitHub 项目核验</p>
+      <h2>20 个仓库，<br><span class="muted">逐个读到最新 commit。</span></h2>
+      <p class="lead">核验时间 2026-12-17 09:59:17 – 09:59:43（上海时间）。评分 = 适配 40 + 协同 25 + 追踪恢复 25 + 维护许可 10；分数是推断。前 3 名做了实测，其余为只读核验，另收 1 个反例。</p>
+    </header>
+    <div class="repo-top3"><article class="repo-card card reveal">
+      <div class="repo-card-top">
+        <div><span class="rc-rank">TOP 01</span><h3 class="rc-name"><a href="https://github.com/open-spaced-repetition/ts-fsrs" target="_blank" rel="noopener noreferrer">open-spaced-repetition/ts-fsrs</a></h3></div>
+        <div class="score-ring" role="img" aria-label="总分 91 / 100"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="sr-track" cx="40" cy="40" r="34"/><circle class="sr-fill" cx="40" cy="40" r="34" style="--off:19.2"/></svg><b>91</b></div>
+      </div>
+      <div class="rc-meta"><span>★ 922</span><span>MIT</span><span>commit 2877a0d</span><span>2026-12-10</span></div>
+      <p class="rc-mech">FSRS 间隔重复调度：按评分（Again / Hard / Good / Easy）算下次复习时间。用在：错题本调度。</p>
+      <p class="rc-evidence">t3：连续 Good 间隔 0.2 → 24 → 48 小时；Again 后回到 0.2 小时</p>
+      <div class="rc-foot"><span class="status-pill ok">实测通过</span><a class="text-link" href="https://github.com/open-spaced-repetition/ts-fsrs" target="_blank" rel="noopener noreferrer">打开仓库 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+    </article><article class="repo-card card reveal">
+      <div class="repo-card-top">
+        <div><span class="rc-rank">TOP 02</span><h3 class="rc-name"><a href="https://github.com/ajv-validator/ajv" target="_blank" rel="noopener noreferrer">ajv-validator/ajv</a></h3></div>
+        <div class="score-ring" role="img" aria-label="总分 84 / 100"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="sr-track" cx="40" cy="40" r="34"/><circle class="sr-fill" cx="40" cy="40" r="34" style="--off:34.2"/></svg><b>84</b></div>
+      </div>
+      <div class="rc-meta"><span>★ 14902</span><span>MIT</span><span>commit f177fe3</span><span>2026-04-24</span></div>
+      <p class="rc-mech">把 JSON Schema 编译成校验函数，返回出错字段路径。用在：data/bank.schema.json。</p>
+      <p class="rc-evidence">t3：正式题库通过；答案写成字符串、缺解析、未知题型 3 个反例被拒；答案下标越界查不出</p>
+      <div class="rc-foot"><span class="status-pill ok">实测通过</span><a class="text-link" href="https://github.com/ajv-validator/ajv" target="_blank" rel="noopener noreferrer">打开仓库 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+    </article><article class="repo-card card reveal">
+      <div class="repo-card-top">
+        <div><span class="rc-rank">TOP 03</span><h3 class="rc-name"><a href="https://github.com/kerrickstaley/genanki" target="_blank" rel="noopener noreferrer">kerrickstaley/genanki</a></h3></div>
+        <div class="score-ring" role="img" aria-label="总分 82 / 100"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="sr-track" cx="40" cy="40" r="34"/><circle class="sr-fill" cx="40" cy="40" r="34" style="--off:38.5"/></svg><b>82</b></div>
+      </div>
+      <div class="rc-meta"><span>★ 2841</span><span>MIT</span><span>commit 73f1deb</span><span>2024-12-31</span></div>
+      <p class="rc-mech">用 Python 生成 Anki 牌组文件（.apkg）。用在：含讲解版的附件。</p>
+      <p class="rc-evidence">t3：40 条笔记、40 张卡、5 个分类标签，文件 82,138 字节</p>
+      <div class="rc-foot"><span class="status-pill ok">实测通过</span><a class="text-link" href="https://github.com/kerrickstaley/genanki" target="_blank" rel="noopener noreferrer">打开仓库 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+    </article></div>
+    <div class="chart card reveal">
+      <div class="card-head"><h3>20 个仓库总分</h3><div class="chart-legend" aria-label="评分维度图例"><span><i class="s-fit" style="background:var(--lime)"></i>适配 40</span><span><i style="background:var(--sky)"></i>协同 25</span><span><i style="background:#f4f4f0"></i>追踪恢复 25</span><span><i style="background:var(--coral)"></i>维护许可 10</span></div></div>
+      <div class="chart-scroll"><div class="chart-inner"><div class="chart-row"><span class="c-rank">01</span><span class="c-name"><a href="https://github.com/open-spaced-repetition/ts-fsrs" target="_blank" rel="noopener noreferrer">open-spaced-repetition/ts-fsrs</a></span><div class="stack" role="img" aria-label="适配 36/40，协同 22/25，追踪恢复 24/25，维护许可 9/10"><i class="s-fit" style="--v:36"></i><i class="s-collab" style="--v:22"></i><i class="s-track" style="--v:24"></i><i class="s-maint" style="--v:9"></i></div><b class="c-score">91</b></div><div class="chart-row"><span class="c-rank">02</span><span class="c-name"><a href="https://github.com/ajv-validator/ajv" target="_blank" rel="noopener noreferrer">ajv-validator/ajv</a></span><div class="stack" role="img" aria-label="适配 30/40，协同 24/25，追踪恢复 20/25，维护许可 10/10"><i class="s-fit" style="--v:30"></i><i class="s-collab" style="--v:24"></i><i class="s-track" style="--v:20"></i><i class="s-maint" style="--v:10"></i></div><b class="c-score">84</b></div><div class="chart-row"><span class="c-rank">03</span><span class="c-name"><a href="https://github.com/kerrickstaley/genanki" target="_blank" rel="noopener noreferrer">kerrickstaley/genanki</a></span><div class="stack" role="img" aria-label="适配 32/40，协同 22/25，追踪恢复 20/25，维护许可 8/10"><i class="s-fit" style="--v:32"></i><i class="s-collab" style="--v:22"></i><i class="s-track" style="--v:20"></i><i class="s-maint" style="--v:8"></i></div><b class="c-score">82</b></div><div class="chart-row"><span class="c-rank">04</span><span class="c-name"><a href="https://github.com/ankitects/anki" target="_blank" rel="noopener noreferrer">ankitects/anki</a></span><div class="stack" role="img" aria-label="适配 30/40，协同 18/25，追踪恢复 25/25，维护许可 8/10"><i class="s-fit" style="--v:30"></i><i class="s-collab" style="--v:18"></i><i class="s-track" style="--v:25"></i><i class="s-maint" style="--v:8"></i></div><b class="c-score">81</b></div><div class="chart-row"><span class="c-rank">05</span><span class="c-name"><a href="https://github.com/open-spaced-repetition/fsrs4anki" target="_blank" rel="noopener noreferrer">open-spaced-repetition/fsrs4anki</a></span><div class="stack" role="img" aria-label="适配 26/40，协同 15/25，追踪恢复 22/25，维护许可 8/10"><i class="s-fit" style="--v:26"></i><i class="s-collab" style="--v:15"></i><i class="s-track" style="--v:22"></i><i class="s-maint" style="--v:8"></i></div><b class="c-score">71</b></div><div class="chart-row"><span class="c-rank">06</span><span class="c-name"><a href="https://github.com/st3v3nmw/obsidian-spaced-repetition" target="_blank" rel="noopener noreferrer">st3v3nmw/obsidian-spaced-repetition</a></span><div class="stack" role="img" aria-label="适配 26/40，协同 16/25，追踪恢复 20/25，维护许可 9/10"><i class="s-fit" style="--v:26"></i><i class="s-collab" style="--v:16"></i><i class="s-track" style="--v:20"></i><i class="s-maint" style="--v:9"></i></div><b class="c-score">71</b></div><div class="chart-row"><span class="c-rank">07</span><span class="c-name"><a href="https://github.com/wingkwong/react-quiz-component" target="_blank" rel="noopener noreferrer">wingkwong/react-quiz-component</a></span><div class="stack" role="img" aria-label="适配 32/40，协同 16/25，追踪恢复 12/25，维护许可 9/10"><i class="s-fit" style="--v:32"></i><i class="s-collab" style="--v:16"></i><i class="s-track" style="--v:12"></i><i class="s-maint" style="--v:9"></i></div><b class="c-score">69</b></div><div class="chart-row"><span class="c-rank">08</span><span class="c-name"><a href="https://github.com/cognitive-engineering-lab/mdbook-quiz" target="_blank" rel="noopener noreferrer">cognitive-engineering-lab/mdbook-quiz</a></span><div class="stack" role="img" aria-label="适配 28/40，协同 18/25，追踪恢复 14/25，维护许可 9/10"><i class="s-fit" style="--v:28"></i><i class="s-collab" style="--v:18"></i><i class="s-track" style="--v:14"></i><i class="s-maint" style="--v:9"></i></div><b class="c-score">69</b></div><div class="chart-row"><span class="c-rank">09</span><span class="c-name"><a href="https://github.com/eudoxia0/hashcards" target="_blank" rel="noopener noreferrer">eudoxia0/hashcards</a></span><div class="stack" role="img" aria-label="适配 25/40，协同 14/25，追踪恢复 20/25，维护许可 9/10"><i class="s-fit" style="--v:25"></i><i class="s-collab" style="--v:14"></i><i class="s-track" style="--v:20"></i><i class="s-maint" style="--v:9"></i></div><b class="c-score">68</b></div><div class="chart-row"><span class="c-rank">10</span><span class="c-name"><a href="https://github.com/microsoft/playwright" target="_blank" rel="noopener noreferrer">microsoft/playwright</a></span><div class="stack" role="img" aria-label="适配 22/40，协同 20/25，追踪恢复 15/25，维护许可 10/10"><i class="s-fit" style="--v:22"></i><i class="s-collab" style="--v:20"></i><i class="s-track" style="--v:15"></i><i class="s-maint" style="--v:10"></i></div><b class="c-score">67</b></div><div class="chart-row"><span class="c-rank">11</span><span class="c-name"><a href="https://github.com/surveyjs/survey-library" target="_blank" rel="noopener noreferrer">surveyjs/survey-library</a></span><div class="stack" role="img" aria-label="适配 26/40，协同 18/25，追踪恢复 12/25，维护许可 10/10"><i class="s-fit" style="--v:26"></i><i class="s-collab" style="--v:18"></i><i class="s-track" style="--v:12"></i><i class="s-maint" style="--v:10"></i></div><b class="c-score">66</b></div><div class="chart-row"><span class="c-rank">12</span><span class="c-name"><a href="https://github.com/jspsych/jsPsych" target="_blank" rel="noopener noreferrer">jspsych/jsPsych</a></span><div class="stack" role="img" aria-label="适配 22/40，协同 16/25，追踪恢复 16/25，维护许可 10/10"><i class="s-fit" style="--v:22"></i><i class="s-collab" style="--v:16"></i><i class="s-track" style="--v:16"></i><i class="s-maint" style="--v:10"></i></div><b class="c-score">64</b></div><div class="chart-row"><span class="c-rank">13</span><span class="c-name"><a href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core</a></span><div class="stack" role="img" aria-label="适配 18/40，协同 20/25，追踪恢复 12/25，维护许可 10/10"><i class="s-fit" style="--v:18"></i><i class="s-collab" style="--v:20"></i><i class="s-track" style="--v:12"></i><i class="s-maint" style="--v:10"></i></div><b class="c-score">60</b></div><div class="chart-row"><span class="c-rank">14</span><span class="c-name"><a href="https://github.com/Matt-Hulme/grill-my-game" target="_blank" rel="noopener noreferrer">Matt-Hulme/grill-my-game</a></span><div class="stack" role="img" aria-label="适配 30/40，协同 12/25，追踪恢复 12/25，维护许可 6/10"><i class="s-fit" style="--v:30"></i><i class="s-collab" style="--v:12"></i><i class="s-track" style="--v:12"></i><i class="s-maint" style="--v:6"></i></div><b class="c-score">60</b></div><div class="chart-row"><span class="c-rank">15</span><span class="c-name"><a href="https://github.com/oppia/oppia" target="_blank" rel="noopener noreferrer">oppia/oppia</a></span><div class="stack" role="img" aria-label="适配 22/40，协同 12/25，追踪恢复 14/25，维护许可 10/10"><i class="s-fit" style="--v:22"></i><i class="s-collab" style="--v:12"></i><i class="s-track" style="--v:14"></i><i class="s-maint" style="--v:10"></i></div><b class="c-score">58</b></div><div class="chart-row"><span class="c-rank">16</span><span class="c-name"><a href="https://github.com/IliaLarchenko/Interviewer" target="_blank" rel="noopener noreferrer">IliaLarchenko/Interviewer</a></span><div class="stack" role="img" aria-label="适配 30/40，协同 12/25，追踪恢复 10/25，维护许可 6/10"><i class="s-fit" style="--v:30"></i><i class="s-collab" style="--v:12"></i><i class="s-track" style="--v:10"></i><i class="s-maint" style="--v:6"></i></div><b class="c-score">58</b></div><div class="chart-row"><span class="c-rank">17</span><span class="c-name"><a href="https://github.com/Tameyer41/liftoff" target="_blank" rel="noopener noreferrer">Tameyer41/liftoff</a></span><div class="stack" role="img" aria-label="适配 28/40，协同 10/25，追踪恢复 10/25，维护许可 5/10"><i class="s-fit" style="--v:28"></i><i class="s-collab" style="--v:10"></i><i class="s-track" style="--v:10"></i><i class="s-maint" style="--v:5"></i></div><b class="c-score">53</b></div><div class="chart-row"><span class="c-rank">18</span><span class="c-name"><a href="https://github.com/yangshun/tech-interview-handbook" target="_blank" rel="noopener noreferrer">yangshun/tech-interview-handbook</a></span><div class="stack" role="img" aria-label="适配 24/40，协同 10/25，追踪恢复 8/25，维护许可 9/10"><i class="s-fit" style="--v:24"></i><i class="s-collab" style="--v:10"></i><i class="s-track" style="--v:8"></i><i class="s-maint" style="--v:9"></i></div><b class="c-score">51</b></div><div class="chart-row"><span class="c-rank">19</span><span class="c-name"><a href="https://github.com/scottaohara/accessibility_interview_questions" target="_blank" rel="noopener noreferrer">scottaohara/accessibility_interview_questions</a></span><div class="stack" role="img" aria-label="适配 30/40，协同 8/25，追踪恢复 6/25，维护许可 6/10"><i class="s-fit" style="--v:30"></i><i class="s-collab" style="--v:8"></i><i class="s-track" style="--v:6"></i><i class="s-maint" style="--v:6"></i></div><b class="c-score">50</b></div><div class="chart-row"><span class="c-rank">20</span><span class="c-name"><a href="https://github.com/Ebazhanov/linkedin-skill-assessments-quizzes" target="_blank" rel="noopener noreferrer">Ebazhanov/linkedin-skill-assessments-quizzes</a></span><div class="stack" role="img" aria-label="适配 10/40，协同 5/25，追踪恢复 5/25，维护许可 6/10"><i class="s-fit" style="--v:10"></i><i class="s-collab" style="--v:5"></i><i class="s-track" style="--v:5"></i><i class="s-maint" style="--v:6"></i></div><b class="c-score">26</b></div></div></div>
+    </div>
+    <div class="repo-list-head reveal">
+      <div><h3>全部 20 个</h3><span class="filter-count" id="repo-count" aria-live="polite">显示 20 / 20</span></div>
+      <div class="filters" role="group" aria-label="按核验状态筛选仓库">
+        <button type="button" data-repo-filter="all" aria-pressed="true">全部 20</button>
+        <button type="button" data-repo-filter="实测通过" aria-pressed="false">实测通过 5</button>
+        <button type="button" data-repo-filter="只读核验" aria-pressed="false">只读核验 14</button>
+        <button type="button" data-repo-filter="反例" aria-pressed="false">反例 1</button>
+      </div>
+    </div>
+    <div class="repo-list reveal" id="repo-list"><div class="repo-row" data-status="实测通过">
+      <span class="r-rank">01</span>
+      <div class="r-main"><a href="https://github.com/open-spaced-repetition/ts-fsrs" target="_blank" rel="noopener noreferrer">open-spaced-repetition/ts-fsrs</a><p>FSRS 间隔重复调度：按评分（Again / Hard / Good / Easy）算下次复习时间</p><div class="r-mobile-meta"><span class="status-pill ok">实测通过</span><span>★ 922</span><span>MIT</span><span>错题本调度</span></div></div>
+      <span class="r-where">错题本调度</span>
+      <span class="r-stars">★ 922</span>
+      <b class="r-score">91</b>
+      <span class="r-status"><span class="status-pill ok">实测通过</span></span>
+      <a class="r-link" href="https://github.com/open-spaced-repetition/ts-fsrs" target="_blank" rel="noopener noreferrer" aria-label="打开 open-spaced-repetition/ts-fsrs 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="实测通过">
+      <span class="r-rank">02</span>
+      <div class="r-main"><a href="https://github.com/ajv-validator/ajv" target="_blank" rel="noopener noreferrer">ajv-validator/ajv</a><p>把 JSON Schema 编译成校验函数，返回出错字段路径</p><div class="r-mobile-meta"><span class="status-pill ok">实测通过</span><span>★ 14.9k</span><span>MIT</span><span>data/bank.schema.json</span></div></div>
+      <span class="r-where">data/bank.schema.json</span>
+      <span class="r-stars">★ 14.9k</span>
+      <b class="r-score">84</b>
+      <span class="r-status"><span class="status-pill ok">实测通过</span></span>
+      <a class="r-link" href="https://github.com/ajv-validator/ajv" target="_blank" rel="noopener noreferrer" aria-label="打开 ajv-validator/ajv 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="实测通过">
+      <span class="r-rank">03</span>
+      <div class="r-main"><a href="https://github.com/kerrickstaley/genanki" target="_blank" rel="noopener noreferrer">kerrickstaley/genanki</a><p>用 Python 生成 Anki 牌组文件（.apkg）</p><div class="r-mobile-meta"><span class="status-pill ok">实测通过</span><span>★ 2.8k</span><span>MIT</span><span>含讲解版的附件</span></div></div>
+      <span class="r-where">含讲解版的附件</span>
+      <span class="r-stars">★ 2.8k</span>
+      <b class="r-score">82</b>
+      <span class="r-status"><span class="status-pill ok">实测通过</span></span>
+      <a class="r-link" href="https://github.com/kerrickstaley/genanki" target="_blank" rel="noopener noreferrer" aria-label="打开 kerrickstaley/genanki 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">04</span>
+      <div class="r-main"><a href="https://github.com/ankitects/anki" target="_blank" rel="noopener noreferrer">ankitects/anki</a><p>间隔重复桌面应用，牌组格式是 zip 包里的 SQLite</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 33.5k</span><span>AGPL-3.0-or-later</span><span>genanki 导出的目标格式</span></div></div>
+      <span class="r-where">genanki 导出的目标格式</span>
+      <span class="r-stars">★ 33.5k</span>
+      <b class="r-score">81</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/ankitects/anki" target="_blank" rel="noopener noreferrer" aria-label="打开 ankitects/anki 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">05</span>
+      <div class="r-main"><a href="https://github.com/open-spaced-repetition/fsrs4anki" target="_blank" rel="noopener noreferrer">open-spaced-repetition/fsrs4anki</a><p>FSRS 在 Anki 里的调度器和参数优化</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 4.2k</span><span>MIT</span><span>v0.2 备选</span></div></div>
+      <span class="r-where">v0.2 备选</span>
+      <span class="r-stars">★ 4.2k</span>
+      <b class="r-score">71</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/open-spaced-repetition/fsrs4anki" target="_blank" rel="noopener noreferrer" aria-label="打开 open-spaced-repetition/fsrs4anki 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">06</span>
+      <div class="r-main"><a href="https://github.com/st3v3nmw/obsidian-spaced-repetition" target="_blank" rel="noopener noreferrer">st3v3nmw/obsidian-spaced-repetition</a><p>在 Obsidian 笔记里写卡片，用 FSRS 或 SM-2 复习</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 2.6k</span><span>MIT</span><span>Markdown 导出</span></div></div>
+      <span class="r-where">Markdown 导出</span>
+      <span class="r-stars">★ 2.6k</span>
+      <b class="r-score">71</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/st3v3nmw/obsidian-spaced-repetition" target="_blank" rel="noopener noreferrer" aria-label="打开 st3v3nmw/obsidian-spaced-repetition 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">07</span>
+      <div class="r-main"><a href="https://github.com/wingkwong/react-quiz-component" target="_blank" rel="noopener noreferrer">wingkwong/react-quiz-component</a><p>JSON 驱动的 React 测验组件：计分、计时、即时反馈</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 408</span><span>MIT</span><span>data/bank.json 字段</span></div></div>
+      <span class="r-where">data/bank.json 字段</span>
+      <span class="r-stars">★ 408</span>
+      <b class="r-score">69</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/wingkwong/react-quiz-component" target="_blank" rel="noopener noreferrer" aria-label="打开 wingkwong/react-quiz-component 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">08</span>
+      <div class="r-main"><a href="https://github.com/cognitive-engineering-lab/mdbook-quiz" target="_blank" rel="noopener noreferrer">cognitive-engineering-lab/mdbook-quiz</a><p>mdBook 预处理器，在 Markdown 书里嵌入交互测验</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 156</span><span>Apache-2.0</span><span>题包格式备选</span></div></div>
+      <span class="r-where">题包格式备选</span>
+      <span class="r-stars">★ 156</span>
+      <b class="r-score">69</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/cognitive-engineering-lab/mdbook-quiz" target="_blank" rel="noopener noreferrer" aria-label="打开 cognitive-engineering-lab/mdbook-quiz 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">09</span>
+      <div class="r-main"><a href="https://github.com/eudoxia0/hashcards" target="_blank" rel="noopener noreferrer">eudoxia0/hashcards</a><p>纯文本卡片，卡片按内容哈希识别，改了题目进度会重置</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 1.2k</span><span>Apache-2.0</span><span>题库版本升级</span></div></div>
+      <span class="r-where">题库版本升级</span>
+      <span class="r-stars">★ 1.2k</span>
+      <b class="r-score">68</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/eudoxia0/hashcards" target="_blank" rel="noopener noreferrer" aria-label="打开 eudoxia0/hashcards 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="实测通过">
+      <span class="r-rank">10</span>
+      <div class="r-main"><a href="https://github.com/microsoft/playwright" target="_blank" rel="noopener noreferrer">microsoft/playwright</a><p>浏览器自动化；page.clock 可以接管页面时间</p><div class="r-mobile-meta"><span class="status-pill ok">实测通过</span><span>★ 103k</span><span>Apache-2.0</span><span>trials/t5_app.mjs</span></div></div>
+      <span class="r-where">trials/t5_app.mjs</span>
+      <span class="r-stars">★ 103k</span>
+      <b class="r-score">67</b>
+      <span class="r-status"><span class="status-pill ok">实测通过</span></span>
+      <a class="r-link" href="https://github.com/microsoft/playwright" target="_blank" rel="noopener noreferrer" aria-label="打开 microsoft/playwright 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">11</span>
+      <div class="r-main"><a href="https://github.com/surveyjs/survey-library" target="_blank" rel="noopener noreferrer">surveyjs/survey-library</a><p>JSON 定义的表单和测验库，支持计分问卷、条件逻辑</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 4.9k</span><span>MIT</span><span>二期测评</span></div></div>
+      <span class="r-where">二期测评</span>
+      <span class="r-stars">★ 4.9k</span>
+      <b class="r-score">66</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/surveyjs/survey-library" target="_blank" rel="noopener noreferrer" aria-label="打开 surveyjs/survey-library 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">12</span>
+      <div class="r-main"><a href="https://github.com/jspsych/jsPsych" target="_blank" rel="noopener noreferrer">jspsych/jsPsych</a><p>浏览器行为实验框架，按时间线记录按键和反应时</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 1.3k</span><span>MIT</span><span>trials 计时测试的参照</span></div></div>
+      <span class="r-where">trials 计时测试的参照</span>
+      <span class="r-stars">★ 1.3k</span>
+      <b class="r-score">64</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/jspsych/jsPsych" target="_blank" rel="noopener noreferrer" aria-label="打开 jspsych/jsPsych 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="实测通过">
+      <span class="r-rank">13</span>
+      <div class="r-main"><a href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core</a><p>页面无障碍自动检查</p><div class="r-mobile-meta"><span class="status-pill ok">实测通过</span><span>★ 8k</span><span>MPL-2.0</span><span>trials/t5_app.mjs</span></div></div>
+      <span class="r-where">trials/t5_app.mjs</span>
+      <span class="r-stars">★ 8k</span>
+      <b class="r-score">60</b>
+      <span class="r-status"><span class="status-pill ok">实测通过</span></span>
+      <a class="r-link" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer" aria-label="打开 dequelabs/axe-core 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">14</span>
+      <div class="r-main"><a href="https://github.com/Matt-Hulme/grill-my-game" target="_blank" rel="noopener noreferrer">Matt-Hulme/grill-my-game</a><p>给 Claude Code / Codex 用的游戏设计追问：一次问一个问题，挑战设计决定</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 7</span><span>MIT</span><span>开放题要点设计</span></div></div>
+      <span class="r-where">开放题要点设计</span>
+      <span class="r-stars">★ 7</span>
+      <b class="r-score">60</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/Matt-Hulme/grill-my-game" target="_blank" rel="noopener noreferrer" aria-label="打开 Matt-Hulme/grill-my-game 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">15</span>
+      <div class="r-main"><a href="https://github.com/oppia/oppia" target="_blank" rel="noopener noreferrer">oppia/oppia</a><p>互动课程平台，按学生答案分类给不同反馈</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 7k</span><span>Apache-2.0</span><span>v0.2 备选</span></div></div>
+      <span class="r-where">v0.2 备选</span>
+      <span class="r-stars">★ 7k</span>
+      <b class="r-score">58</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/oppia/oppia" target="_blank" rel="noopener noreferrer" aria-label="打开 oppia/oppia 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">16</span>
+      <div class="r-main"><a href="https://github.com/IliaLarchenko/Interviewer" target="_blank" rel="noopener noreferrer">IliaLarchenko/Interviewer</a><p>AI 模拟技术面试：大模型提问、语音转文字、给反馈</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 127</span><span>Apache-2.0</span><span>对照：不接 AI 的理由</span></div></div>
+      <span class="r-where">对照：不接 AI 的理由</span>
+      <span class="r-stars">★ 127</span>
+      <b class="r-score">58</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/IliaLarchenko/Interviewer" target="_blank" rel="noopener noreferrer" aria-label="打开 IliaLarchenko/Interviewer 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">17</span>
+      <div class="r-main"><a href="https://github.com/Tameyer41/liftoff" target="_blank" rel="noopener noreferrer">Tameyer41/liftoff</a><p>AI 模拟面试：录视频，转文字后给反馈</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 1.5k</span><span>MIT</span><span>演示分镜参考</span></div></div>
+      <span class="r-where">演示分镜参考</span>
+      <span class="r-stars">★ 1.5k</span>
+      <b class="r-score">53</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/Tameyer41/liftoff" target="_blank" rel="noopener noreferrer" aria-label="打开 Tameyer41/liftoff 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">18</span>
+      <div class="r-main"><a href="https://github.com/yangshun/tech-interview-handbook" target="_blank" rel="noopener noreferrer">yangshun/tech-interview-handbook</a><p>工程师面试准备资料，含行为面试题和准备方法</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 144k</span><span>MIT</span><span>M05、P02 等开放题</span></div></div>
+      <span class="r-where">M05、P02 等开放题</span>
+      <span class="r-stars">★ 144k</span>
+      <b class="r-score">51</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/yangshun/tech-interview-handbook" target="_blank" rel="noopener noreferrer" aria-label="打开 yangshun/tech-interview-handbook 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="只读核验">
+      <span class="r-rank">19</span>
+      <div class="r-main"><a href="https://github.com/scottaohara/accessibility_interview_questions" target="_blank" rel="noopener noreferrer">scottaohara/accessibility_interview_questions</a><p>无障碍面试题：不考背规范，用问题引出解决思路</p><div class="r-mobile-meta"><span class="status-pill read">只读核验</span><span>★ 401</span><span>MIT</span><span>开放题写法</span></div></div>
+      <span class="r-where">开放题写法</span>
+      <span class="r-stars">★ 401</span>
+      <b class="r-score">50</b>
+      <span class="r-status"><span class="status-pill read">只读核验</span></span>
+      <a class="r-link" href="https://github.com/scottaohara/accessibility_interview_questions" target="_blank" rel="noopener noreferrer" aria-label="打开 scottaohara/accessibility_interview_questions 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div><div class="repo-row" data-status="反例">
+      <span class="r-rank">20</span>
+      <div class="r-main"><a href="https://github.com/Ebazhanov/linkedin-skill-assessments-quizzes" target="_blank" rel="noopener noreferrer">Ebazhanov/linkedin-skill-assessments-quizzes</a><p>收录平台技能测评题和答案</p><div class="r-mobile-meta"><span class="status-pill counter">反例</span><span>★ 28.9k</span><span>AGPL-3.0</span><span>风险清单</span></div></div>
+      <span class="r-where">风险清单</span>
+      <span class="r-stars">★ 28.9k</span>
+      <b class="r-score">26</b>
+      <span class="r-status"><span class="status-pill counter">反例</span></span>
+      <a class="r-link" href="https://github.com/Ebazhanov/linkedin-skill-assessments-quizzes" target="_blank" rel="noopener noreferrer" aria-label="打开 Ebazhanov/linkedin-skill-assessments-quizzes 仓库"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div></div>
+    <details class="deep reveal">
+      <summary>展开：Top 3 实测结果 · 首轮失败与修复 · 没有纳入的候选</summary>
+      <div class="details-body">
+        <h3>Top 3 实测</h3><div class="tw"><table><thead><tr><th scope="col">项目</th><th scope="col">做了什么</th><th scope="col">结果</th><th scope="col">状态</th></tr></thead><tbody>
+<tr><td><strong>open-spaced-repetition/ts-fsrs</strong></td><td>同一串评分（Again、Good×3、Again、Good）分别喂给 FSRS 和本工具的 Leitner</td><td>FSRS 间隔 0h → 0.2h → 24h → 48h → 0.2h → 24h；Leitner 0天 → 1天 → 3天 → 7天 → 0天 → 1天</td><td>实测通过（ts-fsrs 6.0.1）</td></tr>
+<tr><td><strong>ajv-validator/ajv</strong></td><td>用 data/bank.schema.json 校验正式题库，并做 4 个反例</td><td>正式题库通过；字符串答案、缺解析、未知题型被拒；答案下标越界 Schema 查不出，由 drill-core 补查</td><td>实测通过（ajv 8.20.0）</td></tr>
+<tr><td><strong>kerrickstaley/genanki</strong></td><td>把题库导出成 .apkg，再解包读 SQLite</td><td>40 条笔记、40 张卡、标签 game, hmi, method, portfolio, scene；82138 字节</td><td>实测通过；在 Anki 桌面版导入：受限</td></tr>
+</tbody></table></div>
+        <p>Anki 桌面版导入受限，可复制命令：<code>cd trials &amp;&amp; .venv/bin/python t3_genanki.py</code>，然后在 Anki 里「文件 → 导入」选 trials/out/drill-board.apkg。</p>
+        <h3>首轮失败与修复</h3><div class="tw"><table><thead><tr><th scope="col">测试</th><th scope="col">首轮发现</th><th scope="col">原因</th><th scope="col">处理</th><th scope="col">类型</th></tr></thead><tbody><tr><td>t1 核心单测</td><td>66/66 首轮全部通过</td><td>—</td><td>—</td><td>无</td></tr><tr><td>t2 题库检查</td><td>单选正确答案位置 A/B/C/D = 6/14/0/0，B 占 70%</td><td>写题时习惯把正确项放第二个</td><td>按题序把正确项轮流放到 A–D（5/5/5/5）；页面显示时再按种子打乱选项</td><td>题库质量</td></tr><tr><td>t3 ajv</td><td>答案下标越界（answer = 9）Schema 校验通过</td><td>JSON Schema 不能表达“答案下标 &lt; 选项数”这种跨字段规则</td><td>保留 Schema 做结构检查，跨字段规则由 drill-core.validateBank 补查（t1 反例覆盖）</td><td>工具局限</td></tr><tr><td>t5 页面工具</td><td>测试脚本报错：一个选择器匹配到 2 个元素</td><td>反馈区里有两个 strong（自评均分、参考要点）</td><td>测试改成取第一个</td><td>测试脚本</td></tr><tr><td>t5 页面工具</td><td>作答时长期望 2:00，实际 1:59；用时期望 0:15，实际 0:17</td><td>期望值手算错了：准备阶段快进 31 秒，多出的 1 秒算进了作答（应为 1:59、0:16）；另外剩下的 1 秒差异是真问题，见下一行</td><td>改期望值</td><td>手算错误</td></tr><tr><td>t5 页面工具</td><td>作答 16.4 秒，小结显示用时 0:17</td><td>已用时间和倒计时共用一个向上取整的格式化函数</td><td>新增 fmtElapsed（向下取整），用时和总时长改用它；t1 加 2 项</td><td>真实 bug</td></tr><tr><td>t5 页面工具</td><td>axe 在 5 个状态都报 region（moderate）1 处</td><td>导出时临时插入的下载链接要 1 秒后才移除，留在地标区域外；假时钟下一直不移除</td><td>点击后立即移除链接，只延迟释放 URL（另把读屏播报区移进 main，这一步不是原因）</td><td>可访问性</td></tr></tbody></table></div>
+        <h3>没有纳入的候选</h3><div class="tw"><table><thead><tr><th scope="col">仓库</th><th scope="col">原因</th></tr></thead><tbody><tr><td>bonartm/quizdown-js</td><td>仓库已归档（archived）</td></tr><tr><td>Francis1998/China-game-design-interview</td><td>仓库没有任何提交，无法核验</td></tr><tr><td>charliegerard/mock-interview-questions</td><td>没有许可证，最后提交 2021-06</td></tr><tr><td>Devinterview-io/ux-design-interview-questions</td><td>没有许可证；README 把完整答案导向外部网站</td></tr><tr><td>SafdarJamal/quiz-app</td><td>通用知识问答，和设计岗面试关系弱</td></tr></tbody></table></div>
+        <h3>最值得移植的一项机制</h3>
+        <p class="note-box">ajv 的 Schema 校验 + drill-core 的跨字段补查：任何题包（包括以后卖的扩展包）加载前先过两道检查，Schema 管结构，代码管“答案下标是否在选项范围内”“引用的来源是否存在”这类跨字段规则。t3 用答案下标越界证明了只靠 Schema 不够。车机的配置包、OTA 下发的界面配置也可以照这个分工做检查。</p>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="section light" id="design">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="section-kicker"><span>06</span>设计参照</p>
+      <h2>50 个 GitHub 设计仓库，<br><span class="muted">加一张全球坐标。</span></h2>
+      <p class="lead">页面节奏参考 Apple 产品页与 appleslides.com 的 slide 展示方式；组件、动效与无障碍做法对照下面这些公开仓库和规范。50 个仓库按 GitHub Star 排序，Star 代表社区关注度，不是质量排名。</p>
+    </header>
+    <div class="applied-grid"><article class="applied card reveal" style="--d:0ms"><span class="a-no">REF 01</span><h3>版式与节奏</h3><p>参考 Apple HIG 与 Apple Slides 的展示方式：一块内容只讲一件事，大标题、少量证据、整块视觉；深浅场景交替，减少阅读疲劳。</p><div class="a-tags"><span>Apple HIG</span><span>Apple Slides</span></div></article><article class="applied card reveal" style="--d:45ms"><span class="a-no">REF 02</span><h3>组件与状态</h3><p>对照 GitHub Primer、Radix Primitives、Headless UI：触控目标不小于 44px，焦点环清晰，选中/正确/错误状态同时有文字或符号，不只靠颜色。</p><div class="a-tags"><span>Primer</span><span>Radix</span><span>Headless UI</span></div></article><article class="applied card reveal" style="--d:90ms"><span class="a-no">REF 03</span><h3>动效细节</h3><p>参考 Motion、GSAP 的时间线思路：只动 transform 与 opacity，时长 180–700ms，统一缓动，可中断；尊重 prefers-reduced-motion，滚动显现只播放一次。</p><div class="a-tags"><span>Motion</span><span>GSAP</span><span>WCAG</span></div></article><article class="applied card reveal" style="--d:135ms"><span class="a-no">REF 04</span><h3>无障碍</h3><p>按 WCAG 2.2 与 axe-core 自查：地标完整、键盘可切换标签、读屏有播报、对比度达标；首页和刷题板各状态都用 axe 跑过。</p><div class="a-tags"><span>WCAG 2.2</span><span>axe-core</span><span>WAI-ARIA</span></div></article><article class="applied card reveal" style="--d:180ms"><span class="a-no">REF 05</span><h3>数据可视化</h3><p>参考 D3、ECharts 的表达：先给结论和刻度，再给细节；图表全部来自真实题库、评分和测试结果，不放装饰性插画，也没有 AI 生成图片。</p><div class="a-tags"><span>D3</span><span>ECharts</span><span>Recharts</span></div></article><article class="applied card reveal" style="--d:225ms"><span class="a-no">REF 06</span><h3>图标与字体</h3><p>系统字体优先（SF Pro / PingFang SC），数字使用等宽字形；图标统一 1.5px 线宽与 24px 网格，风格接近 Lucide 与 Octicons。</p><div class="a-tags"><span>Inter</span><span>思源黑体</span><span>Lucide</span></div></article></div>
+    <div class="design-index-wrap reveal">
+      <div class="repo-list-head">
+        <div><h3>Design Index 50</h3><p>按 Star 排序 · 2026-12-17 通过 GitHub API 读取 · 点击分类筛选</p></div>
+        <span class="filter-count" id="design-count" aria-live="polite">显示 50 / 50</span>
+      </div>
+      <div class="filters" role="group" aria-label="按分类筛选设计仓库"><button type="button" data-design-filter="all" aria-pressed="true">全部 50</button><button type="button" data-design-filter="设计规范" aria-pressed="false">设计规范 12</button><button type="button" data-design-filter="组件库" aria-pressed="false">组件库 7</button><button type="button" data-design-filter="动效" aria-pressed="false">动效 6</button><button type="button" data-design-filter="无障碍" aria-pressed="false">无障碍 7</button><button type="button" data-design-filter="图标字体" aria-pressed="false">图标字体 10</button><button type="button" data-design-filter="数据可视化" aria-pressed="false">数据可视化 4</button><button type="button" data-design-filter="设计资源" aria-pressed="false">设计资源 3</button><button type="button" data-design-filter="面试准备" aria-pressed="false">面试准备 1</button></div>
+      <div class="design-grid" id="design-grid"><article class="design-tile" data-cat="面试准备">
+  <div class="d-top"><span class="d-rank">01</span><span class="d-cat">面试准备</span><span class="d-stars">★ 144k</span></div>
+  <a class="d-repo" href="https://github.com/yangshun/tech-interview-handbook" target="_blank" rel="noopener noreferrer">yangshun/tech-interview-handbook</a>
+  <p class="d-zh">工程师面试准备手册，含行为面试与 STAR 方法</p>
+</article><article class="design-tile" data-cat="设计资源">
+  <div class="d-top"><span class="d-rank">02</span><span class="d-cat">设计资源</span><span class="d-stars">★ 138k</span></div>
+  <a class="d-repo" href="https://github.com/excalidraw/excalidraw" target="_blank" rel="noopener noreferrer">excalidraw/excalidraw</a>
+  <p class="d-zh">手绘风格的在线白板，适合画流程和草图</p>
+</article><article class="design-tile" data-cat="组件库">
+  <div class="d-top"><span class="d-rank">03</span><span class="d-cat">组件库</span><span class="d-stars">★ 131k</span></div>
+  <a class="d-repo" href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener noreferrer">shadcn-ui/ui</a>
+  <p class="d-zh">可复制到项目里的组件源码，样式可控</p>
+</article><article class="design-tile" data-cat="数据可视化">
+  <div class="d-top"><span class="d-rank">04</span><span class="d-cat">数据可视化</span><span class="d-stars">★ 114k</span></div>
+  <a class="d-repo" href="https://github.com/d3/d3" target="_blank" rel="noopener noreferrer">d3/d3</a>
+  <p class="d-zh">数据驱动文档的底层可视化工具集</p>
+</article><article class="design-tile" data-cat="设计规范">
+  <div class="d-top"><span class="d-rank">05</span><span class="d-cat">设计规范</span><span class="d-stars">★ 101k</span></div>
+  <a class="d-repo" href="https://github.com/ant-design/ant-design" target="_blank" rel="noopener noreferrer">ant-design/ant-design</a>
+  <p class="d-zh">企业级产品设计体系，组件与设计语言完整</p>
+</article><article class="design-tile" data-cat="设计规范">
+  <div class="d-top"><span class="d-rank">06</span><span class="d-cat">设计规范</span><span class="d-stars">★ 99.5k</span></div>
+  <a class="d-repo" href="https://github.com/mui/material-ui" target="_blank" rel="noopener noreferrer">mui/material-ui</a>
+  <p class="d-zh">Material Design 的 React 实现，生态成熟</p>
+</article><article class="design-tile" data-cat="组件库">
+  <div class="d-top"><span class="d-rank">07</span><span class="d-cat">组件库</span><span class="d-stars">★ 92.0k</span></div>
+  <a class="d-repo" href="https://github.com/storybookjs/storybook" target="_blank" rel="noopener noreferrer">storybookjs/storybook</a>
+  <p class="d-zh">组件开发、文档与可视化测试工作台</p>
+</article><article class="design-tile" data-cat="动效">
+  <div class="d-top"><span class="d-rank">08</span><span class="d-cat">动效</span><span class="d-stars">★ 76.0k</span></div>
+  <a class="d-repo" href="https://github.com/juliangarnier/anime" target="_blank" rel="noopener noreferrer">juliangarnier/anime</a>
+  <p class="d-zh">轻量 JavaScript 动画引擎，API 直观</p>
+</article><article class="design-tile" data-cat="数据可视化">
+  <div class="d-top"><span class="d-rank">09</span><span class="d-cat">数据可视化</span><span class="d-stars">★ 68.0k</span></div>
+  <a class="d-repo" href="https://github.com/apache/echarts" target="_blank" rel="noopener noreferrer">apache/echarts</a>
+  <p class="d-zh">功能完整的企业级图表库</p>
+</article><article class="design-tile" data-cat="设计资源">
+  <div class="d-top"><span class="d-rank">10</span><span class="d-cat">设计资源</span><span class="d-stars">★ 67.6k</span></div>
+  <a class="d-repo" href="https://github.com/bradtraversy/design-resources-for-developers" target="_blank" rel="noopener noreferrer">bradtraversy/design-resources-for-developers</a>
+  <p class="d-zh">面向开发者的配色、字体、插图与组件资源</p>
+</article><article class="design-tile" data-cat="图标字体">
+  <div class="d-top"><span class="d-rank">11</span><span class="d-cat">图标字体</span><span class="d-stars">★ 54.5k</span></div>
+  <a class="d-repo" href="https://github.com/google/material-design-icons" target="_blank" rel="noopener noreferrer">google/material-design-icons</a>
+  <p class="d-zh">Material 图标全集，覆盖全面</p>
+</article><article class="design-tile" data-cat="组件库">
+  <div class="d-top"><span class="d-rank">12</span><span class="d-cat">组件库</span><span class="d-stars">★ 52.8k</span></div>
+  <a class="d-repo" href="https://github.com/ionic-team/ionic-framework" target="_blank" rel="noopener noreferrer">ionic-team/ionic-framework</a>
+  <p class="d-zh">跨平台移动端 UI 组件与手势支持</p>
+</article><article class="design-tile" data-cat="设计资源">
+  <div class="d-top"><span class="d-rank">13</span><span class="d-cat">设计资源</span><span class="d-stars">★ 42.2k</span></div>
+  <a class="d-repo" href="https://github.com/goabstract/Awesome-Design-Tools" target="_blank" rel="noopener noreferrer">goabstract/Awesome-Design-Tools</a>
+  <p class="d-zh">按类别整理的设计工具清单</p>
+</article><article class="design-tile" data-cat="设计规范">
+  <div class="d-top"><span class="d-rank">14</span><span class="d-cat">设计规范</span><span class="d-stars">★ 40.8k</span></div>
+  <a class="d-repo" href="https://github.com/chakra-ui/chakra-ui" target="_blank" rel="noopener noreferrer">chakra-ui/chakra-ui</a>
+  <p class="d-zh">可组合的 React 组件与主题令牌</p>
+</article><article class="design-tile" data-cat="动效">
+  <div class="d-top"><span class="d-rank">15</span><span class="d-cat">动效</span><span class="d-stars">★ 36.8k</span></div>
+  <a class="d-repo" href="https://github.com/motiondivision/motion" target="_blank" rel="noopener noreferrer">motiondivision/motion</a>
+  <p class="d-zh">声明式动效与手势库，适合 React 与原生 JS</p>
+</article><article class="design-tile" data-cat="动效">
+  <div class="d-top"><span class="d-rank">16</span><span class="d-cat">动效</span><span class="d-stars">★ 33.1k</span></div>
+  <a class="d-repo" href="https://github.com/airbnb/lottie-web" target="_blank" rel="noopener noreferrer">airbnb/lottie-web</a>
+  <p class="d-zh">播放 After Effects 导出的矢量动画</p>
+</article><article class="design-tile" data-cat="动效">
+  <div class="d-top"><span class="d-rank">17</span><span class="d-cat">动效</span><span class="d-stars">★ 32.4k</span></div>
+  <a class="d-repo" href="https://github.com/greensock/GSAP" target="_blank" rel="noopener noreferrer">greensock/GSAP</a>
+  <p class="d-zh">高性能时间线动画，适合精细节奏控制</p>
+</article><article class="design-tile" data-cat="组件库">
+  <div class="d-top"><span class="d-rank">18</span><span class="d-cat">组件库</span><span class="d-stars">★ 32.1k</span></div>
+  <a class="d-repo" href="https://github.com/mantinedev/mantine" target="_blank" rel="noopener noreferrer">mantinedev/mantine</a>
+  <p class="d-zh">组件与 hooks 齐全的 React 界面库</p>
+</article><article class="design-tile" data-cat="组件库">
+  <div class="d-top"><span class="d-rank">19</span><span class="d-cat">组件库</span><span class="d-stars">★ 31.4k</span></div>
+  <a class="d-repo" href="https://github.com/heroui-inc/heroui" target="_blank" rel="noopener noreferrer">heroui-inc/heroui</a>
+  <p class="d-zh">动效与视觉表现完整的 React 组件库</p>
+</article><article class="design-tile" data-cat="组件库">
+  <div class="d-top"><span class="d-rank">20</span><span class="d-cat">组件库</span><span class="d-stars">★ 28.9k</span></div>
+  <a class="d-repo" href="https://github.com/tailwindlabs/headlessui" target="_blank" rel="noopener noreferrer">tailwindlabs/headlessui</a>
+  <p class="d-zh">Tailwind 官方的无样式交互组件</p>
+</article><article class="design-tile" data-cat="数据可视化">
+  <div class="d-top"><span class="d-rank">21</span><span class="d-cat">数据可视化</span><span class="d-stars">★ 27.9k</span></div>
+  <a class="d-repo" href="https://github.com/recharts/recharts" target="_blank" rel="noopener noreferrer">recharts/recharts</a>
+  <p class="d-zh">基于 React 的声明式图表组件</p>
+</article><article class="design-tile" data-cat="图标字体">
+  <div class="d-top"><span class="d-rank">22</span><span class="d-cat">图标字体</span><span class="d-stars">★ 26.6k</span></div>
+  <a class="d-repo" href="https://github.com/lucide-icons/lucide" target="_blank" rel="noopener noreferrer">lucide-icons/lucide</a>
+  <p class="d-zh">风格统一的线性图标，按需引用</p>
+</article><article class="design-tile" data-cat="图标字体">
+  <div class="d-top"><span class="d-rank">23</span><span class="d-cat">图标字体</span><span class="d-stars">★ 26.4k</span></div>
+  <a class="d-repo" href="https://github.com/simple-icons/simple-icons" target="_blank" rel="noopener noreferrer">simple-icons/simple-icons</a>
+  <p class="d-zh">品牌与产品 Logo 的 SVG 集合</p>
+</article><article class="design-tile" data-cat="图标字体">
+  <div class="d-top"><span class="d-rank">24</span><span class="d-cat">图标字体</span><span class="d-stars">★ 23.1k</span></div>
+  <a class="d-repo" href="https://github.com/tabler/tabler-icons" target="_blank" rel="noopener noreferrer">tabler/tabler-icons</a>
+  <p class="d-zh">数量庞大的线性图标库</p>
+</article><article class="design-tile" data-cat="数据可视化">
+  <div class="d-top"><span class="d-rank">25</span><span class="d-cat">数据可视化</span><span class="d-stars">★ 21.1k</span></div>
+  <a class="d-repo" href="https://github.com/airbnb/visx" target="_blank" rel="noopener noreferrer">airbnb/visx</a>
+  <p class="d-zh">低层 React 可视化原语，便于定制</p>
+</article><article class="design-tile" data-cat="设计规范">
+  <div class="d-top"><span class="d-rank">26</span><span class="d-cat">设计规范</span><span class="d-stars">★ 20.5k</span></div>
+  <a class="d-repo" href="https://github.com/microsoft/fluentui" target="_blank" rel="noopener noreferrer">microsoft/fluentui</a>
+  <p class="d-zh">Fluent 2 的 Web 组件与设计令牌</p>
+</article><article class="design-tile" data-cat="图标字体">
+  <div class="d-top"><span class="d-rank">27</span><span class="d-cat">图标字体</span><span class="d-stars">★ 20.2k</span></div>
+  <a class="d-repo" href="https://github.com/rsms/inter" target="_blank" rel="noopener noreferrer">rsms/inter</a>
+  <p class="d-zh">为屏幕阅读优化的开源无衬线字体</p>
+</article><article class="design-tile" data-cat="组件库">
+  <div class="d-top"><span class="d-rank">28</span><span class="d-cat">组件库</span><span class="d-stars">★ 19.8k</span></div>
+  <a class="d-repo" href="https://github.com/radix-ui/primitives" target="_blank" rel="noopener noreferrer">radix-ui/primitives</a>
+  <p class="d-zh">无样式、可访问的 React 基础组件</p>
+</article><article class="design-tile" data-cat="图标字体">
+  <div class="d-top"><span class="d-rank">29</span><span class="d-cat">图标字体</span><span class="d-stars">★ 17.6k</span></div>
+  <a class="d-repo" href="https://github.com/adobe-fonts/source-han-sans" target="_blank" rel="noopener noreferrer">adobe-fonts/source-han-sans</a>
+  <p class="d-zh">思源黑体，适合中文界面的屏显字体</p>
+</article><article class="design-tile" data-cat="设计规范">
+  <div class="d-top"><span class="d-rank">30</span><span class="d-cat">设计规范</span><span class="d-stars">★ 16.1k</span></div>
+  <a class="d-repo" href="https://github.com/adobe/react-spectrum" target="_blank" rel="noopener noreferrer">adobe/react-spectrum</a>
+  <p class="d-zh">Adobe Spectrum 的 React 组件与无障碍支持</p>
+</article><article class="design-tile" data-cat="动效">
+  <div class="d-top"><span class="d-rank">31</span><span class="d-cat">动效</span><span class="d-stars">★ 14.0k</span></div>
+  <a class="d-repo" href="https://github.com/formkit/auto-animate" target="_blank" rel="noopener noreferrer">formkit/auto-animate</a>
+  <p class="d-zh">一行代码给列表与交互加过渡动画</p>
+</article><article class="design-tile" data-cat="设计规范">
+  <div class="d-top"><span class="d-rank">32</span><span class="d-cat">设计规范</span><span class="d-stars">★ 13.1k</span></div>
+  <a class="d-repo" href="https://github.com/primer/css" target="_blank" rel="noopener noreferrer">primer/css</a>
+  <p class="d-zh">GitHub 的 CSS 设计系统与基础样式</p>
+</article><article class="design-tile" data-cat="动效">
+  <div class="d-top"><span class="d-rank">33</span><span class="d-cat">动效</span><span class="d-stars">★ 13.0k</span></div>
+  <a class="d-repo" href="https://github.com/barbajs/barba" target="_blank" rel="noopener noreferrer">barbajs/barba</a>
+  <p class="d-zh">页面切换与转场动画的轻量方案</p>
+</article><article class="design-tile" data-cat="图标字体">
+  <div class="d-top"><span class="d-rank">34</span><span class="d-cat">图标字体</span><span class="d-stars">★ 11.1k</span></div>
+  <a class="d-repo" href="https://github.com/microsoft/fluentui-system-icons" target="_blank" rel="noopener noreferrer">microsoft/fluentui-system-icons</a>
+  <p class="d-zh">Fluent 风格的跨平台系统图标</p>
+</article><article class="design-tile" data-cat="设计规范">
+  <div class="d-top"><span class="d-rank">35</span><span class="d-cat">设计规范</span><span class="d-stars">★ 9.7k</span></div>
+  <a class="d-repo" href="https://github.com/carbon-design-system/carbon" target="_blank" rel="noopener noreferrer">carbon-design-system/carbon</a>
+  <p class="d-zh">IBM Carbon 设计体系与组件库</p>
+</article><article class="design-tile" data-cat="图标字体">
+  <div class="d-top"><span class="d-rank">36</span><span class="d-cat">图标字体</span><span class="d-stars">★ 8.8k</span></div>
+  <a class="d-repo" href="https://github.com/primer/octicons" target="_blank" rel="noopener noreferrer">primer/octicons</a>
+  <p class="d-zh">GitHub 界面使用的图标集</p>
+</article><article class="design-tile" data-cat="图标字体">
+  <div class="d-top"><span class="d-rank">37</span><span class="d-cat">图标字体</span><span class="d-stars">★ 8.5k</span></div>
+  <a class="d-repo" href="https://github.com/Remix-Design/RemixIcon" target="_blank" rel="noopener noreferrer">Remix-Design/RemixIcon</a>
+  <p class="d-zh">中性风格的系统与品牌图标</p>
+</article><article class="design-tile" data-cat="无障碍">
+  <div class="d-top"><span class="d-rank">38</span><span class="d-cat">无障碍</span><span class="d-stars">★ 8k</span></div>
+  <a class="d-repo" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer">dequelabs/axe-core</a>
+  <p class="d-zh">自动化无障碍检查引擎，可接入测试流程</p>
+</article><article class="design-tile" data-cat="设计规范">
+  <div class="d-top"><span class="d-rank">39</span><span class="d-cat">设计规范</span><span class="d-stars">★ 7.3k</span></div>
+  <a class="d-repo" href="https://github.com/uswds/uswds" target="_blank" rel="noopener noreferrer">uswds/uswds</a>
+  <p class="d-zh">美国政府设计系统，重视可访问性与信任</p>
+</article><article class="design-tile" data-cat="设计规范">
+  <div class="d-top"><span class="d-rank">40</span><span class="d-cat">设计规范</span><span class="d-stars">★ 5.6k</span></div>
+  <a class="d-repo" href="https://github.com/argyleink/open-props" target="_blank" rel="noopener noreferrer">argyleink/open-props</a>
+  <p class="d-zh">用 CSS 自定义属性搭建设计令牌</p>
+</article><article class="design-tile" data-cat="设计规范">
+  <div class="d-top"><span class="d-rank">41</span><span class="d-cat">设计规范</span><span class="d-stars">★ 4.0k</span></div>
+  <a class="d-repo" href="https://github.com/primer/react" target="_blank" rel="noopener noreferrer">primer/react</a>
+  <p class="d-zh">GitHub Primer 的 React 组件实现</p>
+</article><article class="design-tile" data-cat="无障碍">
+  <div class="d-top"><span class="d-rank">42</span><span class="d-cat">无障碍</span><span class="d-stars">★ 3.9k</span></div>
+  <a class="d-repo" href="https://github.com/a11yproject/a11yproject.com" target="_blank" rel="noopener noreferrer">a11yproject/a11yproject.com</a>
+  <p class="d-zh">社区维护的无障碍清单与实用文章</p>
+</article><article class="design-tile" data-cat="图标字体">
+  <div class="d-top"><span class="d-rank">43</span><span class="d-cat">图标字体</span><span class="d-stars">★ 3.8k</span></div>
+  <a class="d-repo" href="https://github.com/vercel/geist-font" target="_blank" rel="noopener noreferrer">vercel/geist-font</a>
+  <p class="d-zh">Vercel Geist 字体，面向现代 Web 界面</p>
+</article><article class="design-tile" data-cat="无障碍">
+  <div class="d-top"><span class="d-rank">44</span><span class="d-cat">无障碍</span><span class="d-stars">★ 2.5k</span></div>
+  <a class="d-repo" href="https://github.com/KittyGiraudel/a11y-dialog" target="_blank" rel="noopener noreferrer">KittyGiraudel/a11y-dialog</a>
+  <p class="d-zh">轻量、可访问的模态对话框脚本</p>
+</article><article class="design-tile" data-cat="无障碍">
+  <div class="d-top"><span class="d-rank">45</span><span class="d-cat">无障碍</span><span class="d-stars">★ 1.6k</span></div>
+  <a class="d-repo" href="https://github.com/focus-trap/focus-trap" target="_blank" rel="noopener noreferrer">focus-trap/focus-trap</a>
+  <p class="d-zh">把键盘焦点限制在对话框或菜单内</p>
+</article><article class="design-tile" data-cat="无障碍">
+  <div class="d-top"><span class="d-rank">46</span><span class="d-cat">无障碍</span><span class="d-stars">★ 1.5k</span></div>
+  <a class="d-repo" href="https://github.com/w3c/wcag" target="_blank" rel="noopener noreferrer">w3c/wcag</a>
+  <p class="d-zh">WCAG 正式规范源文件，无障碍基线</p>
+</article><article class="design-tile" data-cat="设计规范">
+  <div class="d-top"><span class="d-rank">47</span><span class="d-cat">设计规范</span><span class="d-stars">★ 1.5k</span></div>
+  <a class="d-repo" href="https://github.com/alphagov/govuk-frontend" target="_blank" rel="noopener noreferrer">alphagov/govuk-frontend</a>
+  <p class="d-zh">英国政府设计系统，清晰的表单与服务模式</p>
+</article><article class="design-tile" data-cat="无障碍">
+  <div class="d-top"><span class="d-rank">48</span><span class="d-cat">无障碍</span><span class="d-stars">★ 1.4k</span></div>
+  <a class="d-repo" href="https://github.com/w3c/aria-practices" target="_blank" rel="noopener noreferrer">w3c/aria-practices</a>
+  <p class="d-zh">WAI-ARIA 作者实践指南与组件模式</p>
+</article><article class="design-tile" data-cat="无障碍">
+  <div class="d-top"><span class="d-rank">49</span><span class="d-cat">无障碍</span><span class="d-stars">★ 761</span></div>
+  <a class="d-repo" href="https://github.com/w3c/aria" target="_blank" rel="noopener noreferrer">w3c/aria</a>
+  <p class="d-zh">WAI-ARIA 规范源文件与角色定义</p>
+</article><article class="design-tile" data-cat="设计规范">
+  <div class="d-top"><span class="d-rank">50</span><span class="d-cat">设计规范</span><span class="d-stars">★ 428</span></div>
+  <a class="d-repo" href="https://github.com/primer/primitives" target="_blank" rel="noopener noreferrer">primer/primitives</a>
+  <p class="d-zh">Primer 的色彩、间距、字体等设计令牌</p>
+</article></div>
+      <p class="design-empty" id="design-empty" hidden>这个分类下暂时没有条目。</p>
+      <p class="fine">中文说明是本站编辑的用途提示；仓库名、Star 来自 GitHub API，Star 数会随时间变化；许可证以各仓库内的 LICENSE 文件为准。</p>
+    </div>
+    <div class="global-block" id="global">
+      <div class="global-head reveal">
+        <h3>全球坐标</h3>
+        <p class="lead">12 份公开规范与指南，覆盖平台设计、车载可读性、游戏无障碍、政府服务与可用性研究。每条都写清和这套题的关系；外链均指向机构官方页面。</p>
+      </div>
+      <div class="global-grid"><a class="global-card" href="https://developer.apple.com/design/human-interface-guidelines/" target="_blank" rel="noopener noreferrer">
+  <div class="g-top"><span class="g-region us">US</span><span class="g-tag">平台规范</span></div>
+  <h4>Human Interface Guidelines</h4>
+  <span class="g-org">Apple</span>
+  <p>版式、层级、材料与触控目标的基础参照；本站的留白、圆角和大标题节奏来自这里的产品页语言。</p>
+  <span class="g-link">查看原文 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+</a><a class="global-card" href="https://developer.apple.com/design/human-interface-guidelines/designing-for-games" target="_blank" rel="noopener noreferrer">
+  <div class="g-top"><span class="g-region us">US</span><span class="g-tag">游戏设计</span></div>
+  <h4>Designing for games</h4>
+  <span class="g-org">Apple</span>
+  <p>游戏里的文本可读性、按钮尺寸、控制器与触控并存，和 G 类题的操作反馈、焦点导航直接对应。</p>
+  <span class="g-link">查看原文 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+</a><a class="global-card" href="https://m3.material.io/" target="_blank" rel="noopener noreferrer">
+  <div class="g-top"><span class="g-region us">US</span><span class="g-tag">设计系统</span></div>
+  <h4>Material Design 3</h4>
+  <span class="g-org">Google</span>
+  <p>用角色令牌来管理颜色、状态层和动态主题，避免写死色值；题库界面里的强调色只承担一种角色。</p>
+  <span class="g-link">查看原文 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+</a><a class="global-card" href="https://fluent2.microsoft.design/" target="_blank" rel="noopener noreferrer">
+  <div class="g-top"><span class="g-region us">US</span><span class="g-tag">设计系统</span></div>
+  <h4>Fluent 2</h4>
+  <span class="g-org">Microsoft</span>
+  <p>中性色阶、层级描边和克制动效；面向长时间使用的工具界面时，比高饱和装饰更耐看。</p>
+  <span class="g-link">查看原文 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+</a><a class="global-card" href="https://primer.style/" target="_blank" rel="noopener noreferrer">
+  <div class="g-top"><span class="g-region us">US</span><span class="g-tag">设计系统</span></div>
+  <h4>Primer</h4>
+  <span class="g-org">GitHub</span>
+  <p>开发者产品的组件、间距与无障碍基线；50 个设计仓库里的 primer/css、primer/react、primer/primitives 都来自这里。</p>
+  <span class="g-link">查看原文 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+</a><a class="global-card" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">
+  <div class="g-top"><span class="g-region global">GLOBAL</span><span class="g-tag">无障碍</span></div>
+  <h4>WCAG 2.2</h4>
+  <span class="g-org">W3C</span>
+  <p>H05 的 4.5:1 对比度、H02 的 24×24 目标尺寸、G10 的“不只用颜色传达信息”都直接引用这份规范。</p>
+  <span class="g-link">查看原文 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+</a><a class="global-card" href="https://www.iso.org/standard/62784.html" target="_blank" rel="noopener noreferrer">
+  <div class="g-top"><span class="g-region global">GLOBAL</span><span class="g-tag">车载显示</span></div>
+  <h4>ISO 15008:2017</h4>
+  <span class="g-org">ISO</span>
+  <p>行驶中车载动态显示的可读性、对比度与字符尺寸要求；用来提醒 H 类题里的数字不能只按网页标准套。</p>
+  <span class="g-link">查看原文 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+</a><a class="global-card" href="https://www.federalregister.gov/documents/2013/04/26/2013-09883/visual-manual-nhtsa-driver-distraction-guidelines-for-in-vehicle-electronic-devices" target="_blank" rel="noopener noreferrer">
+  <div class="g-top"><span class="g-region us">US</span><span class="g-tag">车载安全</span></div>
+  <h4>Visual-Manual Driver Distraction Guidelines (2013)</h4>
+  <span class="g-org">NHTSA</span>
+  <p>H01 与 S03 的出处：单次视线离开路面不超过 2 秒、累计不超过 12 秒；属于美国自愿性指南。</p>
+  <span class="g-link">查看原文 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+</a><a class="global-card" href="https://learn.microsoft.com/en-us/xbox/accessibility/guidelines" target="_blank" rel="noopener noreferrer">
+  <div class="g-top"><span class="g-region us">US</span><span class="g-tag">游戏无障碍</span></div>
+  <h4>Xbox Accessibility Guidelines</h4>
+  <span class="g-org">Microsoft</span>
+  <p>23 条可测试的游戏无障碍条目，覆盖 UI 焦点、时间限制、文本显示与视觉干扰；G/H 类题的检查视角。</p>
+  <span class="g-link">查看原文 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+</a><a class="global-card" href="https://gameaccessibilityguidelines.com/" target="_blank" rel="noopener noreferrer">
+  <div class="g-top"><span class="g-region uk">UK</span><span class="g-tag">游戏无障碍</span></div>
+  <h4>Game Accessibility Guidelines</h4>
+  <span class="g-org">Game Accessibility Guidelines</span>
+  <p>按基础、中级、高级分层的游戏无障碍建议，适合用来判断一道题考的是底线还是加分项。</p>
+  <span class="g-link">查看原文 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+</a><a class="global-card" href="https://design-system.service.gov.uk/" target="_blank" rel="noopener noreferrer">
+  <div class="g-top"><span class="g-region uk">UK</span><span class="g-tag">政府服务</span></div>
+  <h4>GOV.UK Design System</h4>
+  <span class="g-org">GOV.UK</span>
+  <p>把错误提示、表单标签和“一次只问一件事”写进公共组件，清楚、可复用；M 类题里对用户访谈和交互说明的要求与此相通。</p>
+  <span class="g-link">查看原文 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+</a><a class="global-card" href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener noreferrer">
+  <div class="g-top"><span class="g-region us">US</span><span class="g-tag">可用性研究</span></div>
+  <h4>10 Usability Heuristics for User Interface Design</h4>
+  <span class="g-org">Nielsen Norman Group</span>
+  <p>G01、G02、M02 的出处；另有一篇把十条启发式应用到游戏界面的文章，适合和 G 类题对照看。</p>
+  <span class="g-link">查看原文 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+</a></div>
+    </div>
+  </div>
+</section>
+<section class="section light alt" id="proof">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="section-kicker"><span>07</span>证据与边界</p>
+      <h2>能测的都测了，<br><span class="muted">没做的也写清楚。</span></h2>
+      <p class="lead">核心逻辑、题库、页面交互、无障碍、手机宽度、离线打开都有可重跑的脚本。Anki 桌面版导入和闲鱼 / 小红书上架仍受限，等你验证或决定；这里不把受限项写成已完成。</p>
+    </header>
+    <div class="proof-summary reveal">
+      <div class="proof-stat card"><strong>67/67</strong><span>页面工具检查</span><small>本地与线上 GitHub Pages 均为 67/67</small></div>
+      <div class="proof-stat card"><strong>27/27</strong><span>题库检查 + 引用对账</span><small>40 题结构、答案分布、5 条数字或条款</small></div>
+      <div class="proof-stat card"><strong>7/7</strong><span>ajv + ts-fsrs 实测</span><small>Schema 校验与间隔调度对照</small></div>
+      <div class="proof-stat card"><strong>5/5</strong><span>离线打开（file://）</span><small>Chromium 实测；其他浏览器未测</small></div>
+    </div>
+    <div class="proof-band reveal" aria-label="关键测试结论"><span><b>0</b> 个对外请求</span><span><b>0</b> 条 axe 违规（5 个应用状态 + 首页）</span><span><b>40</b> 条笔记 / <b>40</b> 张卡 genanki</span><span><b>5</b> 个来源 / <b>5</b> 条数字或条款逐条对账</span></div>
+    <div class="proof-tabs reveal" role="tablist" aria-label="证据分类">
+      <button type="button" role="tab" id="ptab-verify" aria-controls="verify" aria-selected="true" data-proof-tab="verify">验证结果</button>
+      <button type="button" role="tab" id="ptab-principles" aria-controls="principles" aria-selected="false" tabindex="-1" data-proof-tab="principles">第一性原理 7 问</button>
+      <button type="button" role="tab" id="ptab-scale" aria-controls="scale" aria-selected="false" tabindex="-1" data-proof-tab="scale">放大 100 倍</button>
+      <button type="button" role="tab" id="ptab-risks" aria-controls="risks" aria-selected="false" tabindex="-1" data-proof-tab="risks">20 项风险</button>
+      <button type="button" role="tab" id="ptab-models" aria-controls="models" aria-selected="false" tabindex="-1" data-proof-tab="models">20 个思维模型</button>
+      <button type="button" role="tab" id="ptab-rounds" aria-controls="rounds" aria-selected="false" tabindex="-1" data-proof-tab="rounds">5 轮迭代</button>
+    </div>
+    <div role="tabpanel" id="verify" aria-labelledby="ptab-verify" class="proof-panel">
+      <div class="test-board card">
+        <div class="card-head"><h3>测试结果一览</h3><span class="tag">全部来自 trials/ 脚本，可重跑</span></div>
+        <div class="test-row"><span class="t-name">t1 核心逻辑</span><div class="t-bar"><i class="t-fill" style="--w:100.0%"></i></div><b class="t-val">67/67</b></div><div class="test-row"><span class="t-name">t2 题库与引用对账</span><div class="t-bar"><i class="t-fill" style="--w:100.0%"></i></div><b class="t-val">27/27</b></div><div class="test-row"><span class="t-name">t3 ajv + ts-fsrs</span><div class="t-bar"><i class="t-fill" style="--w:100.0%"></i></div><b class="t-val">7/7</b></div><div class="test-row"><span class="t-name">t3 genanki 导出</span><div class="t-bar"><i class="t-fill" style="--w:100.0%"></i></div><b class="t-val">40/40</b></div><div class="test-row"><span class="t-name">t5 页面工具（本地）</span><div class="t-bar"><i class="t-fill" style="--w:100.0%"></i></div><b class="t-val">67/67</b></div><div class="test-row"><span class="t-name">t5 页面工具（线上）</span><div class="t-bar"><i class="t-fill" style="--w:100.0%"></i></div><b class="t-val">67/67</b></div><div class="test-row"><span class="t-name">shot21 截图与文案</span><div class="t-bar"><i class="t-fill" style="--w:100.0%"></i></div><b class="t-val">19/19</b></div><div class="test-row"><span class="t-name">t6 离线打开（file://）</span><div class="t-bar"><i class="t-fill" style="--w:100.0%"></i></div><b class="t-val">5/5</b></div>
+      </div>
+      <div class="tw verify-table"><table><thead><tr><th scope="col">检查</th><th scope="col">结果</th><th scope="col">原始记录</th></tr></thead><tbody><tr><td>t1 核心逻辑（Node）</td><td>67/67，其中反例 24 个</td><td>trials/t1_result.json</td></tr><tr><td>t2 题库检查 + 引用对账</td><td>27/27</td><td>trials/t2_result.json</td></tr><tr><td>t3 ajv + ts-fsrs</td><td>7/7</td><td>trials/t3_result.json</td></tr><tr><td>t3 genanki 导出</td><td>40 条笔记 / 40 张卡</td><td>trials/t3_genanki_result.json</td></tr><tr><td>t5 页面工具（本地 Chromium）</td><td>67/67；axe 5 个状态和首页 0 违规</td><td>trials/t5_result.json</td></tr><tr><td>t5 页面工具（线上 GitHub Pages）</td><td>67/67</td><td>trials/t5_live_result.json</td></tr><tr><td>shot21 截图 + 文案检查</td><td>19/19</td><td>trials/shot21_result.json</td></tr><tr><td>shot21（线上）</td><td>14/14</td><td>trials/shot21_live_result.json</td></tr><tr><td>t6 离线打开（file://）</td><td>5/5</td><td>trials/t6_result.json</td></tr><tr><td>测试浏览器</td><td>(Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/</td><td>trials/t5_result.json</td></tr><tr><td>Anki 桌面版导入 .apkg</td><td>受限，等你验证</td><td>—</td></tr><tr><td>闲鱼 / 小红书上架</td><td>受限，等你决定</td><td>—</td></tr></tbody></table></div>
+      <p class="fine">受限项：Anki 桌面版导入的 .apkg 已生成并解包校验，但没有在 Anki 桌面版里实际导入；闲鱼 / 小红书上架没有执行。两项都标为受限，等你验证。测试浏览器：(Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/。</p>
+    </div>
+    <div role="tabpanel" id="principles" aria-labelledby="ptab-principles" class="proof-panel" hidden>
+      <div class="panel-title"><h3>第一性原理 7 问</h3><p>每一问先写结论，再写依据。</p></div>
+      <div class="qa-grid"><article class="qa card"><div class="q"><b>Q01</b><span>第一性原理</span></div><h4>求职者买的是什么？</h4><p class="a">面试前开口练过的把握，和一份能复盘的记录</p><p class="e">推断；你本人的练习记录可以验证</p></article><article class="qa card"><div class="q"><b>Q02</b><span>第一性原理</span></div><h4>题目从哪来？</h4><p class="a">自编；涉及数字和条款的地方引用公开原文</p><p class="e">t2：9 道引用题都有原文摘录；其中 5 条数字或条款和原文逐条对上</p></article><article class="qa card"><div class="q"><b>Q03</b><span>第一性原理</span></div><h4>开放题为什么用自评？</h4><p class="a">不联网、不花钱；量表每档有描述，自评有参照</p><p class="e">IliaLarchenko/Interviewer、liftoff 都要 API key 和上传音视频（03）</p></article><article class="qa card"><div class="q"><b>Q04</b><span>第一性原理</span></div><h4>为什么用 Leitner，不用 FSRS？</h4><p class="a">40 题一个人用，盒子规则一句话能讲清</p><p class="e">t3：FSRS 有 1 分钟、10 分钟学习步，题量大时再换</p></article><article class="qa card"><div class="q"><b>Q05</b><span>第一性原理</span></div><h4>计时怎么证明可靠？</h4><p class="a">计时是纯函数，页面用假时钟测</p><p class="e">t1 计时 7 项；t5 暂停 60 秒不走、超时自动提交</p></article><article class="qa card"><div class="q"><b>Q06</b><span>第一性原理</span></div><h4>收费点在哪？</h4><p class="a">新题包和讲解，需要懂岗位的人写</p><p class="e">推断；对照 19.99–29.9 元样本</p></article><article class="qa card"><div class="q"><b>Q07</b><span>第一性原理</span></div><h4>什么情况下不该做？</h4><p class="a">7 天没人咨询，你自己也不练</p><p class="e">止损线见 ④</p></article></div>
+    </div>
+    <div role="tabpanel" id="scale" aria-labelledby="ptab-scale" class="proof-panel" hidden>
+      <div class="panel-title"><h3>规模放大 100 倍：不改代码会先坏在哪</h3><p>假设题库 4,000 题、用户几百人，只分析不改代码。</p></div>
+      <div class="scale-list"><div class="scale-row"><div class="sc-env">题库加载</div><div><span class="sc-label">现在</span><div class="sc-now">一个 bank.js，约 23 KB</div></div><div><span class="sc-label">放大 100 倍后</span><div class="sc-future">4,000 题约 2.3 MB</div></div><div><span class="sc-label">先坏在哪</span><div class="sc-break">打开页面要整包下载；要按分类拆包、按需加载</div></div></div><div class="scale-row"><div class="sc-env">本机存储</div><div><span class="sc-label">现在</span><div class="sc-now">整份记录存在一个 localStorage key 里</div></div><div><span class="sc-label">放大 100 倍后</span><div class="sc-future">每人上万条记录，开放题笔记每条最多 2,000 字</div></div><div><span class="sc-label">先坏在哪</span><div class="sc-break">浏览器 localStorage 容量通常只有几 MB（推断）；要换 IndexedDB，笔记单独存</div></div></div><div class="scale-row"><div class="sc-env">错题列表</div><div><span class="sc-label">现在</span><div class="sc-now">每次整表重绘</div></div><div><span class="sc-label">放大 100 倍后</span><div class="sc-future">上千道错题</div></div><div><span class="sc-label">先坏在哪</span><div class="sc-break">渲染卡顿；要分页</div></div></div><div class="scale-row"><div class="sc-env">复习调度</div><div><span class="sc-label">现在</span><div class="sc-now">Leitner 5 盒</div></div><div><span class="sc-label">放大 100 倍后</span><div class="sc-future">题多、每人掌握程度差别大</div></div><div><span class="sc-label">先坏在哪</span><div class="sc-break">固定间隔不够用；换 ts-fsrs（t3 已对照）</div></div></div><div class="scale-row"><div class="sc-env">题目质量</div><div><span class="sc-label">现在</span><div class="sc-now">你一个人写和改</div></div><div><span class="sc-label">放大 100 倍后</span><div class="sc-future">多人供稿</div></div><div><span class="sc-label">先坏在哪</span><div class="sc-break">需要题目审核流程；题包加载前过 Schema 和跨字段检查</div></div></div><div class="scale-row"><div class="sc-env">售后和转发</div><div><span class="sc-label">现在</span><div class="sc-now">你一个人答疑</div></div><div><span class="sc-label">放大 100 倍后</span><div class="sc-future">几百个买家</div></div><div><span class="sc-label">先坏在哪</span><div class="sc-break">静态文件挡不住转发；FAQ 和演示要先做好</div></div></div></div>
+      <p class="scale-conclusion"><b>建议：</b>最先要补的是题库拆包和存储迁移到 IndexedDB。</p>
+    </div>
+    <div role="tabpanel" id="risks" aria-labelledby="ptab-risks" class="proof-panel" hidden>
+      <div class="panel-title"><h3>20 项风险：方向 21 × HMI 主线</h3><p>每一项写本方向的做法，以及在 HMI 主线工作里的对应。</p></div>
+      <div class="risk-grid"><article class="risk-item"><span class="r-no">01</span><div><h4>题目抄袭付费题库或公司真题</h4><p><b>做法：</b>40 题自编；t2 扫描公司名和“真题”字样</p><p><b>HMI 对应：</b>车企内部评审题同样不能外传</p></div></article><article class="risk-item"><span class="r-no">02</span><div><h4>引用的标准数字写错</h4><p><b>做法：</b>5 个来源抓取原文；t2 对账 5 条数字或条款</p><p><b>HMI 对应：</b>HMI 评审引用法规时要附原文</p></div></article><article class="risk-item"><span class="r-no">03</span><div><h4>标准更新后题目过时</h4><p><b>做法：</b>引用题带抓取日期；每次发版重跑 t2</p><p><b>HMI 对应：</b>法规版本管理</p></div></article><article class="risk-item"><span class="r-no">04</span><div><h4>承诺面试结果</h4><p><b>做法：</b>脚注和小结写明不代表面试结果</p><p><b>HMI 对应：</b>产品宣传不夸大能力</p></div></article><article class="risk-item"><span class="r-no">05</span><div><h4>自评偏高</h4><p><b>做法：</b>量表每档有描述；小结给最弱项；建议前后轮对比</p><p><b>HMI 对应：</b>可用性测试里自我报告的偏差</p></div></article><article class="risk-item"><span class="r-no">06</span><div><h4>单选答案位置有规律</h4><p><b>做法：</b>t2 首轮查出 B 占 14/20；已重排并在显示时打乱</p><p><b>HMI 对应：</b>界面测试要防止“记位置”</p></div></article><article class="risk-item"><span class="r-no">07</span><div><h4>多选判分不公平</h4><p><b>做法：</b>部分分 = (选对 − 选错) / 正确项数；t1 4 个反例</p><p><b>HMI 对应：</b>评分规则要能讲清</p></div></article><article class="risk-item"><span class="r-no">08</span><div><h4>计时不准或暂停失效</h4><p><b>做法：</b>计时纯函数；t5 假时钟测暂停和超时</p><p><b>HMI 对应：</b>车机计时类功能同样要可测</p></div></article><article class="risk-item"><span class="r-no">09</span><div><h4>超时没有提示</h4><p><b>做法：</b>剩 15 秒和时间到用读屏播报；数字变色同时有文字</p><p><b>HMI 对应：</b>告警不能只靠颜色</p></div></article><article class="risk-item"><span class="r-no">10</span><div><h4>数据丢失</h4><p><b>做法：</b>导出 JSON 备份；导入前校验，坏文件不覆盖（t5）</p><p><b>HMI 对应：</b>OTA 前的数据备份</p></div></article><article class="risk-item"><span class="r-no">11</span><div><h4>CSV 公式注入</h4><p><b>做法：</b>= + - @ 开头加单引号（t1、t5）</p><p><b>HMI 对应：</b>导出给他人的文件都要防</p></div></article><article class="risk-item"><span class="r-no">12</span><div><h4>XSS：题目或笔记里带 HTML</h4><p><b>做法：</b>所有文本转义后再插入页面</p><p><b>HMI 对应：</b>车机网页容器同样要防注入</p></div></article><article class="risk-item"><span class="r-no">13</span><div><h4>收集用户数据</h4><p><b>做法：</b>没有网络代码；t5 对外请求为 0</p><p><b>HMI 对应：</b>隐私承诺要能被测试</p></div></article><article class="risk-item"><span class="r-no">14</span><div><h4>可访问性不足</h4><p><b>做法：</b>axe 5 个状态 0 违规；按钮高度 ≥44px；键盘可切换标签</p><p><b>HMI 对应：</b>座舱触控目标尺寸</p></div></article><article class="risk-item"><span class="r-no">15</span><div><h4>手机上排版错乱</h4><p><b>做法：</b>390px 宽无横向滚动（t5）</p><p><b>HMI 对应：</b>不同尺寸屏幕适配</p></div></article><article class="risk-item"><span class="r-no">16</span><div><h4>静态文件被转发</h4><p><b>做法：</b>接受；收费点放在更新和讲解</p><p><b>HMI 对应：</b>数字内容的授权边界</p></div></article><article class="risk-item"><span class="r-no">17</span><div><h4>平台对虚拟商品的审核</h4><p><b>做法：</b>未知，需要你确认</p><p><b>HMI 对应：</b>上架规则要提前查</p></div></article><article class="risk-item"><span class="r-no">18</span><div><h4>挤占求职时间</h4><p><b>做法：</b>这个工具你自己每天用来练习；止损线写死</p><p><b>HMI 对应：</b>副业不能影响主线</p></div></article><article class="risk-item"><span class="r-no">19</span><div><h4>数据口径误读</h4><p><b>做法：</b>小红书数据写明第三方榜单累计口径</p><p><b>HMI 对应：</b>调研数据要标来源</p></div></article><article class="risk-item"><span class="r-no">20</span><div><h4>推断写成事实</h4><p><b>做法：</b>价格标建议值，判断标推断；5 轮迭代专门查</p><p><b>HMI 对应：</b>评审材料区分事实和推断</p></div></article></div>
+    </div>
+    <div role="tabpanel" id="models" aria-labelledby="ptab-models" class="proof-panel" hidden>
+      <div class="panel-title"><h3>20 个思维模型核对</h3><p>逐项对照网站内容；另补 6 个。</p></div>
+      <div class="model-grid"><article class="model-item"><span class="m-no">01</span><div><h4>第一性原理</h4><p>拆成：出题 → 作答 → 反馈 → 记录 → 复习</p></div><span class="m-where">04 七问</span></article><article class="model-item"><span class="m-no">02</span><div><h4>最小可行</h4><p>40 题、4 个标签页、无框架</p></div><span class="m-where">② MVP</span></article><article class="model-item"><span class="m-no">03</span><div><h4>负样本先行</h4><p>t1 有 24 个反例，t3 ajv 3 个反例</p></div><span class="m-where">10 验证</span></article><article class="model-item"><span class="m-no">04</span><div><h4>奥卡姆剃刀</h4><p>Leitner 代替 FSRS，量表代替 AI 评分</p></div><span class="m-where">04 七问</span></article><article class="model-item"><span class="m-no">05</span><div><h4>机会成本</h4><p>首发选你自己要用的模拟面试</p></div><span class="m-where">① 表</span></article><article class="model-item"><span class="m-no">06</span><div><h4>竞品基线</h4><p>先承认 AI 模拟面试项目已存在</p></div><span class="m-where">03 项目卡</span></article><article class="model-item"><span class="m-no">07</span><div><h4>差异化</h4><p>游戏交互 + HMI 题目，开放题计时加量表</p></div><span class="m-where">② MVP</span></article><article class="model-item"><span class="m-no">08</span><div><h4>锚定效应</h4><p>价格对照 19.99 与 29.9 元样本</p></div><span class="m-where">③ 定价</span></article><article class="model-item"><span class="m-no">09</span><div><h4>止损线</h4><p>7 天 0 单且咨询 &lt;3 次就停</p></div><span class="m-where">④</span></article><article class="model-item"><span class="m-no">10</span><div><h4>可证伪</h4><p>成功线和止损线都是可数的</p></div><span class="m-where">④</span></article><article class="model-item"><span class="m-no">11</span><div><h4>防御性设计</h4><p>转义、公式注入防护、导入校验</p></div><span class="m-where">t1 / t5</span></article><article class="model-item"><span class="m-no">12</span><div><h4>单一事实来源</h4><p>题库一份 JSON，页面、测试、Anki 导出共用</p></div><span class="m-where">03 genanki 卡片</span></article><article class="model-item"><span class="m-no">13</span><div><h4>吃自己的狗粮</h4><p>你本人用它准备 HMI 面试</p></div><span class="m-where">④ D1</span></article><article class="model-item"><span class="m-no">14</span><div><h4>帕累托</h4><p>先做单选、多选、开放三种题型</p></div><span class="m-where">② 题库结构</span></article><article class="model-item"><span class="m-no">15</span><div><h4>二阶效应</h4><p>接 AI 评分更省事，但要联网和上传回答</p></div><span class="m-where">① 6 件事</span></article><article class="model-item"><span class="m-no">16</span><div><h4>逆向思维</h4><p>先列不做的事</p></div><span class="m-where">② 明确不做</span></article><article class="model-item"><span class="m-no">17</span><div><h4>可逆决策</h4><p>上架受限，等你决定；题库可改</p></div><span class="m-where">⑤</span></article><article class="model-item"><span class="m-no">18</span><div><h4>证据分级</h4><p>已知证据 / 推断分开写</p></div><span class="m-where">全文</span></article><article class="model-item"><span class="m-no">19</span><div><h4>规模化思维</h4><p>100 倍时先坏题库加载和存储</p></div><span class="m-where">06</span></article><article class="model-item"><span class="m-no">20</span><div><h4>刻意练习</h4><p>计时、即时反馈、错题间隔复习</p></div><span class="m-where">05 工具</span></article></div>
+      <div class="extra-models"><h4>补充模型</h4><ul><li><b>锚点量表：</b>每一档写清楚长什么样，自评才有参照；这也是设计评审常用的方法</li><li><b>可测的承诺：</b>“不联网”写成测试项：对外请求数为 0</li><li><b>首轮失败记录：</b>保留第一次失败的原因（答案位置偏 B、用时向上取整），比只给通过结果可信</li><li><b>引用对账：</b>题目里的数字和抓取原文逐条比对，写进测试</li><li><b>假时钟：</b>计时功能不用真的等，用 page.clock 快进</li><li><b>工具即作品集：</b>这个工具展示了出题、计时、反馈和可访问性的设计能力</li></ul></div>
+    </div>
+    <div role="tabpanel" id="rounds" aria-labelledby="ptab-rounds" class="proof-panel" hidden>
+      <div class="panel-title"><h3>去 AI 味：5 轮迭代记录</h3><p>每轮写发现、改动和检查结果；原始记录见 iterations/ROUND_LOG.md。</p></div>
+      <ol class="round-list"><li class="round-item"><span class="round-tag">R1</span><div><h4>套话和口头禅</h4><p class="round-line"><b>发现</b><span>套话词扫描命中 [&#x27;不靠&#x27;]（补充模型「假时钟」一句写了「不靠等待来测」）；「就是」出现 2 次，都是口头填充；「直接」出现 2 次，都在「没有直接样本」里，表示证据类型，保留。</span></p><p class="round-line"><b>改动</b><span>「不靠等待来测」改成「不用真的等」；两处「就是」改成「是目标用户」「你自己每天用来练习」。</span></p><p class="round-line"><b>检查</b><span>套话词命中 []；「就是」0 次</span></p></div></li><li class="round-item"><span class="round-tag">R2</span><div><h4>事实对账</h4><p class="round-line"><b>发现</b><span>首屏写「9 道引用公开原文」，04 七问却写「t2：5 道引用题」，① 的 6 件事和风险表写「5 条事实引用」。对照 bank.json：引用题 9 道、来源 5 个；t2 逐条对账的是其中 5 条数字或条款（2 秒 / 12 秒、4.5:1、24×24、1.4.1、User control and freedom）。把来源数、引用题数、对账条数混成了一个数。</span></p><p class="round-line"><b>改动</b><span>4 处改成「9 道题引用 5 个来源，其中 5 条数字或条款由 t2 对账」的说法。</span></p><p class="round-line"><b>检查</b><span>「5 道引用题」0 处（改前 1）；「9 道」4 处</span></p></div></li><li class="round-item"><span class="round-tag">R3</span><div><h4>说的和画的对不上</h4><p class="round-line"><b>发现</b><span>截图核对：① 题干继承了 h2 的粉笔下划线，题干折成两行时，下划线画在第一行中间，看起来像划重点（02、10 号截图）；② 没有错题时，「错题本」标签上仍显示一个「0」徽标：代码设了 hidden，但 .badge 的 display:inline-block 把 hidden 覆盖了（10、12 号截图）。</span></p><p class="round-line"><b>改动</b><span>题干去掉下划线；样式表加 [hidden]{display:none!important}。</span></p><p class="round-line"><b>检查</b><span>重新截图：题干无下划线；无错题时徽标不显示（t5 徽标测试仍为 5）</span></p></div></li><li class="round-item"><span class="round-tag">R4</span><div><h4>说大话检查</h4><p class="round-line"><b>发现</b><span>「离线打开 / 离线 zip 也能用」写了 3 处，但没有任何测试用 file:// 打开过；「Excel 可打开」1 处，本机没有 Excel，只验证了 CSV 带 BOM。</span></p><p class="round-line"><b>改动</b><span>新写 t6_offline.mjs 用 file:// 打开刷题板（结果 t6: 5/5），离线说法后面注明「t6 在 Chromium 里测过」；Excel 改成「带 BOM，便于 Excel 识别中文，没有在 Excel 里实测」，刷题板按钮去掉「Excel 可打开」。</span></p><p class="round-line"><b>检查</b><span>t6: 5/5；「Excel 可打开」0 处</span></p></div></li><li class="round-item"><span class="round-tag">R5</span><div><h4>按求职者的眼光做一道多选</h4><p class="round-line"><b>发现</b><span>在刷题板里做一道多选，只选 1 个正确项：反馈只写「部分正确，得分 0.33」或「0.5」，所有正确项都标「✓ 正确答案」，看不出哪个是自己选的、哪个漏了，也不知道分数怎么来的（02 号截图：选了 A，A、B 都只标「正确答案」）。</span></p><p class="round-line"><b>改动</b><span>多选反馈改成「部分正确，得分 0.5（选对 1 项，漏选 1 项，错选 0 项）」这种写法；正确项分别标「你选了」「你漏选了」；t5 加 2 项检查。</span></p><p class="round-line"><b>检查</b><span>t5: 67/67 通过</span></p></div></li></ol>
+    </div>
+  </div>
+</section>
+<section class="final-cta" id="start">
+  <div class="wrap">
+    <p class="eyebrow reveal"><span class="dot"></span>不必等准备好</p>
+    <h2 class="reveal" style="--d:60ms">下一次面试，<br><span>先从这一题开始。</span></h2>
+    <p class="reveal" style="--d:120ms">40 道自编题，3 种练习方式。打开就能用，记录只留在这台设备；不用注册，不用交回答，也不用把录音传到任何地方。</p>
+    <div class="hero-cta reveal" style="--d:180ms">
+      <a class="btn btn-primary" href="app.html">打开刷题板 <svg class="ic " aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a class="btn btn-ghost" href="report.md"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-book"></use></svg> 查看完整报告</a>
+    </div>
+    <p class="fine reveal" style="--d:230ms">分数只用于自我练习，不代表任何公司的面试标准或结果；不承诺面试结果。</p>
+  </div>
+</section>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-brand" href="#top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8.5" fill="#c9f65a"/><path d="M9 10.2h13M9 16h8.5M9 21.8h13" stroke="#0b0d07" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="22.8" cy="16" r="2.1" fill="#0b0d07"/></svg> 面试刷题板 · 方向 21</a>
+      <div class="foot-links">
+        <a href="https://github.com/wulinjun007/sidebiz-21-interview-drill-board" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        <a href="app.html">刷题板</a>
+        <a href="report.md">完整报告</a>
+        <a href="samples/sources.json">公开来源摘录</a>
+        <a href="samples/design-repos.json">50 个设计仓库数据</a>
+        <a href="samples/global-resources.json">全球坐标数据</a>
+      </div>
+    </div>
+    <p class="foot-fine">题库自编；示例数据由测试脚本生成。价格是建议值，判断标推断。时间均为上海时间（UTC+8）。本页没有 AI 生成插图：界面示意、图表和流程图都由真实题库与测试记录绘制。代码 MIT 许可。</p>
+    <p class="foot-fine">不联网 · 不收集答题数据 · 不承诺面试结果。记录保存在浏览器 localStorage，换浏览器或清除网站数据会丢失，建议定期导出备份。</p>
+  </div>
+</footer>
+</main>
+<script src="site.js" defer></script>
+</body>
+</html>

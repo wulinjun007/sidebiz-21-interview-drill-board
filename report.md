@@ -1,10 +1,10 @@
-# 方向 21｜网页版刷题 / 测评 / 模拟面试：面试刷题板 — 完整报告
+# 方向 21｜面试刷题板：游戏交互 × HMI 刷题与模拟面试 — 完整报告
 
 在线页面：https://wulinjun007.github.io/sidebiz-21-interview-drill-board/
 刷题板：https://wulinjun007.github.io/sidebiz-21-interview-drill-board/app.html
 仓库：https://github.com/wulinjun007/sidebiz-21-interview-drill-board
 
-> 题库 40 道全部自编，9 道引用公开原文（见 samples/sources.json）；价格为建议值，判断标推断。时间均为上海时间。
+> 题库 40 道全部自编，9 道引用公开来源（见 samples/sources.json）；价格为建议值，判断标推断。时间均为上海时间。
 
 ## 01 重写需求，再按 ①–⑤ 给方案
 
@@ -183,9 +183,9 @@
 
 | 项目 | 做了什么 | 结果 | 状态 |
 |---|---|---|---|
-| open-spaced-repetition/ts-fsrs | 同一串评分（Again、Good×3、Again、Good）分别喂给 FSRS 和本工具的 Leitner | FSRS 间隔 0h → 0.2h → 24h → 48h → 0.2h → 24h；Leitner 0天 → 1天 → 3天 → 7天 → 0天 → 1天 | 实测通过（ts-fsrs 6.0.1） |
-| ajv-validator/ajv | 用 data/bank.schema.json 校验正式题库，并做 4 个反例 | 正式题库通过；字符串答案、缺解析、未知题型被拒；答案下标越界 Schema 查不出，由 drill-core 补查 | 实测通过（ajv 8.20.0） |
-| kerrickstaley/genanki | 把题库导出成 .apkg，再解包读 SQLite | 40 条笔记、40 张卡、标签 game, hmi, method, portfolio, scene；82138 字节 | 实测通过；在 Anki 桌面版导入：受限 |
+| open-spaced-repetition/ts-fsrs | FSRS 与 Leitner 对照 | FSRS 0h → 0.2h → 24h → 48h → 0.2h → 24h；Leitner 0天 → 1天 → 3天 → 7天 → 0天 → 1天 | 实测通过 |
+| ajv-validator/ajv | Schema 校验正式题库 + 反例 | 正式题库通过；下标越界由 drill-core 补查 | 实测通过 |
+| kerrickstaley/genanki | 导出 .apkg 并解包校验 | 40 条笔记 / 40 张卡；82138 字节 | 实测通过；Anki 桌面版导入受限 |
 
 
 ### 首轮失败与修复
@@ -316,10 +316,86 @@
 | t3 genanki 导出 | 40 条笔记 / 40 张卡 | trials/t3_genanki_result.json |
 | t5 页面工具（本地 Chromium） | 67/67；axe 5 个状态和首页 0 违规 | trials/t5_result.json |
 | t5 页面工具（线上 GitHub Pages） | 67/67 | trials/t5_live_result.json |
-| shot21 截图 + 文案检查 | 14/14 | trials/shot21_result.json |
+| shot21 截图 + 文案检查 | 19/19 | trials/shot21_result.json |
 | shot21（线上） | 14/14 | trials/shot21_live_result.json |
 | t6 离线打开（file://） | 5/5 | trials/t6_result.json |
-| 测试浏览器 | (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Sa | trials/t5_result.json |
+| 测试浏览器 | (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/ | trials/t5_result.json |
 | Anki 桌面版导入 .apkg | 受限，等你验证 | — |
 | 闲鱼 / 小红书上架 | 受限，等你决定 | — |
+
+
+## 11 设计参照：50 个 GitHub 仓库
+
+按 Star 排序；Star 代表社区关注度，不是质量排名。
+
+| # | 仓库 | 分类 | Star | 许可 | 用途提示 |
+|---|---|---|---|---|---|
+| 1 | yangshun/tech-interview-handbook | 面试准备 | 144006 | MIT | 工程师面试准备手册，含行为面试与 STAR 方法 |
+| 2 | excalidraw/excalidraw | 设计资源 | 137583 | MIT | 手绘风格的在线白板，适合画流程和草图 |
+| 3 | shadcn-ui/ui | 组件库 | 130869 | MIT | 可复制到项目里的组件源码，样式可控 |
+| 4 | d3/d3 | 数据可视化 | 114148 | ISC | 数据驱动文档的底层可视化工具集 |
+| 5 | ant-design/ant-design | 设计规范 | 100626 | MIT | 企业级产品设计体系，组件与设计语言完整 |
+| 6 | mui/material-ui | 设计规范 | 99500 | MIT | Material Design 的 React 实现，生态成熟 |
+| 7 | storybookjs/storybook | 组件库 | 91981 | MIT | 组件开发、文档与可视化测试工作台 |
+| 8 | juliangarnier/anime | 动效 | 76017 | MIT | 轻量 JavaScript 动画引擎，API 直观 |
+| 9 | apache/echarts | 数据可视化 | 67973 | Apache-2.0 | 功能完整的企业级图表库 |
+| 10 | bradtraversy/design-resources-for-developers | 设计资源 | 67602 | MIT | 面向开发者的配色、字体、插图与组件资源 |
+| 11 | google/material-design-icons | 图标字体 | 54521 | Apache-2.0 | Material 图标全集，覆盖全面 |
+| 12 | ionic-team/ionic-framework | 组件库 | 52818 | MIT | 跨平台移动端 UI 组件与手势支持 |
+| 13 | goabstract/Awesome-Design-Tools | 设计资源 | 42243 | MIT | 按类别整理的设计工具清单 |
+| 14 | chakra-ui/chakra-ui | 设计规范 | 40806 | MIT | 可组合的 React 组件与主题令牌 |
+| 15 | motiondivision/motion | 动效 | 36839 | MIT | 声明式动效与手势库，适合 React 与原生 JS |
+| 16 | airbnb/lottie-web | 动效 | 33110 | MIT | 播放 After Effects 导出的矢量动画 |
+| 17 | greensock/GSAP | 动效 | 32440 | 见仓库 | 高性能时间线动画，适合精细节奏控制 |
+| 18 | mantinedev/mantine | 组件库 | 32123 | MIT | 组件与 hooks 齐全的 React 界面库 |
+| 19 | heroui-inc/heroui | 组件库 | 31449 | Apache-2.0 | 动效与视觉表现完整的 React 组件库 |
+| 20 | tailwindlabs/headlessui | 组件库 | 28864 | MIT | Tailwind 官方的无样式交互组件 |
+| 21 | recharts/recharts | 数据可视化 | 27937 | MIT | 基于 React 的声明式图表组件 |
+| 22 | lucide-icons/lucide | 图标字体 | 26577 | 见仓库 | 风格统一的线性图标，按需引用 |
+| 23 | simple-icons/simple-icons | 图标字体 | 26372 | CC0-1.0 | 品牌与产品 Logo 的 SVG 集合 |
+| 24 | tabler/tabler-icons | 图标字体 | 23055 | MIT | 数量庞大的线性图标库 |
+| 25 | airbnb/visx | 数据可视化 | 21140 | MIT | 低层 React 可视化原语，便于定制 |
+| 26 | microsoft/fluentui | 设计规范 | 20474 | 见仓库 | Fluent 2 的 Web 组件与设计令牌 |
+| 27 | rsms/inter | 图标字体 | 20204 | OFL-1.1 | 为屏幕阅读优化的开源无衬线字体 |
+| 28 | radix-ui/primitives | 组件库 | 19828 | MIT | 无样式、可访问的 React 基础组件 |
+| 29 | adobe-fonts/source-han-sans | 图标字体 | 17591 | 见仓库 | 思源黑体，适合中文界面的屏显字体 |
+| 30 | adobe/react-spectrum | 设计规范 | 16144 | Apache-2.0 | Adobe Spectrum 的 React 组件与无障碍支持 |
+| 31 | formkit/auto-animate | 动效 | 14017 | MIT | 一行代码给列表与交互加过渡动画 |
+| 32 | primer/css | 设计规范 | 13065 | MIT | GitHub 的 CSS 设计系统与基础样式 |
+| 33 | barbajs/barba | 动效 | 13017 | MIT | 页面切换与转场动画的轻量方案 |
+| 34 | microsoft/fluentui-system-icons | 图标字体 | 11064 | MIT | Fluent 风格的跨平台系统图标 |
+| 35 | carbon-design-system/carbon | 设计规范 | 9704 | Apache-2.0 | IBM Carbon 设计体系与组件库 |
+| 36 | primer/octicons | 图标字体 | 8800 | MIT | GitHub 界面使用的图标集 |
+| 37 | Remix-Design/RemixIcon | 图标字体 | 8487 | 见仓库 | 中性风格的系统与品牌图标 |
+| 38 | dequelabs/axe-core | 无障碍 | 8036 | MPL-2.0 | 自动化无障碍检查引擎，可接入测试流程 |
+| 39 | uswds/uswds | 设计规范 | 7262 | 见仓库 | 美国政府设计系统，重视可访问性与信任 |
+| 40 | argyleink/open-props | 设计规范 | 5626 | MIT | 用 CSS 自定义属性搭建设计令牌 |
+| 41 | primer/react | 设计规范 | 3958 | MIT | GitHub Primer 的 React 组件实现 |
+| 42 | a11yproject/a11yproject.com | 无障碍 | 3917 | Apache-2.0 | 社区维护的无障碍清单与实用文章 |
+| 43 | vercel/geist-font | 图标字体 | 3840 | OFL-1.1 | Vercel Geist 字体，面向现代 Web 界面 |
+| 44 | KittyGiraudel/a11y-dialog | 无障碍 | 2489 | MIT | 轻量、可访问的模态对话框脚本 |
+| 45 | focus-trap/focus-trap | 无障碍 | 1564 | MIT | 把键盘焦点限制在对话框或菜单内 |
+| 46 | w3c/wcag | 无障碍 | 1547 | 见仓库 | WCAG 正式规范源文件，无障碍基线 |
+| 47 | alphagov/govuk-frontend | 设计规范 | 1491 | MIT | 英国政府设计系统，清晰的表单与服务模式 |
+| 48 | w3c/aria-practices | 无障碍 | 1376 | 见仓库 | WAI-ARIA 作者实践指南与组件模式 |
+| 49 | w3c/aria | 无障碍 | 761 | 见仓库 | WAI-ARIA 规范源文件与角色定义 |
+| 50 | primer/primitives | 设计规范 | 428 | MIT | Primer 的色彩、间距、字体等设计令牌 |
+
+
+## 12 全球坐标：12 份公开规范与指南
+
+| 地区 | 机构 | 标题 | 关系 |
+|---|---|---|---|
+| US | Apple | [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) | 版式、层级、材料与触控目标的基础参照；本站的留白、圆角和大标题节奏来自这里的产品页语言。 |
+| US | Apple | [Designing for games](https://developer.apple.com/design/human-interface-guidelines/designing-for-games) | 游戏里的文本可读性、按钮尺寸、控制器与触控并存，和 G 类题的操作反馈、焦点导航直接对应。 |
+| US | Google | [Material Design 3](https://m3.material.io/) | 用角色令牌来管理颜色、状态层和动态主题，避免写死色值；题库界面里的强调色只承担一种角色。 |
+| US | Microsoft | [Fluent 2](https://fluent2.microsoft.design/) | 中性色阶、层级描边和克制动效；面向长时间使用的工具界面时，比高饱和装饰更耐看。 |
+| US | GitHub | [Primer](https://primer.style/) | 开发者产品的组件、间距与无障碍基线；50 个设计仓库里的 primer/css、primer/react、primer/primitives 都来自这里。 |
+| GLOBAL | W3C | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) | H05 的 4.5:1 对比度、H02 的 24×24 目标尺寸、G10 的“不只用颜色传达信息”都直接引用这份规范。 |
+| GLOBAL | ISO | [ISO 15008:2017](https://www.iso.org/standard/62784.html) | 行驶中车载动态显示的可读性、对比度与字符尺寸要求；用来提醒 H 类题里的数字不能只按网页标准套。 |
+| US | NHTSA | [Visual-Manual Driver Distraction Guidelines (2013)](https://www.federalregister.gov/documents/2013/04/26/2013-09883/visual-manual-nhtsa-driver-distraction-guidelines-for-in-vehicle-electronic-devices) | H01 与 S03 的出处：单次视线离开路面不超过 2 秒、累计不超过 12 秒；属于美国自愿性指南。 |
+| US | Microsoft | [Xbox Accessibility Guidelines](https://learn.microsoft.com/en-us/xbox/accessibility/guidelines) | 23 条可测试的游戏无障碍条目，覆盖 UI 焦点、时间限制、文本显示与视觉干扰；G/H 类题的检查视角。 |
+| UK | Game Accessibility Guidelines | [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/) | 按基础、中级、高级分层的游戏无障碍建议，适合用来判断一道题考的是底线还是加分项。 |
+| UK | GOV.UK | [GOV.UK Design System](https://design-system.service.gov.uk/) | 把错误提示、表单标签和“一次只问一件事”写进公共组件，清楚、可复用；M 类题里对用户访谈和交互说明的要求与此相通。 |
+| US | Nielsen Norman Group | [10 Usability Heuristics for User Interface Design](https://www.nngroup.com/articles/ten-usability-heuristics/) | G01、G02、M02 的出处；另有一篇把十条启发式应用到游戏界面的文章，适合和 G 类题对照看。 |
 

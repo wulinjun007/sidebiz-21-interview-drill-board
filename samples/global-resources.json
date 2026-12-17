@@ -1,0 +1,102 @@
+{
+ "updated": "2026-12-17",
+ "note": "公开规范与指南，用于对照题目口径与本站设计；链接指向各机构官方页面。",
+ "items": [
+  {
+   "region": "US",
+   "org": "Apple",
+   "tag": "平台规范",
+   "title": "Human Interface Guidelines",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/",
+   "why": "版式、层级、材料与触控目标的基础参照；本站的留白、圆角和大标题节奏来自这里的产品页语言。"
+  },
+  {
+   "region": "US",
+   "org": "Apple",
+   "tag": "游戏设计",
+   "title": "Designing for games",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-games",
+   "why": "游戏里的文本可读性、按钮尺寸、控制器与触控并存，和 G 类题的操作反馈、焦点导航直接对应。"
+  },
+  {
+   "region": "US",
+   "org": "Google",
+   "tag": "设计系统",
+   "title": "Material Design 3",
+   "url": "https://m3.material.io/",
+   "why": "用角色令牌来管理颜色、状态层和动态主题，避免写死色值；题库界面里的强调色只承担一种角色。"
+  },
+  {
+   "region": "US",
+   "org": "Microsoft",
+   "tag": "设计系统",
+   "title": "Fluent 2",
+   "url": "https://fluent2.microsoft.design/",
+   "why": "中性色阶、层级描边和克制动效；面向长时间使用的工具界面时，比高饱和装饰更耐看。"
+  },
+  {
+   "region": "US",
+   "org": "GitHub",
+   "tag": "设计系统",
+   "title": "Primer",
+   "url": "https://primer.style/",
+   "why": "开发者产品的组件、间距与无障碍基线；50 个设计仓库里的 primer/css、primer/react、primer/primitives 都来自这里。"
+  },
+  {
+   "region": "GLOBAL",
+   "org": "W3C",
+   "tag": "无障碍",
+   "title": "WCAG 2.2",
+   "url": "https://www.w3.org/TR/WCAG22/",
+   "why": "H05 的 4.5:1 对比度、H02 的 24×24 目标尺寸、G10 的“不只用颜色传达信息”都直接引用这份规范。"
+  },
+  {
+   "region": "GLOBAL",
+   "org": "ISO",
+   "tag": "车载显示",
+   "title": "ISO 15008:2017",
+   "url": "https://www.iso.org/standard/62784.html",
+   "why": "行驶中车载动态显示的可读性、对比度与字符尺寸要求；用来提醒 H 类题里的数字不能只按网页标准套。"
+  },
+  {
+   "region": "US",
+   "org": "NHTSA",
+   "tag": "车载安全",
+   "title": "Visual-Manual Driver Distraction Guidelines (2013)",
+   "url": "https://www.federalregister.gov/documents/2013/04/26/2013-09883/visual-manual-nhtsa-driver-distraction-guidelines-for-in-vehicle-electronic-devices",
+   "why": "H01 与 S03 的出处：单次视线离开路面不超过 2 秒、累计不超过 12 秒；属于美国自愿性指南。"
+  },
+  {
+   "region": "US",
+   "org": "Microsoft",
+   "tag": "游戏无障碍",
+   "title": "Xbox Accessibility Guidelines",
+   "url": "https://learn.microsoft.com/en-us/xbox/accessibility/guidelines",
+   "why": "23 条可测试的游戏无障碍条目，覆盖 UI 焦点、时间限制、文本显示与视觉干扰；G/H 类题的检查视角。"
+  },
+  {
+   "region": "UK",
+   "org": "Game Accessibility Guidelines",
+   "tag": "游戏无障碍",
+   "title": "Game Accessibility Guidelines",
+   "url": "https://gameaccessibilityguidelines.com/",
+   "why": "按基础、中级、高级分层的游戏无障碍建议，适合用来判断一道题考的是底线还是加分项。"
+  },
+  {
+   "region": "UK",
+   "org": "GOV.UK",
+   "tag": "政府服务",
+   "title": "GOV.UK Design System",
+   "url": "https://design-system.service.gov.uk/",
+   "why": "把错误提示、表单标签和“一次只问一件事”写进公共组件，清楚、可复用；M 类题里对用户访谈和交互说明的要求与此相通。"
+  },
+  {
+   "region": "US",
+   "org": "Nielsen Norman Group",
+   "tag": "可用性研究",
+   "title": "10 Usability Heuristics for User Interface Design",
+   "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+   "why": "G01、G02、M02 的出处；另有一篇把十条启发式应用到游戏界面的文章，适合和 G 类题对照看。"
+  }
+ ]
+}
