@@ -315,9 +315,9 @@
 | t3 ajv + ts-fsrs | 7/7 | trials/t3_result.json |
 | t3 genanki 导出 | 40 条笔记 / 40 张卡 | trials/t3_genanki_result.json |
 | t5 页面工具（本地 Chromium） | 67/67；axe 5 个状态和首页 0 违规 | trials/t5_result.json |
-| t5 页面工具（线上 GitHub Pages） | 未运行 | trials/t5_live_result.json |
+| t5 页面工具（线上 GitHub Pages） | 67/67 | trials/t5_live_result.json |
 | shot21 截图 + 文案检查 | 14/14 | trials/shot21_result.json |
-| shot21（线上） | 未运行 | trials/shot21_live_result.json |
+| shot21（线上） | 14/14 | trials/shot21_live_result.json |
 | t6 离线打开（file://） | 5/5 | trials/t6_result.json |
 | 测试浏览器 | (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Sa | trials/t5_result.json |
 | Anki 桌面版导入 .apkg | 受限，等你验证 | — |
