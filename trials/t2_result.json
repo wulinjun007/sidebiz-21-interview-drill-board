@@ -1,0 +1,33 @@
+{
+ "pass": 27,
+ "total": 27,
+ "lines": [
+  "PASS 题量在 30–50",
+  "PASS 分类 游戏交互 ≥ 6 题",
+  "PASS 分类 HMI / 智能座舱 ≥ 6 题",
+  "PASS 分类 设计方法与协作 ≥ 6 题",
+  "PASS 分类 作品集讲述 ≥ 6 题",
+  "PASS 分类 情景题 ≥ 6 题",
+  "PASS 题型 single 至少 5 题",
+  "PASS 题型 multi 至少 5 题",
+  "PASS 题型 open 至少 5 题",
+  "PASS 单选正确答案位置分布：任一位置 ≤ 40%",
+  "PASS 题干/选项不出现公司名或“真题”字样",
+  "PASS H01 引用 nhtsa-2013",
+  "PASS H01 题中写到 2 秒、12 秒",
+  "PASS H01 抓取原文含 2 seconds、12 seconds",
+  "PASS H05 引用 wcag22-contrast",
+  "PASS H05 题中写到 4.5:1",
+  "PASS H05 抓取原文含 4.5:1",
+  "PASS H02 引用 wcag22-target",
+  "PASS H02 题中写到 24×24",
+  "PASS H02 抓取原文含 24 by 24",
+  "PASS G10 引用 wcag22-color",
+  "PASS G10 题中写到 1.4.1",
+  "PASS G10 抓取原文含 Color is not used as the only visual means",
+  "PASS M02 引用 nng-heuristics",
+  "PASS M02 题中写到 User control and freedom",
+  "PASS M02 抓取原文含 User Control and Freedom",
+  "PASS 所有引用题都在 sources.json 有原文摘录"
+ ]
+}

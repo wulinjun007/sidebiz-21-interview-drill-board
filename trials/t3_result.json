@@ -1,0 +1,71 @@
+{
+ "ajv": {
+  "stringAnswer": "/questions/0/answer",
+  "noExplain": "/questions/3",
+  "crossFieldGap": {
+   "ajvValid": true,
+   "coreErrors": [
+    "G01 答案下标越界"
+   ]
+  }
+ },
+ "fsrs": {
+  "rows": [
+   {
+    "at": "2026-12-17T02:00:00.000Z",
+    "rating": "Again",
+    "fsrsDueHours": 0,
+    "leitnerBox": 1,
+    "leitnerDays": 0
+   },
+   {
+    "at": "2026-12-17T02:01:00.000Z",
+    "rating": "Good",
+    "fsrsDueHours": 0.2,
+    "leitnerBox": 2,
+    "leitnerDays": 1
+   },
+   {
+    "at": "2026-12-17T02:11:00.000Z",
+    "rating": "Good",
+    "fsrsDueHours": 24,
+    "leitnerBox": 3,
+    "leitnerDays": 3
+   },
+   {
+    "at": "2026-12-18T02:11:00.000Z",
+    "rating": "Good",
+    "fsrsDueHours": 48,
+    "leitnerBox": 4,
+    "leitnerDays": 7
+   },
+   {
+    "at": "2026-12-20T02:11:00.000Z",
+    "rating": "Again",
+    "fsrsDueHours": 0.2,
+    "leitnerBox": 1,
+    "leitnerDays": 0
+   },
+   {
+    "at": "2026-12-20T02:21:00.000Z",
+    "rating": "Good",
+    "fsrsDueHours": 24,
+    "leitnerBox": 2,
+    "leitnerDays": 1
+   }
+  ]
+ },
+ "pass": 7,
+ "total": 7,
+ "lines": [
+  "PASS ajv: 正式题库通过 Schema",
+  "PASS ajv 反例: 答案写成字符串被拒",
+  "PASS ajv 反例: 缺解析被拒",
+  "PASS ajv 反例: 未知题型被拒",
+  "PASS ajv 局限: 答案下标越界 Schema 查不出，需要 drill-core 补查",
+  "PASS ts-fsrs: 连续 Good 时间隔递增",
+  "PASS ts-fsrs: Again 后间隔变短"
+ ],
+ "tsFsrsVersion": "6.0.1",
+ "ajvVersion": "8.20.0"
+}

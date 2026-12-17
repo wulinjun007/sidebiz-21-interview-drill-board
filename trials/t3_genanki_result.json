@@ -1,0 +1,17 @@
+{
+ "apkgBytes": 82138,
+ "zipEntries": [
+  "collection.anki2",
+  "media"
+ ],
+ "notes": 40,
+ "cards": 40,
+ "tags": [
+  "game",
+  "hmi",
+  "method",
+  "portfolio",
+  "scene"
+ ],
+ "sampleBack": "答案：A<br>玩家要的是“我的输入被收到了”的确认。按下即反馈让系统状态可见，"
+}
