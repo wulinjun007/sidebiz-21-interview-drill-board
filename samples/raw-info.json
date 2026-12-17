@@ -1,0 +1,453 @@
+{
+ "queriedFrom": "2026-12-17T01:59:17.082Z",
+ "queriedTo": "2026-12-17T01:59:43.287Z",
+ "via": "cursor-github getRepository + listCommits(per_page=1)",
+ "repos": [
+  {
+   "name": "kerrickstaley/genanki",
+   "info": {
+    "stars": 2841,
+    "license": "MIT",
+    "archived": false,
+    "desc": "A Python 3 library for generating Anki decks",
+    "pushed": "2024-12-30T20:31:50Z",
+    "lang": "Python",
+    "url": "https://github.com/kerrickstaley/genanki",
+    "full": "kerrickstaley/genanki"
+   },
+   "commit": {
+    "sha": "73f1debfd74d25245403186d52a093e6d846da41",
+    "date": "2024-12-30T20:31:50Z",
+    "msg": "Update README.me for better clarity on adding media files (#150)"
+   }
+  },
+  {
+   "name": "ajv-validator/ajv",
+   "info": {
+    "stars": 14902,
+    "license": "MIT",
+    "archived": false,
+    "desc": "The fastest JSON schema Validator. Supports JSON Schema draft-04/06/07/2019-09/2020-12 and JSON Type Definition (RFC8927)",
+    "pushed": "2026-09-06T19:59:32Z",
+    "lang": "TypeScript",
+    "url": "https://github.com/ajv-validator/ajv",
+    "full": "ajv-validator/ajv"
+   },
+   "commit": {
+    "sha": "f177fe323420ccb23e1a79445fd470cbf80aee7c",
+    "date": "2026-04-24T13:46:21Z",
+    "msg": "ci: use separate token to push to ajv-dist (#2608)"
+   }
+  },
+  {
+   "name": "open-spaced-repetition/ts-fsrs",
+   "info": {
+    "stars": 922,
+    "license": "MIT",
+    "archived": false,
+    "desc": "ts-fsrs is a versatile package written in TypeScript that supports ES modules, CommonJS, and UMD. ",
+    "pushed": "2026-12-15T00:32:12Z",
+    "lang": "TypeScript",
+    "url": "https://github.com/open-spaced-repetition/ts-fsrs",
+    "full": "open-spaced-repetition/ts-fsrs"
+   },
+   "commit": {
+    "sha": "2877a0da6668b6d2f0a1fb08ff8dc418ce936b39",
+    "date": "2026-12-10T04:03:53Z",
+    "msg": "chore(deps-dev): bump the devdependencies group with 11 updates (#650)"
+   }
+  },
+  {
+   "name": "ankitects/anki",
+   "info": {
+    "stars": 33550,
+    "license": "NOASSERTION",
+    "archived": false,
+    "desc": "Anki is a smart spaced repetition flashcard program",
+    "pushed": "2026-12-16T22:41:09Z",
+    "lang": "Rust",
+    "url": "https://github.com/ankitects/anki",
+    "full": "ankitects/anki"
+   },
+   "commit": {
+    "sha": "67e50ed0ec3875c7fa98229bd7c339aa9b165ef3",
+    "date": "2026-12-16T15:25:07Z",
+    "msg": "test(e2e): use ControlOrMeta in tag-copy spec for macOS (#6076)"
+   }
+  },
+  {
+   "name": "microsoft/playwright",
+   "info": {
+    "stars": 102689,
+    "license": "Apache-2.0",
+    "archived": false,
+    "desc": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. ",
+    "pushed": "2026-12-17T01:55:37Z",
+    "lang": "TypeScript",
+    "url": "https://github.com/microsoft/playwright",
+    "full": "microsoft/playwright"
+   },
+   "commit": {
+    "sha": "d4b2d94168e1ccf49a2e1105cef3f2fec7f342a0",
+    "date": "2026-12-17T01:43:57Z",
+    "msg": "fix(mcp): resolve dangling symlinks before checking file access (#44828)"
+   }
+  },
+  {
+   "name": "dequelabs/axe-core",
+   "info": {
+    "stars": 8031,
+    "license": "MPL-2.0",
+    "archived": false,
+    "desc": "Accessibility engine for automated Web UI testing",
+    "pushed": "2026-12-16T21:06:33Z",
+    "lang": "HTML",
+    "url": "https://github.com/dequelabs/axe-core",
+    "full": "dequelabs/axe-core"
+   },
+   "commit": {
+    "sha": "2c38c3e16dc302b228424e60f42b3e8fa34c43ce",
+    "date": "2026-12-15T14:45:27Z",
+    "msg": "fix(utils/preload): cancel in-flight stylesheet requests when preload fails (#5617)"
+   }
+  },
+  {
+   "name": "eudoxia0/hashcards",
+   "info": {
+    "stars": 1200,
+    "license": "Apache-2.0",
+    "archived": false,
+    "desc": "A plain text-based spaced repetition system.",
+    "pushed": "2026-12-17T00:17:43Z",
+    "lang": "Rust",
+    "url": "https://github.com/eudoxia0/hashcards",
+    "full": "eudoxia0/hashcards"
+   },
+   "commit": {
+    "sha": "987e06b737bb1ee3145c6f55796d15d270d5558c",
+    "date": "2026-12-17T00:15:41Z",
+    "msg": "cargo update"
+   }
+  },
+  {
+   "name": "open-spaced-repetition/fsrs4anki",
+   "info": {
+    "stars": 4165,
+    "license": "MIT",
+    "archived": false,
+    "desc": "A modern Anki custom scheduling based on Free Spaced Repetition Scheduler algorithm",
+    "pushed": "2026-08-14T03:34:18Z",
+    "lang": "Jupyter Notebook",
+    "url": "https://github.com/open-spaced-repetition/fsrs4anki",
+    "full": "open-spaced-repetition/fsrs4anki"
+   },
+   "commit": {
+    "sha": "ff7c85cee735472d1c9cec0b9252d184087f74d8",
+    "date": "2026-08-14T03:34:01Z",
+    "msg": "Fix broken star history chart (#753)"
+   }
+  },
+  {
+   "name": "wingkwong/react-quiz-component",
+   "info": {
+    "stars": 408,
+    "license": "MIT",
+    "archived": false,
+    "desc": "JSON-powered React quizzes with scoring, timers, feedback, images, multiple-choice answers, and customizable results. Use the ready-made Quiz component or build your own UI with headless hooks.",
+    "pushed": "2026-12-16T07:43:00Z",
+    "lang": "TypeScript",
+    "url": "https://github.com/wingkwong/react-quiz-component",
+    "full": "wingkwong/react-quiz-component"
+   },
+   "commit": {
+    "sha": "658ee7234a357e7ce59f04b43cf2af1ec86047cc",
+    "date": "2026-11-26T15:19:34Z",
+    "msg": "chore(deps): bump dependencies"
+   }
+  },
+  {
+   "name": "st3v3nmw/obsidian-spaced-repetition",
+   "info": {
+    "stars": 2641,
+    "license": "MIT",
+    "archived": false,
+    "desc": "Fight the forgetting curve by reviewing flashcards & entire notes on Obsidian",
+    "pushed": "2026-12-05T22:29:53Z",
+    "lang": "TypeScript",
+    "url": "https://github.com/st3v3nmw/obsidian-spaced-repetition",
+    "full": "st3v3nmw/obsidian-spaced-repetition"
+   },
+   "commit": {
+    "sha": "298c19f699db4f66eb38c1775bfc7752d7c5963e",
+    "date": "2026-11-16T11:37:16Z",
+    "msg": "chore(deps): bump minimatch from 10.2.6 to 11.0.1 (#1677)"
+   }
+  },
+  {
+   "name": "bonartm/quizdown-js",
+   "info": {
+    "stars": 123,
+    "license": "MIT",
+    "archived": true,
+    "desc": "Markdown syntax for generating interactive quizzes in the browser",
+    "pushed": "2025-11-19T14:33:07Z",
+    "lang": "Svelte",
+    "url": "https://github.com/bonartm/quizdown-js",
+    "full": "bonartm/quizdown-js"
+   },
+   "commit": {
+    "sha": "3c831c461dcf11c0f97adfa568ac761094e0ccc9",
+    "date": "2025-11-19T14:33:06Z",
+    "msg": "Update README.md"
+   }
+  },
+  {
+   "name": "cognitive-engineering-lab/mdbook-quiz",
+   "info": {
+    "stars": 156,
+    "license": "Apache-2.0",
+    "archived": false,
+    "desc": "Interactive quizzes for Markdown",
+    "pushed": "2026-10-25T13:06:36Z",
+    "lang": "TypeScript",
+    "url": "https://github.com/cognitive-engineering-lab/mdbook-quiz",
+    "full": "cognitive-engineering-lab/mdbook-quiz"
+   },
+   "commit": {
+    "sha": "25b2de76b4afac3193f80516e1005f97c919016f",
+    "date": "2026-10-25T13:06:36Z",
+    "msg": "Cleanup post renderIde to avoid rustanalyzer leaks (#66)"
+   }
+  },
+  {
+   "name": "IliaLarchenko/Interviewer",
+   "info": {
+    "stars": 127,
+    "license": "Apache-2.0",
+    "archived": false,
+    "desc": "AI Mock Interviewer",
+    "pushed": "2025-03-16T11:49:47Z",
+    "lang": "Python",
+    "url": "https://github.com/IliaLarchenko/Interviewer",
+    "full": "IliaLarchenko/Interviewer"
+   },
+   "commit": {
+    "sha": "3ae192138ac931815151d1c3bb86f38b2b2ed1be",
+    "date": "2024-08-17T08:06:36Z",
+    "msg": "Reduced min test score to 0.2 because of switching to the smaller test model"
+   }
+  },
+  {
+   "name": "yangshun/tech-interview-handbook",
+   "info": {
+    "stars": 144002,
+    "license": "MIT",
+    "archived": false,
+    "desc": "Curated coding interview preparation materials for busy software engineers",
+    "pushed": "2026-08-07T12:06:42Z",
+    "lang": "TypeScript",
+    "url": "https://github.com/yangshun/tech-interview-handbook",
+    "full": "yangshun/tech-interview-handbook"
+   },
+   "commit": {
+    "sha": "e1d28e8886c0b6ff3e50da991ce0e895134ddc59",
+    "date": "2026-08-07T12:06:27Z",
+    "msg": "contents: fix typos"
+   }
+  },
+  {
+   "name": "charliegerard/mock-interview-questions",
+   "info": {
+    "stars": 392,
+    "license": null,
+    "archived": false,
+    "desc": null,
+    "pushed": "2022-05-28T03:45:59Z",
+    "lang": null,
+    "url": "https://github.com/charliegerard/mock-interview-questions",
+    "full": "charliegerard/mock-interview-questions"
+   },
+   "commit": {
+    "sha": "bbd9f47e4ea6088308070ce3a8b542e1fefe7447",
+    "date": "2021-06-24T17:04:02Z",
+    "msg": "add sponsor file"
+   }
+  },
+  {
+   "name": "Tameyer41/liftoff",
+   "info": {
+    "stars": 1535,
+    "license": "MIT",
+    "archived": false,
+    "desc": "Mock Interview Simulator with AI-Powered Feedback",
+    "pushed": "2023-12-23T14:22:55Z",
+    "lang": "TypeScript",
+    "url": "https://github.com/Tameyer41/liftoff",
+    "full": "Tameyer41/liftoff"
+   },
+   "commit": {
+    "sha": "550e4bf74eab1b329dcb64830ed6172063f34d27",
+    "date": "2023-06-07T18:31:58Z",
+    "msg": "Updated with new deploy URL"
+   }
+  },
+  {
+   "name": "Devinterview-io/ux-design-interview-questions",
+   "info": {
+    "stars": 20,
+    "license": null,
+    "archived": false,
+    "desc": "🟣 UX Design interview questions and answers to help you prepare for your next technical interview in 2026.",
+    "pushed": "2026-01-04T23:15:23Z",
+    "lang": null,
+    "url": "https://github.com/Devinterview-io/ux-design-interview-questions",
+    "full": "Devinterview-io/ux-design-interview-questions"
+   },
+   "commit": {
+    "sha": "676ae4c137008e045c37658b8c495ad6e31d3692",
+    "date": "2026-01-04T23:15:22Z",
+    "msg": "100 Must-Know UX-Design Interview Questions in 2026"
+   }
+  },
+  {
+   "name": "scottaohara/accessibility_interview_questions",
+   "info": {
+    "stars": 401,
+    "license": "MIT",
+    "archived": false,
+    "desc": "A starting point for questions to ask someone that wants you to give them a job",
+    "pushed": "2021-12-22T14:35:10Z",
+    "lang": null,
+    "url": "https://github.com/scottaohara/accessibility_interview_questions",
+    "full": "scottaohara/accessibility_interview_questions"
+   },
+   "commit": {
+    "sha": "0dbb86eb6166910ad08a66210eb94677c2bf0416",
+    "date": "2021-12-22T14:35:10Z",
+    "msg": "add leadership focused questions"
+   }
+  },
+  {
+   "name": "Matt-Hulme/grill-my-game",
+   "info": {
+    "stars": 7,
+    "license": "MIT",
+    "archived": false,
+    "desc": "A game design interview skill for Claude Code and Codex. Stress-test mechanics, find design gaps, and keep decisions in one place.",
+    "pushed": "2026-12-16T14:18:31Z",
+    "lang": null,
+    "url": "https://github.com/Matt-Hulme/grill-my-game",
+    "full": "Matt-Hulme/grill-my-game"
+   },
+   "commit": {
+    "sha": "03bf297c4f9337df1cb4ecb368fd5eeff0c12d1c",
+    "date": "2026-12-16T14:13:03Z",
+    "msg": "Settle documentation before opening Scan or Drill on first use"
+   }
+  },
+  {
+   "name": "Ebazhanov/linkedin-skill-assessments-quizzes",
+   "info": {
+    "stars": 28893,
+    "license": "AGPL-3.0",
+    "archived": false,
+    "desc": "Full reference of LinkedIn answers 2024 for skill assessments (aws-lambda, rest-api, javascript, react, git, html, jquery, mongodb, java, Go, python, machine-learning, power-point) linkedin excel test lösungen, linkedin machine learning test LinkedIn test questions and answers ",
+    "pushed": "2026-12-16T06:32:35Z",
+    "lang": "Python",
+    "url": "https://github.com/Ebazhanov/linkedin-skill-assessments-quizzes",
+    "full": "Ebazhanov/linkedin-skill-assessments-quizzes"
+   },
+   "commit": {
+    "sha": "e7d7e1fb3ed64dd2387e8cbeb80007276854f8bb",
+    "date": "2026-12-16T06:32:33Z",
+    "msg": "docs: add JayPokale as a contributor for design, and code (#7269)"
+   }
+  },
+  {
+   "name": "jspsych/jspsych",
+   "info": {
+    "stars": 1252,
+    "license": "MIT",
+    "archived": false,
+    "desc": "Create behavioral experiments in a browser using JavaScript",
+    "pushed": "2026-12-14T19:17:37Z",
+    "lang": "TypeScript",
+    "url": "https://github.com/jspsych/jsPsych",
+    "full": "jspsych/jsPsych"
+   },
+   "commit": {
+    "sha": "61756250a33c3f21a041a792b954820abd33c465",
+    "date": "2026-12-11T16:23:15Z",
+    "msg": "Merge pull request #3758 from jspsych/changeset-release/main"
+   }
+  },
+  {
+   "name": "SafdarJamal/quiz-app",
+   "info": {
+    "stars": 437,
+    "license": "MIT",
+    "archived": false,
+    "desc": "🏆 QuizApp is a free and open-source quiz application that lets you play fully customized quizzes right in the browser.",
+    "pushed": "2024-07-10T14:57:08Z",
+    "lang": "JavaScript",
+    "url": "https://github.com/SafdarJamal/quiz-app",
+    "full": "SafdarJamal/quiz-app"
+   },
+   "commit": {
+    "sha": "31d80f7a7dd3c894eb64a459cc0fda99689cb910",
+    "date": "2024-04-12T19:53:47Z",
+    "msg": "Merge pull request #52 from SafdarJamal/dependabot/npm_and_yarn/follow-redirects-1.15.6"
+   }
+  },
+  {
+   "name": "Francis1998/China-game-design-interview",
+   "info": {
+    "stars": 1,
+    "license": null,
+    "archived": false,
+    "desc": "China game design interview",
+    "pushed": "2021-05-17T11:00:14Z",
+    "lang": null,
+    "url": "https://github.com/Francis1998/China-game-design-interview",
+    "full": "Francis1998/China-game-design-interview"
+   },
+   "err": "Cannot read properties of undefined (reading 'sha')"
+  },
+  {
+   "name": "surveyjs/survey-library",
+   "info": {
+    "stars": 4949,
+    "license": "MIT",
+    "archived": false,
+    "desc": "Open-source JavaScript form library for React, Angular, Vue, and plain JavaScript. Render dynamic JSON-driven forms, multi-step form wizards, surveys, quizzes, and other data-entry tools.",
+    "pushed": "2026-12-16T19:09:17Z",
+    "lang": "TypeScript",
+    "url": "https://github.com/surveyjs/survey-library",
+    "full": "surveyjs/survey-library"
+   },
+   "commit": {
+    "sha": "4830153eacfdcdfcaba0260ceea8d45e76700e90",
+    "date": "2026-12-16T18:29:53Z",
+    "msg": "Fix dropdown in designer tab [creator:8290] (#12561)"
+   }
+  },
+  {
+   "name": "oppia/oppia",
+   "info": {
+    "stars": 7052,
+    "license": "Apache-2.0",
+    "archived": false,
+    "desc": "A free, online learning platform to make quality education accessible for all.",
+    "pushed": "2026-12-16T22:15:53Z",
+    "lang": "Python",
+    "url": "https://github.com/oppia/oppia",
+    "full": "oppia/oppia"
+   },
+   "commit": {
+    "sha": "4aec11ac3b5b60abe3e64fd66cd848d2a36b06c8",
+    "date": "2026-12-16T22:15:33Z",
+    "msg": "Fix part of #27171: Remove @ts-nocheck from Group 8 spec files (#28198)"
+   }
+  }
+ ]
+}

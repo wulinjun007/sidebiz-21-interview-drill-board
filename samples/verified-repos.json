@@ -1,0 +1,229 @@
+{
+ "queried": "2026-12-17 09:59:17 – 09:59:43",
+ "tz": "Asia/Shanghai",
+ "via": "cursor-github getRepository + listCommits(per_page=1)",
+ "included": [
+  {
+   "rank": 1,
+   "name": "open-spaced-repetition/ts-fsrs",
+   "stars": 922,
+   "lic": "MIT",
+   "sha": "2877a0d",
+   "date": "2026-12-10",
+   "score": 91,
+   "status": "实测通过"
+  },
+  {
+   "rank": 2,
+   "name": "ajv-validator/ajv",
+   "stars": 14902,
+   "lic": "MIT",
+   "sha": "f177fe3",
+   "date": "2026-04-24",
+   "score": 84,
+   "status": "实测通过"
+  },
+  {
+   "rank": 3,
+   "name": "kerrickstaley/genanki",
+   "stars": 2841,
+   "lic": "MIT",
+   "sha": "73f1deb",
+   "date": "2024-12-31",
+   "score": 82,
+   "status": "实测通过"
+  },
+  {
+   "rank": 4,
+   "name": "ankitects/anki",
+   "stars": 33550,
+   "lic": "AGPL-3.0-or-later",
+   "sha": "67e50ed",
+   "date": "2026-12-16",
+   "score": 81,
+   "status": "只读核验"
+  },
+  {
+   "rank": 5,
+   "name": "open-spaced-repetition/fsrs4anki",
+   "stars": 4165,
+   "lic": "MIT",
+   "sha": "ff7c85c",
+   "date": "2026-08-14",
+   "score": 71,
+   "status": "只读核验"
+  },
+  {
+   "rank": 6,
+   "name": "st3v3nmw/obsidian-spaced-repetition",
+   "stars": 2641,
+   "lic": "MIT",
+   "sha": "298c19f",
+   "date": "2026-11-16",
+   "score": 71,
+   "status": "只读核验"
+  },
+  {
+   "rank": 7,
+   "name": "wingkwong/react-quiz-component",
+   "stars": 408,
+   "lic": "MIT",
+   "sha": "658ee72",
+   "date": "2026-11-26",
+   "score": 69,
+   "status": "只读核验"
+  },
+  {
+   "rank": 8,
+   "name": "cognitive-engineering-lab/mdbook-quiz",
+   "stars": 156,
+   "lic": "Apache-2.0",
+   "sha": "25b2de7",
+   "date": "2026-10-25",
+   "score": 69,
+   "status": "只读核验"
+  },
+  {
+   "rank": 9,
+   "name": "eudoxia0/hashcards",
+   "stars": 1200,
+   "lic": "Apache-2.0",
+   "sha": "987e06b",
+   "date": "2026-12-17",
+   "score": 68,
+   "status": "只读核验"
+  },
+  {
+   "rank": 10,
+   "name": "microsoft/playwright",
+   "stars": 102689,
+   "lic": "Apache-2.0",
+   "sha": "d4b2d94",
+   "date": "2026-12-17",
+   "score": 67,
+   "status": "实测通过"
+  },
+  {
+   "rank": 11,
+   "name": "surveyjs/survey-library",
+   "stars": 4949,
+   "lic": "MIT",
+   "sha": "4830153",
+   "date": "2026-12-17",
+   "score": 66,
+   "status": "只读核验"
+  },
+  {
+   "rank": 12,
+   "name": "jspsych/jsPsych",
+   "stars": 1252,
+   "lic": "MIT",
+   "sha": "6175625",
+   "date": "2026-12-12",
+   "score": 64,
+   "status": "只读核验"
+  },
+  {
+   "rank": 13,
+   "name": "dequelabs/axe-core",
+   "stars": 8031,
+   "lic": "MPL-2.0",
+   "sha": "2c38c3e",
+   "date": "2026-12-15",
+   "score": 60,
+   "status": "实测通过"
+  },
+  {
+   "rank": 14,
+   "name": "Matt-Hulme/grill-my-game",
+   "stars": 7,
+   "lic": "MIT",
+   "sha": "03bf297",
+   "date": "2026-12-16",
+   "score": 60,
+   "status": "只读核验"
+  },
+  {
+   "rank": 15,
+   "name": "oppia/oppia",
+   "stars": 7052,
+   "lic": "Apache-2.0",
+   "sha": "4aec11a",
+   "date": "2026-12-17",
+   "score": 58,
+   "status": "只读核验"
+  },
+  {
+   "rank": 16,
+   "name": "IliaLarchenko/Interviewer",
+   "stars": 127,
+   "lic": "Apache-2.0",
+   "sha": "3ae1921",
+   "date": "2024-08-17",
+   "score": 58,
+   "status": "只读核验"
+  },
+  {
+   "rank": 17,
+   "name": "Tameyer41/liftoff",
+   "stars": 1535,
+   "lic": "MIT",
+   "sha": "550e4bf",
+   "date": "2023-06-08",
+   "score": 53,
+   "status": "只读核验"
+  },
+  {
+   "rank": 18,
+   "name": "yangshun/tech-interview-handbook",
+   "stars": 144002,
+   "lic": "MIT",
+   "sha": "e1d28e8",
+   "date": "2026-08-07",
+   "score": 51,
+   "status": "只读核验"
+  },
+  {
+   "rank": 19,
+   "name": "scottaohara/accessibility_interview_questions",
+   "stars": 401,
+   "lic": "MIT",
+   "sha": "0dbb86e",
+   "date": "2021-12-22",
+   "score": 50,
+   "status": "只读核验"
+  },
+  {
+   "rank": 20,
+   "name": "Ebazhanov/linkedin-skill-assessments-quizzes",
+   "stars": 28893,
+   "lic": "AGPL-3.0",
+   "sha": "e7d7e1f",
+   "date": "2026-12-16",
+   "score": 26,
+   "status": "反例"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "bonartm/quizdown-js",
+   "reason": "仓库已归档（archived）"
+  },
+  {
+   "name": "Francis1998/China-game-design-interview",
+   "reason": "仓库没有任何提交，无法核验"
+  },
+  {
+   "name": "charliegerard/mock-interview-questions",
+   "reason": "没有许可证，最后提交 2021-06"
+  },
+  {
+   "name": "Devinterview-io/ux-design-interview-questions",
+   "reason": "没有许可证；README 把完整答案导向外部网站"
+  },
+  {
+   "name": "SafdarJamal/quiz-app",
+   "reason": "通用知识问答，和设计岗面试关系弱"
+  }
+ ]
+}

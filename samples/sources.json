@@ -1,0 +1,36 @@
+{
+ "fetchedAt": "2026-12-17T02:01:45.459Z",
+ "note": "题目引用的公开来源，抓取原文核对后记录摘录",
+ "sources": [
+  {
+   "id": "nng-heuristics",
+   "title": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design（Nielsen Norman Group，1994，2024-01-30 复核）",
+   "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+   "excerpt": "1: Visibility of System Status\n- 2: Match Between the System and the Real World\n- 3: User Control and Freedom\n- 4: Consistency and Standards\n- 5: Error Prevention\n- 6: Recognition Rather than Recall\n- 7: Flexibility and Efficiency of Use\n- 8: Aesthetic and Minimalist Design\n- 9: Help Users Recognize"
+  },
+  {
+   "id": "wcag22-contrast",
+   "title": "W3C, WCAG 2.2, 1.4.3 Contrast (Minimum)",
+   "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+   "excerpt": ")\n\nThe visual presentation of text and images of text has a contrast ratio of at least 4.5:1, except for the following: \n\nLarge Text\n: Large-scale text and images of large-scale text have a contrast ratio of at least 3:1"
+  },
+  {
+   "id": "wcag22-target",
+   "title": "W3C, WCAG 2.2, 2.5.8 Target Size (Minimum)",
+   "url": "https://www.w3.org/TR/WCAG22/#target-size-minimum",
+   "excerpt": "evel AA)\n\nNew\n\nThe size of the target for pointer inputs is at least 24 by 24 CSS pixels, except when:\n\nSpacing\n: Undersized targets (those less than 24 by 24 CSS pixels) are posit"
+  },
+  {
+   "id": "wcag22-color",
+   "title": "W3C, WCAG 2.2, 1.4.1 Use of Color",
+   "url": "https://www.w3.org/TR/WCAG22/#use-of-color",
+   "excerpt": "Color is not used as the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element. \n\nNote\n\nThis success criterion addresses color perc"
+  },
+  {
+   "id": "nhtsa-2013",
+   "title": "NHTSA, Visual-Manual NHTSA Driver Distraction Guidelines for In-Vehicle Electronic Devices（Federal Register，2013-04-26）",
+   "url": "https://www.federalregister.gov/documents/2013/04/26/2013-09883/visual-manual-nhtsa-driver-distraction-guidelines-for-in-vehicle-electronic-devices",
+   "excerpt": "The NHTSA Guidelines recommend that devices be designed so that tasks can be completed by the driver while driving with glances away from the roadway of 2 seconds or less and a cumulative time spent glancing away from the roadway of 12 seconds or less. The second test method uses a visual occlusion technique to ensure "
+  }
+ ]
+}
